@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princellama</title>
+<meta name="claude:search" content="A builder's portfolio of AI apps and tools. An editorial index lists every project with links straight into the live apps; each project then gets its own chapter with a framed screenshot, a diagram of how it works that builds as you scroll, its workflow and its stack. Similar to a design studio's case-study site or a developer portfolio with an app launcher.">
+<meta name="description" content="Princellama: a portfolio of AI tools by Eric Barayuga, with a look under the hood of each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1013;--bg2:#16181d;--line:rgba(236,234,228,.12);--line2:rgba(236,234,228,.22);--ink:#eceae4;--mute:#9c9a93;--acc:#c6f24e;--warm:#ff9a5a;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-size:13px}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:6px;padding:2px 7px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:11px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line2);background:rgba(236,234,228,.04);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--acc);color:#101208;border-color:var(--acc)}
+.tag{font:12px var(--mono);padding:4px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.tag.live{color:var(--acc);border-color:rgba(198,242,78,.4)}.tag.warm{color:var(--warm);border-color:rgba(255,154,90,.45)}
+.glass{border:1px solid var(--line2);background:rgba(22,24,29,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(1192px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 9px 18px;border-radius:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{color:var(--ink)}
+@media(max-width:700px){.links a{display:none}}
+</style>
+<nav class="glass" aria-label="Main">
+  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#c6f24e" stroke-width="1.5"/><path d="M9 20V9h6a3.5 3.5 0 0 1 0 7H9" fill="none" stroke="#eceae4" stroke-width="1.8" stroke-linecap="round"/></svg>Princellama</a>
+  <div class="links">
+    <a href="#index">Index</a><a href="#connect">How it connects</a><a href="#about">About</a>
+    <button class="btn" id="openK" type="button" style="min-height:40px">Jump to <span class="kbd">⌘K</span></button>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;padding:118px 0 30px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(50px,7.4vw,96px);max-width:1000px;margin:12px 0 16px}
+.hero h1 em{color:var(--warm)}
+.lede{font-size:19px;color:#c9c6bf;max-width:620px;margin:0}
+.catbox{margin-top:18px}
+#cats{display:block;width:100%;height:210px}
+.catcap{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);border-top:1px solid var(--line2);padding-top:10px;margin-top:2px}
+.catcap .kbd{min-height:32px;padding:4px 10px}
+.catcap{flex-wrap:wrap}
+.sortgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:end;margin-bottom:12px}
+.code{position:relative;border:1px solid rgba(198,242,78,.28);border-radius:14px;background:rgba(7,9,8,.82);overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.code::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(198,242,78,.04) 0 1px,transparent 1px 3px)}
+.code::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(198,242,78,.07),transparent);animation:scan 4.5s linear infinite;z-index:1}
+@keyframes scan{from{transform:translateY(-60px)}to{transform:translateY(300px)}}
+.chead{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(198,242,78,.16);color:#9fb46f;font-size:12px}
+#code{margin:0;padding:8px 0;font:12.5px/1.68 var(--mono);color:#c9c6bf;counter-reset:ln;overflow-x:auto;height:254px}
+#code .l{display:block;padding-right:12px;white-space:pre;transition:background .15s,color .15s}
+#code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:32px;text-align:right;margin-right:12px;color:#4d5340}
+#code .l.on{background:linear-gradient(90deg,rgba(198,242,78,.24),rgba(198,242,78,.03));color:#f4ffd6;text-shadow:0 0 8px rgba(198,242,78,.5)}
+#code .l.on::before{color:var(--acc)}
+#code .l.on::after{content:"▌";color:var(--acc);margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.k{color:#ff9a5a}.cm{color:#6c7259}.nu{color:#c6f24e}.fn{color:#9ed8ff}
+@media(max-width:900px){.sortgrid{grid-template-columns:minmax(0,1fr)}#code{height:auto}}
+.algos{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pick{display:flex;gap:4px;flex-wrap:wrap}
+.pick button{font:12px var(--mono);color:var(--mute);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 11px;min-height:32px;cursor:pointer}
+.pick button:hover{color:var(--ink);border-color:var(--line2)}
+.pick button[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:#101208}
+@media(max-width:600px){#cats{height:170px}}
+</style>
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="mono reveal" style="color:var(--acc)">Portfolio · Eric Barayuga · Honolulu</div>
+    <h1 class="reveal">Building Tools for <em>Real Work</em></h1>
+    <p class="lede reveal">I run a CPA practice and help seniors with Medicare, and I build my own software with Claude. Pick a project to see how it works under the hood, or jump straight into the app.</p>
+    <div class="catbox reveal">
+      <div class="sortgrid">
+      <canvas id="cats" role="img" aria-label="Ten animals of different sizes sorting themselves from smallest to largest"></canvas>
+      <div class="code" aria-label="The sort's code, with the line that's running lit up">
+        <div class="chead mono"><span id="cfile">mergeSort.js</span><span id="cstats">cmp 0 · moves 0</span></div>
+        <pre id="code"></pre>
+      </div>
+      </div>
+      <div class="catcap mono"><span id="catstep" aria-live="off">merge sort</span><div class="algos"><div role="radiogroup" aria-label="Animal" id="animals" class="pick"></div><span style="width:8px"></span><div role="radiogroup" aria-label="Sorting algorithm" id="algos" class="pick"></div><button type="button" id="catbtn" class="kbd" style="cursor:pointer;background:none">shuffle</button></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#index{padding:30px 0 70px}
+.ix{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.ix li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 4px;text-decoration:none;position:relative}
+.row .num{font:13px var(--mono);color:var(--mute)}
+.row .nm{font-family:var(--serif);font-size:clamp(36px,5vw,64px);line-height:1;transition:color .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.row .ln{display:block;color:var(--mute);font-size:15px;margin-top:8px;max-width:640px}
+.row:hover .nm{color:var(--acc);transform:translateX(8px)}
+.rmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.rmeta a.go{font:13px var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+.rmeta a.go:hover{border-color:var(--acc);color:var(--acc)}
+#float{position:fixed;left:0;top:0;width:300px;aspect-ratio:16/10;z-index:30;pointer-events:none;opacity:0;transform:translate(-9999px,0) scale(.96);transition:opacity .2s;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#float.on{opacity:1}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.row .num{display:none}.rmeta{justify-content:flex-start}}
+@media(hover:none){#float{display:none}}
+.small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sm{background:var(--bg);padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;transition:background .25s}
+.sm:hover{background:var(--bg2)}
+.sm .par{font:12px var(--mono);color:var(--mute)}
+.smshot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:10px;margin-bottom:10px}
+.smshot.ph{display:grid;place-items:center}
+.smshot.ph b{font:400 26px var(--serif);color:var(--mute)}
+.sm h3{font-size:30px}
+.sm p{margin:0;color:#c3c0b8;font-size:15px}
+.sm a{margin-top:auto;align-self:flex-start;font:13px var(--mono);text-decoration:none;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;min-height:40px;display:inline-flex;align-items:center;margin-top:12px}
+.sm a:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:900px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.small{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="index">
+  <div class="wrap">
+    <div class="mono reveal" style="color:var(--mute);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Major projects</span><span>↗ opens the live app</span></div>
+    <ol class="ix" id="ix"></ol>
+    <div class="mono reveal" style="color:var(--mute);margin:64px 0 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Smaller projects</span><span>features and Claude skills inside the big ones</span></div>
+    <div class="small" id="small"></div>
+  </div>
+  <div id="float" aria-hidden="true"></div>
+</section>
+
+<style>
+.chap{border-top:1px solid var(--line);padding:90px 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:start}
+.side{position:sticky;top:100px}
+.side h2{font-size:clamp(48px,6vw,84px);margin:14px 0 16px}
+.side .ln{color:#c9c6bf;font-size:18px;margin:0 0 22px}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.flow li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#c3c0b8}
+.flow li b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;color:var(--acc)}
+.flow li strong{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font:12px var(--mono);border:1px solid var(--line2);border-radius:99px;padding:6px 11px;color:#d7d4cd}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.main{display:grid;gap:22px}
+.cap{font:12px var(--mono);color:var(--mute);letter-spacing:.04em;margin:0 0 10px}
+.browser{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.bbar{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);background:#121418}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#2a2c33}
+.bbar span{flex:1;margin-left:8px;text-align:center;font:12px var(--mono);color:var(--mute);background:#0b0c0f;border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar .mode{display:flex;gap:2px;margin-left:8px}
+.bbar .mode button{font:11px var(--mono);color:var(--mute);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;min-height:28px;cursor:pointer}
+.bbar .mode button[aria-checked=true]{color:#101208;background:var(--acc);border-color:var(--acc)}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.ph{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:var(--mute);font:13px var(--mono);background-color:#13151a;background-image:radial-gradient(circle,rgba(236,234,228,.12) 1px,transparent 1.4px);background-size:12px 12px}
+.ph b{display:block;font:400 34px var(--serif);color:var(--ink);margin-bottom:6px}
+.pipe{border:1px solid var(--line);border-radius:16px;padding:14px;background:radial-gradient(ellipse at 50% 50%,rgba(198,242,78,.05),transparent 60%)}
+.schema{display:block;width:100%;min-width:560px;height:auto}
+.schema .n rect{fill:rgba(24,26,32,.92);stroke:rgba(236,234,228,.22)}
+.schema .n text{fill:#eceae4;font:15px "Geist",system-ui,sans-serif}
+.schema .n text.s{fill:#9c9a93;font:12px "Geist Mono",monospace}
+.schema .col{fill:#9c9a93;font:12px "Geist Mono",monospace;letter-spacing:.04em}
+.schema path{fill:none;stroke:rgba(236,234,228,.18);stroke-width:1.2}
+.schema .core rect{fill:#c6f24e;stroke:none}
+.schema .core text{fill:#101208;font-weight:600}
+.schema .core text.s{fill:#2a3210;font-weight:400}
+.schema .store rect{fill:rgba(255,154,90,.08);stroke:rgba(255,154,90,.45);stroke-dasharray:4 4}
+.js .schema .n{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.js .schema path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .9s ease}
+.js .schema .pulse{opacity:0;transition:opacity .4s 1s}
+.js .built .n{opacity:1;transform:none}.js .built path{stroke-dashoffset:0}.js .built .pulse{opacity:1}
+.js .built path.dash{stroke-dasharray:3 4;stroke-dashoffset:0}
+.term{font:13.5px/1.75 var(--mono);color:#d7d4cd;background:rgba(10,11,13,.7);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;white-space:pre-wrap;min-height:150px}
+.term b{color:var(--acc);font-weight:500}
+.cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:-2px;background:var(--acc);margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ba{position:relative;overflow:hidden;min-height:270px;border:1px solid var(--line);border-radius:14px;--x:50%}
+.ba .pane{position:absolute;inset:0;padding:20px}
+.ba .raw{font:14.5px/1.7 var(--mono);color:#b9b6ae;background:rgba(10,11,13,.7)}
+.ba .out{background:var(--bg2);clip-path:inset(0 0 0 var(--x))}
+.ba dl{margin:0;display:grid;grid-template-columns:70px minmax(0,1fr);gap:9px 12px;font-size:15px}
+.ba dt{color:var(--mute);font:12px var(--mono);padding-top:3px}.ba dd{margin:0}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--acc);transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#101208;display:grid;place-items:center}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr);gap:30px}.side{position:static}.chap{padding:64px 0}}
+</style>
+<div id="chapters"></div>
+
+<style>
+#connect{border-top:1px solid var(--line);padding:90px 0}
+</style>
+<section id="connect">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:26px" class="reveal">
+      <h2 style="font-size:clamp(44px,5.5vw,72px)">How it all connects</h2>
+      <p style="color:var(--mute);margin:0;max-width:420px">Every project shares one engine. Work comes in from mail, records and voice notes, and lands as briefs, paperwork, drafts and apps.</p>
+    </div>
+    <div class="pipe scroll" id="allpipe"></div>
+  </div>
+</section>
+
+<style>
+#about{padding:30px 0 90px}
+.about{border-top:1px solid var(--line);padding-top:56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:end}
+.about p.big{font-family:var(--serif);font-size:clamp(32px,4vw,48px);line-height:1.12;margin:0}
+.about p.big em{color:var(--warm)}
+.facts{display:grid;gap:12px;color:#c3c0b8;font-size:16px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+  <div class="wrap about">
+    <p class="big reveal">By day I run a CPA practice and help seniors with Medicare. By night I build the tools I wish <em>those jobs had come with</em>.</p>
+    <div class="facts reveal">
+      <div><b>Based in</b> Honolulu, Hawaiʻi</div>
+      <div><b>Day jobs</b> CPA · licensed Medicare agent</div>
+      <div><b>Stack</b> Claude, Claude Code, Railway, Notion</div>
+      <div><b>Contact</b> <span class="mono">[YOUR CONTACT EMAIL]</span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Princellama · Eric Barayuga</span><span>Independent projects, not affiliated with Anthropic. Claude is a trademark of Anthropic.</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,9,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#palette{width:min(640px,calc(100% - 24px));margin:12vh auto auto}
+.pbox{border-radius:18px;overflow:hidden}
+.pbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pbar input{flex:1;background:none;border:0;color:var(--ink);font:17px var(--sans);outline:none;min-height:34px}
+#plist{list-style:none;margin:0;padding:8px;max-height:56vh;overflow:auto}
+#plist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:10px;cursor:pointer}
+#plist li small{font:12px var(--mono);color:var(--mute);white-space:nowrap}
+#plist li[aria-selected=true]{background:rgba(198,242,78,.1)}
+</style>
+<dialog id="palette" aria-label="Jump to a project">
+  <div class="pbox glass">
+    <div class="pbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9c9a93" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="text" autocomplete="off" placeholder="Jump to a project or app…" aria-label="Search projects" aria-controls="plist"><span class="kbd">esc</span></div>
+    <ul id="plist" role="listbox" aria-label="Projects and apps"></ul>
+  </div>
+</dialog>
+
+<script>
+{
+document.documentElement.classList.add("js");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)"), coarse = matchMedia("(pointer: coarse)");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+// Each project. "shot" is a screenshot file next to this page (e.g. "shots/jiro.png"); null shows a placeholder frame.
+const P = [
+ {id:"token-ledger", name:"Token Ledger", tag:"Early access", tc:"warm", app:null, page:"/token-ledger/", addr:"Token Ledger · Mac app", shot:"shots/token-ledger.jpg", vid:"shots/token-ledger.mp4",
+  line:"A ledger of what my AI work costs: dollars per task, by project, with plan limits counting down beside it.",
+  stack:["Claude artifact","Desktop app","Claude Code logs","Status line hook"],
+  schema:{in:[["Claude Code logs","~/.claude/projects"],["Status line","5h · weekly limits"],["Your rules","keyword → category"]],core:["Token Ledger","Mac app"],store:["Saved history","per-session totals"],out:[["Cost by category","typical · per call"],["Limits left","countdowns"],["Menu bar","Σ $ today"]]},
+  flow:[["Log","Claude Code writes every model call to a log on the Mac."],["Read","The app reads the logs locally and drops duplicate lines."],["Price","Each kind of token is priced at published API rates."],["Sort","Keyword rules put sessions into projects."],["Keep","Totals are saved, so history outlasts the 30-day log cleanup."]],
+  term:"❯ token-ledger --month\nJIRO        <b>$59.04</b>  673 calls\nMILO        <b>$38.69</b>  499 calls\nCPA         <b>$28.14</b>  331 calls\nMedicare    <b>$9.77</b>   144 calls\n5h 94% left · week 57% · resets Fri"},
+ {id:"toomanytabs", name:"Too Many Tabs", tag:"New", tc:"warm", app:null, page:"toomanytabs/", addr:"Chrome · Too Many Tabs side panel", shot:"shots/toomanytabs.jpg", vid:"shots/toomanytabs.mp4",
+  line:"A Chrome extension where Claude groups my open tabs by task, says which ones I'm done with and why, and keeps a list so nothing is lost.",
+  stack:["Chrome extension","Claude API","Haiku 5.5","chrome.storage"],
+  schema:{in:[["Open tabs","titles · sites"],["Your rules","plain English"],["Safety list","never close"]],core:["Claude","Haiku 5.5"],store:["Recall log","this computer"],out:[["Tab groups","by task"],["Close list","with reasons"],["Auto Close","with undo"]]},
+  flow:[["Scan","The side panel reads every tab's title, site and last use."],["Plan","Claude groups them by task and flags what I'm done with, with a reason for each."],["Guard","Pinned tabs, anything playing, meetings and protected sites never close."],["Recall","Everything closed is logged, so any tab is one click from coming back."]],
+  term:"❯ too-many-tabs scan\n34 tabs · 11 windows\nClaude: <b>7 groups</b> · 2 to close · 4,742 tokens\nclosed 2 → Recall\n32 tabs · <b>2 windows</b>"},
+ {id:"oggi", name:"Oggi", tag:"Private", app:"https://oggi.princellama.com", addr:"oggi.princellama.com/italian", shot:"shots/oggi-dark.jpg", vid:"shots/oggi-dark.mp4", light:["shots/oggi.mp4","shots/oggi.jpg"], dark:["shots/oggi-dark.mp4","shots/oggi-dark.jpg"],
+  line:"My daily command center: briefs, follow-ups, calls, Italian practice and spending.",
+  stack:["Railway","Notion","Claude skills","Gmail"],
+  schema:{in:[["Gmail","client mail"],["Plaud","voice notes"],["TaxDome","CPA chats"]],core:["Oggi","oggi.princellama.com"],store:["Notion","people · tasks · logs"],out:[["Morning brief","7:30 AM"],["Call list","with scripts"],["Pages","coin · italian · fit"]]},
+  flow:[["Capture","Mail, chats and voice notes come in all day."],["File","Claude routes each one into the right Notion database."],["Brief","Morning, afternoon and evening passes write the day's brief."],["Act","Oggi shows what needs me, with links back to the source."]]},
+ {id:"jiro", name:"JIRO", tag:"Live", tc:"live", app:"https://jiro.princellama.com", addr:"jiro.princellama.com", shot:"shots/jiro-dark.jpg", vid:"shots/jiro-dark.mp4", light:["shots/jiro.mp4","shots/jiro.jpg"], dark:["shots/jiro-dark.mp4","shots/jiro-dark.jpg"],
+  line:"Trip planner for friends and family, with a shared photo feed of the trip, plus party games and talk pages.",
+  stack:["Railway","Postgres","Node","Claude API"],
+  schema:{in:[["Flights & bookings","pasted or forwarded"],["Group members","passcode sign-in"],["Talk notes","outlines"]],core:["JIRO","jiro.princellama.com"],store:["Postgres","trips · players"],out:[["Trip pages","itinerary · flights"],["Imposter game","party mode"],["Talk pages","cue cards"]]},
+  flow:[["Plan","Each trip gets its own page with flights, stays and days."],["Share","The group signs in with one passcode."],["Play","Game night runs from the same app."],["Ship","GitHub pushes deploy to Railway automatically."]]},
+ {id:"milo", name:"MILO", tag:"Live", tc:"live", app:"https://maintenancevolunteers.com", addr:"maintenancevolunteers.com", shot:"shots/milo.jpg", vid:"shots/milo.mp4",
+  line:"Maintenance Hub: scheduling and tracking for a volunteer facilities team.",
+  stack:["Railway","Postgres","Built-in manuals"],
+  schema:{in:[["Volunteers","sign-ups"],["Coordinators","admin"],["Facility tasks","recurring"]],core:["MILO","Maintenance Hub"],store:["Database","tasks · people · tools"],out:[["Schedules","who · when"],["Task lists","by area"],["Manuals","how-to guides"]]},
+  flow:[["Set up","Coordinators add recurring tasks and areas."],["Assign","Volunteers pick up tasks that fit their schedule."],["Track","Done, overdue and tools on hand at a glance."],["Teach","Built-in manuals walk new coordinators through it."]]},
+ {id:"casa", name:"Casa Llama", tag:"Private", app:"https://casa.princellama.com", addr:"casa.princellama.com", shot:"shots/casa-dark.jpg", vid:"shots/casa-dark.mp4", light:["shots/casa.mp4","shots/casa.jpg"], dark:["shots/casa-dark.mp4","shots/casa-dark.jpg"],
+  line:"A house app for the family home: who lives where, what needs fixing and what's due.",
+  stack:["Railway","Built on MILO"],
+  schema:{in:[["Family","household"],["Tenants","requests"],["Reminders","seasonal"]],core:["Casa Llama","casa.princellama.com"],store:["Database","rooms · tasks"],out:[["Maintenance list","by room"],["Due dates","calendar"],["House notes","shared"]]},
+  flow:[["Reuse","Started from MILO's codebase, so it shipped in days."],["Log","Anyone in the house can add an issue."],["Remind","Seasonal jobs come back around on their own."]]},
+ {id:"automations", name:"Practice automations", tag:"In daily use", tc:"live", app:null, addr:"Claude · skills", shot:"shots/automations.jpg", vid:"shots/automations.mp4",
+  line:"Claude skills that run the busywork of a CPA and Medicare practice.",
+  stack:["Claude skills","Gmail","Notion","CRM","Browser"],
+  schema:{in:[["Client messages","mail · chats · texts"],["Plan data","carrier tools"],["Forms","enrollment · scope"]],core:["Claude","skills per task"],store:["Notion + CRM","clients · pipeline"],out:[["Plan comparisons","charts"],["Paperwork","filed PDFs"],["Email drafts","for my review"]]},
+  flow:[["Trigger","A message, a form or a call list starts the job."],["Gather","Claude pulls the client's records and plan data."],["Do","It fills the forms, compares plans or drafts the reply."],["Review","Nothing goes out until I read it and press send."]], ba:true},
+ {id:"reel", name:"Reel Studio", tag:"In progress", app:null, addr:"~/Documents/reel-studio", shot:null,
+  line:"An AI video pipeline that turns raw phone clips into captioned vertical reels.",
+  stack:["Claude Code","FFmpeg","MacBook"],
+  schema:{in:[["Phone clips","raw video"],["Script","captions"],["Music","bed track"]],core:["Claude Code","+ FFmpeg"],store:["Repo","presets"],out:[["Vertical reel","9:16 MP4"],["Captions","burned in"],["Posts","social-ready"]]},
+  flow:[["Drop","Raw clips go into the project folder."],["Cut","Claude Code trims, crops to 9:16 and burns in captions."],["Mix","Music is added and faded."],["Post","A finished reel comes out ready to upload."]],
+  term:"❯ reel make clip-04.mov\ntrim 0:04–0:32 · crop <b>9:16</b>\ncaptions: 14 lines burned in\nmusic bed · fade out 1.5s\n→ <b>reel-04.mp4</b> · 0:28 · 11.2 MB"}
+];
+
+// ---------- schema drawing ----------
+function schema(s){
+  const W = 1100, H = 440, cx = 470, cw = 160, cy = 190, nh = 54;
+  const node = (x, y, w, h, t, sub, cls, i) => `<g class="${cls}" style="transition-delay:${i * 70}ms"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/><text x="${x + 16}" y="${y + 24}">${esc(t)}</text><text class="s" x="${x + 16}" y="${y + 42}">${esc(sub)}</text></g>`;
+  const ys = n => { const gap = Math.min(110, (H - 60) / n), mid = H / 2 + 10; return Array.from({length:n}, (_, i) => (mid - (n - 1) * gap / 2) + i * gap - nh / 2); };
+  let paths = "", dots = "", nodes = "", k = 1;
+  ys(s.in.length).forEach((y, i) => {
+    const d = `M230 ${y + nh/2} C 350 ${y + nh/2}, 350 ${cy}, ${cx} ${cy}`;
+    paths += `<path d="${d}"/>`; nodes += node(20, y, 210, nh, s.in[i][0], s.in[i][1], "n", k++);
+    dots += `<circle class="pulse" r="3.2" fill="#c6f24e"><animateMotion dur="${2.4 + i * .4}s" begin="-${.2 + i * .45}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  });
+  nodes += `<g class="n core" style="transition-delay:${k++ * 70}ms"><rect x="${cx}" y="${cy - 40}" width="${cw}" height="80" rx="16"/><text x="${cx + 18}" y="${cy - 4}" style="font-size:20px">${esc(s.core[0])}</text><text class="s" x="${cx + 18}" y="${cy + 18}">${esc(s.core[1])}</text></g>`;
+  const sy = cy + 110;
+  paths += `<path class="dash" d="M${cx + cw/2} ${cy + 40} L ${cx + cw/2} ${sy}"/>`;
+  nodes += node(cx - 10, sy, cw + 20, nh, s.store[0], s.store[1], "n store", k++);
+  ys(s.out.length).forEach((y, i) => {
+    const d = `M${cx + cw} ${cy} C 750 ${cy}, 750 ${y + nh/2}, 870 ${y + nh/2}`;
+    paths += `<path d="${d}"/>`; nodes += node(870, y, 210, nh, s.out[i][0], s.out[i][1], "n", k++);
+    dots += `<circle class="pulse" r="3.2" fill="#ff9a5a"><animateMotion dur="${2.3 + i * .4}s" begin="-${.8 + i * .4}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  });
+  return `<svg class="schema" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out"><text class="col" x="20" y="20">INPUTS</text><text class="col" x="${cx}" y="20">ENGINE</text><text class="col" x="870" y="20">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
+}
+const frame = (p, still = false) => `<div class="browser" data-p="${p.id}"><div class="bbar"><i></i><i></i><i></i><span>${esc(p.addr)}</span>${p.dark && !still ? `<div class="mode" role="radiogroup" aria-label="${esc(p.name)} theme"><button type="button" role="radio" aria-checked="false" data-m="light">Light</button><button type="button" role="radio" aria-checked="true" data-m="dark">Dark</button></div>` : ""}</div>${p.vid && !still ? `<video class="shot" src="${esc(p.vid)}" poster="${esc(p.shot)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} in action"></video>` : p.shot ? `<img class="shot" src="${esc(p.shot)}" alt="${esc(p.name)} screenshot" loading="lazy">` : `<div class="ph"><div><b>${esc(p.name)}</b>Screenshot coming soon</div></div>`}</div>`;
+const appLink = (p, cls = "btn p") => p.app ? `<a class="${cls}" href="${p.app}" target="_blank" rel="noopener">Open app ↗</a>` : "";
+
+// ---------- index ----------
+document.getElementById("ix").innerHTML = P.map((p, i) => `
+  <li class="reveal"><div class="row" data-id="${p.id}">
+    <span class="num">${String(i + 1).padStart(2, "0")}</span>
+    <a href="#${p.id}" style="text-decoration:none"><span class="nm">${esc(p.name)}</span><span class="ln">${esc(p.line)}</span></a>
+    <div class="rmeta"><span class="tag ${p.tc || ""}">${esc(p.tag)}</span>${p.app ? `<a class="go" href="${p.app}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} app">Open ↗</a>` : ""}</div>
+  </div></li>`).join("");
+
+// ---------- smaller projects ----------
+const S = [
+  {name:"Libri", shot:"shots/s-libri.jpg", par:"in Oggi", line:"Chapter summaries, takeaways and quizzes from the books I'm reading.", url:"https://oggi.princellama.com/libri"},
+  {name:"Coin", shot:"shots/s-coin.jpg", par:"in Oggi", line:"A Monopoly board for credit card perks: which card to play on each square, credits to collect, points down the railroads.", url:"https://oggi.princellama.com/coin/strategy"},
+  {name:"Imposter", shot:"shots/s-imposter.jpg", par:"in JIRO", line:"A party game where one player doesn't know the secret word and has to bluff.", url:"https://jiro.princellama.com/imposter"},
+  {name:"Italiano", shot:"shots/s-italiano.jpg", par:"in Oggi", line:"Italian practice: new words, lessons from voice notes, quizzes and readings.", url:"https://oggi.princellama.com/italian"},
+  {name:"CE tracker", par:"in Oggi", line:"Continuing-education credits and license renewals for the licensed pros in the family."},
+  {name:"Fit", par:"in Oggi", line:"Training and food logging toward a personal goal.", url:"https://oggi.princellama.com/fit"},
+  {name:"Talk pages", par:"in JIRO", line:"Turns talk notes into an outline, a full script, cue cards and a picture mode."},
+  {name:"Cinemagraphs", par:"Claude skill", line:"Turns a still travel photo into a looping cinemagraph: drifting clouds, shimmering water."},
+  {name:"Call scripts", par:"Claude skill", line:"Writes a personal call script and voicemail for each person on the day's Medicare call list."}
+];
+document.getElementById("small").innerHTML = S.map(s => `<div class="sm reveal">${s.shot ? `<img class="smshot" src="${s.shot}" alt="${esc(s.name)} screenshot" loading="lazy">` : `<div class="smshot ph" aria-hidden="true"><b>${esc(s.name)}</b></div>`}<span class="par">${esc(s.par)}</span><h3>${esc(s.name)}</h3><p>${esc(s.line)}</p>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)}">Open ↗</a>` : ""}</div>`).join("");
+
+// floating preview that follows the cursor over the index
+const fl = document.getElementById("float");
+document.querySelectorAll(".row").forEach(r => {
+  const p = P.find(x => x.id === r.dataset.id);
+  r.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; fl.innerHTML = frame(p, true); fl.classList.add("on"); });
+  r.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const x = Math.min(innerWidth - 320, e.clientX + 24), y = Math.min(innerHeight - 220, e.clientY - 90); fl.style.transform = `translate(${x}px, ${y}px)`; });
+  r.addEventListener("pointerleave", () => fl.classList.remove("on"));
+});
+
+// ---------- chapters ----------
+document.getElementById("chapters").innerHTML = P.map((p, i) => `
+  <section class="chap" id="${p.id}" aria-labelledby="h-${p.id}"><div class="wrap cgrid">
+    <div class="side">
+      <div style="display:flex;gap:10px;align-items:center"><span class="mono" style="color:var(--mute)">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span><span class="tag ${p.tc || ""}">${esc(p.tag)}</span></div>
+      <h2 id="h-${p.id}">${esc(p.name)}</h2>
+      <p class="ln">${esc(p.line)}${p.tag === "Private" ? " Sign-in required: it holds real family and client data." : ""}</p>
+      <div class="acts">${appLink(p)}${p.page ? `<a class="btn" href="${p.page}">Project page</a>` : ""}</div>
+      <ol class="flow">${p.flow.map((f, j) => `<li><b>${j + 1}</b><span><strong>${esc(f[0])}.</strong> ${esc(f[1])}</span></li>`).join("")}</ol>
+      <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+    </div>
+    <div class="main">
+      <div class="reveal">${frame(p)}</div>
+      <div><p class="cap">UNDER THE HOOD</p><div class="pipe scroll">${schema(p.schema)}</div></div>
+      ${p.term ? `<div><p class="cap">IN ACTION · SAMPLE</p><pre class="term" data-term="${p.id}"></pre></div>` : ""}
+      ${p.ba ? `<div><p class="cap">BEFORE / AFTER · SAMPLE</p><div class="ba"><div class="pane raw">hey eric!! quick q — my wife's bone shot (prolia?) copay, same next yr or no?? should she order now or wait. also new email, use that one pls</div><div class="pane out"><dl><dt>Type</dt><dd>Plan cost question</dd><dt>Drug</dt><dd>Prolia · every 6 months</dd><dt>Asks</dt><dd>2026 vs 2027 · order now?</dd><dt>Also</dt><dd>Update email</dd><dt>Status</dt><dd style="color:var(--acc)">✓ Draft ready for review</dd></dl></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the raw message with what Claude files"><div class="handle" aria-hidden="true"></div></div></div>` : ""}
+    </div>
+  </div></section>`).join("");
+document.getElementById("allpipe").innerHTML = schema({
+  in:[["Gmail","client mail"],["Notion","records"],["TaxDome","CPA chats"],["Plaud","voice notes"],["Terminal","code"]],
+  core:["Claude","Opus 5.5 · skills"], store:["Notion · Postgres","shared data"],
+  out:[["Oggi brief","7:30 AM"],["Paperwork","enrollments"],["Email drafts","for review"],["Apps","JIRO · MILO · Casa"],["Token Ledger","cost by task"]]});
+document.querySelectorAll(".ba").forEach(ba => ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--x", e.target.value + "%")));
+
+// ---------- light / dark switch on app clips ----------
+document.addEventListener("click", e => {
+  const b = e.target.closest(".mode button"); if (!b) return;
+  const box = b.closest(".browser"), p = P.find(x => x.id === box.dataset.p), v = box.querySelector("video");
+  const [src, poster] = p[b.dataset.m];
+  box.querySelectorAll(".mode button").forEach(x => x.setAttribute("aria-checked", x === b));
+  v.poster = poster; v.src = src; if (!reduce.matches) v.play().catch(() => {});
+});
+
+// ---------- app clips play only while on screen ----------
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce.matches) v.play().catch(() => {}); else v.pause(); }), {threshold:.3});
+document.querySelectorAll("video.shot").forEach(v => vio.observe(v));
+
+// ---------- schema builds as it scrolls in; terminals stream ----------
+function stream(el, html){
+  const parts = html.match(/<[^>]+>|&[^;]+;|[\s\S]/g) || [];
+  if (reduce.matches) { el.innerHTML = html; return; }
+  let i = 0, out = "";
+  const tick = () => { for (let n = 0; n < 3 && i < parts.length; n++) out += parts[i++]; el.innerHTML = out + '<span class="cursor" aria-hidden="true"></span>'; if (i < parts.length) setTimeout(tick, 22); };
+  tick();
+}
+const bio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; bio.unobserve(e.target);
+  if (e.target.matches(".pipe")) e.target.classList.add("built");
+  else stream(e.target, P.find(p => p.id === e.target.dataset.term).term);
+}), {threshold:.35});
+document.querySelectorAll(".pipe, [data-term]").forEach(el => reduce.matches && el.matches(".pipe") ? el.classList.add("built") : bio.observe(el));
+
+// ---------- reveals ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach((el, i) => { if (el.closest(".ix")) el.style.transitionDelay = (i % 7) * 50 + "ms"; io.observe(el); });
+
+// ---------- ⌘K launcher ----------
+const pal = document.getElementById("palette"), pq = document.getElementById("pq"), plist = document.getElementById("plist");
+const ACTIONS = P.flatMap(p => [
+  ...(p.app ? [{label:`Open ${p.name}`, hint:p.app.replace("https://", "") + " ↗", go:() => window.open(p.app, "_blank", "noopener")}] : []),
+  {label:`${p.name}: under the hood`, hint:"jump", go:() => document.getElementById(p.id).scrollIntoView({behavior: reduce.matches ? "auto" : "smooth"})}
+]).concat(S.filter(s => s.url).map(s => ({label:`Open ${s.name}`, hint:s.par + " ↗", go:() => window.open(s.url, "_blank", "noopener")})));
+let shown = ACTIONS, sel = 0;
+function drawList(){
+  const q = pq.value.trim().toLowerCase();
+  shown = ACTIONS.filter(a => !q || (a.label + " " + a.hint).toLowerCase().includes(q));
+  sel = Math.min(sel, Math.max(0, shown.length - 1));
+  plist.innerHTML = shown.map((a, i) => `<li role="option" id="o${i}" aria-selected="${i === sel}" data-i="${i}">${esc(a.label)}<small>${esc(a.hint)}</small></li>`).join("") || `<li aria-disabled="true" style="color:var(--mute)">Nothing matches</li>`;
+  pq.setAttribute("aria-activedescendant", shown.length ? "o" + sel : "");
+  plist.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"});
+}
+function openK(){ pq.value = ""; sel = 0; drawList(); pal.showModal(); pq.focus(); }
+const runSel = () => { const a = shown[sel]; if (!a) return; pal.close(); a.go(); };
+document.getElementById("openK").onclick = openK;
+pq.addEventListener("input", () => { sel = 0; drawList(); });
+pq.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { sel = Math.min(sel + 1, shown.length - 1); drawList(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); drawList(); e.preventDefault(); }
+  else if (e.key === "Enter") { runSel(); e.preventDefault(); }
+});
+plist.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) { sel = +li.dataset.i; runSel(); } });
+pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
+addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.open ? pal.close() : openK(); } });
+
+// ---------- hero: cats doing a merge sort ----------
+{
+  const c = document.getElementById("cats"), x2 = c.getContext("2d"), cap = document.getElementById("catstep");
+  const N = 10;
+  let cw = 0, ch = 0, cats = [], steps = [], si = 0, timer = 0, raf = 0, live = true, looking = {x: -1, y: -1}, cmp = [], pivot = -1, algo = "merge";
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Each sort works on a copy of the row (cat ids; a cat's size is id + 1) and records steps to animate.
+  const swapIn = (a, s, i, j) => { s.push({t:"swap", a:a[i], b:a[j], sa:i, sb:j}); [a[i], a[j]] = [a[j], a[i]]; };
+  const SORTS = {
+    merge:{label:"Merge", gen(a, s){
+      const sort = (lo, hi) => {
+        if (hi <= lo) return;
+        const mid = (lo + hi) >> 1; sort(lo, mid); sort(mid + 1, hi);
+        const L = a.slice(lo, mid + 1), R = a.slice(mid + 1, hi + 1);
+        s.push({t:"lift", ids:a.slice(lo, hi + 1), lo, hi});
+        let i = 0, j = 0, k = lo;
+        while (i < L.length && j < R.length) { s.push({t:"cmp", ids:[L[i], R[j]]}); const take = L[i] <= R[j] ? L[i++] : R[j++]; s.push({t:"place", id:take, slot:k}); a[k++] = take; }
+        while (i < L.length) { s.push({t:"place", id:L[i], slot:k}); a[k++] = L[i++]; }
+        while (j < R.length) { s.push({t:"place", id:R[j], slot:k}); a[k++] = R[j++]; }
+      };
+      sort(0, N - 1);
+    }},
+    bubble:{label:"Bubble", gen(a, s){
+      for (let i = 0; i < N - 1; i++) { let swapped = false;
+        for (let j = 0; j < N - 1 - i; j++) { s.push({t:"cmp", ids:[a[j], a[j + 1]]}); if (a[j] > a[j + 1]) { swapIn(a, s, j, j + 1); swapped = true; } }
+        if (!swapped) break; }
+    }},
+    insertion:{label:"Insertion", gen(a, s){
+      for (let i = 1; i < N; i++) for (let j = i; j > 0; j--) { s.push({t:"cmp", ids:[a[j - 1], a[j]]}); if (a[j - 1] > a[j]) swapIn(a, s, j - 1, j); else break; }
+    }},
+    selection:{label:"Selection", gen(a, s){
+      for (let i = 0; i < N - 1; i++) { let m = i;
+        for (let j = i + 1; j < N; j++) { s.push({t:"cmp", ids:[a[m], a[j]]}); if (a[j] < a[m]) m = j; }
+        if (m !== i) swapIn(a, s, i, m); }
+    }},
+    quick:{label:"Quick", gen(a, s){
+      const qs = (lo, hi) => {
+        if (lo >= hi) return;
+        const p = a[hi]; s.push({t:"pivot", id:p}); let i = lo;
+        for (let j = lo; j < hi; j++) { s.push({t:"cmp", ids:[a[j], p]}); if (a[j] < p) { if (i !== j) swapIn(a, s, i, j); i++; } }
+        if (i !== hi) { swapIn(a, s, i, hi); s[s.length - 1].line = 7; }
+        s.push({t:"pivot", id:-1}); qs(lo, i - 1); qs(i + 1, hi);
+      };
+      qs(0, N - 1);
+    }}
+  };
+  // The code shown beside the cats, and which line each kind of step runs
+  const CODE = {
+    merge:{file:"mergeSort.js", map:{lift:5, cmp:7, place:8}, src:
+`function mergeSort(cats, lo, hi) {
+  if (hi <= lo) return;
+  const mid = (lo + hi) >> 1;
+  mergeSort(cats, lo, mid);
+  mergeSort(cats, mid + 1, hi);
+  lift(cats, lo, hi);           // pull the range up
+  while (left.length && right.length)
+    if (left[0] <= right[0])    // compare
+      place(left.shift());      // drop into slot
+    else place(right.shift());
+  placeRest(left, right);
+}`},
+    bubble:{file:"bubbleSort.js", map:{cmp:3, swap:4}, src:
+`for (let i = 0; i < n - 1; i++) {
+  let swapped = false;
+  for (let j = 0; j < n - 1 - i; j++) {
+    if (cats[j] > cats[j + 1]) {   // compare
+      swap(cats, j, j + 1);        // swap neighbors
+      swapped = true;
+    }
+  }
+  if (!swapped) break;
+}`},
+    insertion:{file:"insertionSort.js", map:{cmp:2, swap:3}, src:
+`for (let i = 1; i < n; i++) {
+  for (let j = i; j > 0; j--) {
+    if (cats[j - 1] > cats[j])     // compare
+      swap(cats, j - 1, j);        // shift left
+    else break;
+  }
+}`},
+    selection:{file:"selectionSort.js", map:{cmp:3, swap:4}, src:
+`for (let i = 0; i < n - 1; i++) {
+  let min = i;
+  for (let j = i + 1; j < n; j++)
+    if (cats[j] < cats[min]) min = j;  // compare
+  if (min !== i) swap(cats, i, min);   // smallest to front
+}`},
+    quick:{file:"quickSort.js", map:{pivot:2, cmp:5, swap:6}, src:
+`function quickSort(cats, lo, hi) {
+  if (lo >= hi) return;
+  const pivot = cats[hi];        // pick pivot
+  let i = lo;
+  for (let j = lo; j < hi; j++)
+    if (cats[j] < pivot)         // compare
+      swap(cats, i++, j);        // move left
+  swap(cats, i, hi);             // pivot home
+  quickSort(cats, lo, i - 1);
+  quickSort(cats, i + 1, hi);
+}`}
+  };
+  const pre = document.getElementById("code"), cstats = document.getElementById("cstats");
+  let nCmp = 0, nMove = 0, lines = [];
+  const hl = line => {
+    const i = line.indexOf("//"), code = i < 0 ? line : line.slice(0, i), com = i < 0 ? "" : line.slice(i);
+    let h = esc(code).replace(/\b(function|for|let|const|if|else|while|return|break)\b/g, '<span class="k">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="nu">$1</span>').replace(/\b([a-zA-Z]+)(?=\()/g, '<span class="fn">$1</span>');
+    return h + (com ? `<span class="cm">${esc(com)}</span>` : "");
+  };
+  function showCode(){
+    const c = CODE[algo]; document.getElementById("cfile").textContent = c.file;
+    pre.innerHTML = c.src.split("\n").map(l => `<span class="l">${hl(l)}</span>`).join("");
+    lines = [...pre.children]; nCmp = nMove = 0; cstats.textContent = "cmp 0 · moves 0";
+  }
+  function lightLine(s){
+    const n = s.line ?? CODE[algo].map[s.t];
+    if (s.t === "cmp") nCmp++; if (s.t === "swap" || s.t === "place") nMove++;
+    cstats.textContent = `cmp ${nCmp} · moves ${nMove}`;
+    if (n == null && s.t !== "done") return;
+    lines.forEach((el, i) => el.classList.toggle("on", i === n));
+  }
+  const name = () => SORTS[algo].label.toLowerCase() + " sort";
+  function plan(){
+    const order = shuffle([...Array(N).keys()]);
+    cats = order.map((id, slot) => ({id, size:id + 1, slot, x:slot, y:0, ty:0, hop:0}));
+    steps = []; SORTS[algo].gen(order.slice(), steps); steps.push({t:"done"});
+    si = 0; cmp = []; pivot = -1; cap.textContent = name(); showCode();
+  }
+  function finish(){ cats.forEach(k => { k.slot = k.id; k.x = k.id; k.y = k.ty = 0; }); cmp = []; pivot = -1; cap.textContent = name() + " · sorted"; }
+  function apply(s){
+    lightLine(s);
+    const byId = id => cats.find(k => k.id === id);
+    if (s.t === "lift") { s.ids.forEach(id => byId(id).ty = 1); cmp = []; cap.textContent = `${name()} · merging slots ${s.lo + 1}–${s.hi + 1}`; }
+    else if (s.t === "cmp") { cmp = s.ids; cap.textContent = `${name()} · comparing ${s.ids[0] + 1} and ${s.ids[1] + 1}`; }
+    else if (s.t === "place") { const k = byId(s.id); k.slot = s.slot; k.ty = 0; k.hop = 1; }
+    else if (s.t === "swap") { const A = byId(s.a), B = byId(s.b); A.slot = s.sb; B.slot = s.sa; A.hop = B.hop = 1; cap.textContent = `${name()} · swapping ${s.a + 1} and ${s.b + 1}`; }
+    else if (s.t === "pivot") { pivot = s.id; if (s.id > -1) cap.textContent = `${name()} · pivot is ${s.id + 1}`; }
+    else if (s.t === "done") { cmp = []; pivot = -1; cats.forEach((k, i) => k.hop = 1 + i * .08); cap.textContent = `${name()} · sorted in ${steps.length - 1} steps`; }
+  }
+  const DELAY = {lift:320, cmp:190, place:230, swap:230, pivot:380, done:0};
+  function size(){ const d = Math.min(2, devicePixelRatio || 1); cw = c.clientWidth; ch = c.clientHeight; c.width = cw * d; c.height = ch * d; x2.setTransform(d,0,0,d,0,0); draw(); }
+  function cat(cx, base, h, col, sizeLabel, hop){
+    const r = h * .22, hy = base - h * .78 - hop;
+    const by = base - hop;
+    x2.fillStyle = col; x2.strokeStyle = col;
+    x2.lineWidth = Math.max(2, h * .07); x2.lineCap = "round";
+    x2.beginPath(); x2.moveTo(cx + h * .24, by - h * .08); x2.quadraticCurveTo(cx + h * .58, by - h * .14, cx + h * .44, by - h * .52); x2.stroke();
+    x2.beginPath(); x2.ellipse(cx, by - h * .34, h * .3, h * .34, 0, 0, 6.283); x2.fill();
+    x2.beginPath(); x2.arc(cx, hy, r, 0, 6.283); x2.fill();
+    x2.beginPath(); x2.moveTo(cx - r * .95, hy - r * .15); x2.lineTo(cx - r * .72, hy - r * 1.3); x2.lineTo(cx - r * .12, hy - r * .82); x2.fill();
+    x2.beginPath(); x2.moveTo(cx + r * .95, hy - r * .15); x2.lineTo(cx + r * .72, hy - r * 1.3); x2.lineTo(cx + r * .12, hy - r * .82); x2.fill();
+    let lx = 0, ly = 0;
+    if (looking.x > -1) { const dx = looking.x - cx, dy = looking.y - hy, d = Math.hypot(dx, dy) || 1; lx = dx / d * r * .09; ly = dy / d * r * .09; }
+    x2.fillStyle = "#0f1013";
+    x2.beginPath(); x2.ellipse(cx - r * .38 + lx, hy - r * .02 + ly, r * .13, r * .17, 0, 0, 6.283); x2.fill();
+    x2.beginPath(); x2.ellipse(cx + r * .38 + lx, hy - r * .02 + ly, r * .13, r * .17, 0, 0, 6.283); x2.fill();
+    x2.fillStyle = "#9c9a93"; x2.font = `12px "Geist Mono", monospace`; x2.textAlign = "center";
+    x2.fillText(sizeLabel, cx, base + 18);
+  }
+  function llama(cx, base, h, col, sizeLabel, hop){
+    const by = base - hop, s = h * .92;
+    x2.fillStyle = col; x2.strokeStyle = col; x2.lineCap = "round";
+    x2.lineWidth = Math.max(2, s * .055);
+    for (const dx of [-.17, -.07, .08, .17]) { x2.beginPath(); x2.moveTo(cx + dx * s, by - s * .36); x2.lineTo(cx + dx * s, by); x2.stroke(); }
+    x2.beginPath(); x2.ellipse(cx, by - s * .44, s * .27, s * .14, 0, 0, 6.283); x2.fill();
+    x2.beginPath(); x2.ellipse(cx - s * .27, by - s * .5, s * .05, s * .07, -.5, 0, 6.283); x2.fill();
+    x2.lineWidth = Math.max(3, s * .11);
+    x2.beginPath(); x2.moveTo(cx + s * .17, by - s * .48); x2.lineTo(cx + s * .2, by - s * .88); x2.stroke();
+    x2.beginPath(); x2.ellipse(cx + s * .26, by - s * .92, s * .12, s * .07, .15, 0, 6.283); x2.fill();
+    x2.lineWidth = Math.max(1.5, s * .035);
+    for (const dx of [.15, .21]) { x2.beginPath(); x2.moveTo(cx + dx * s, by - s * .96); x2.lineTo(cx + (dx - .02) * s, by - s * 1.06); x2.stroke(); }
+    let lx = 0, ly = 0;
+    if (looking.x > -1) { const ex = cx + s * .25, ey = by - s * .94, dx = looking.x - ex, dy = looking.y - ey, d = Math.hypot(dx, dy) || 1; lx = dx / d * s * .012; ly = dy / d * s * .012; }
+    x2.fillStyle = "#0f1013"; x2.beginPath(); x2.arc(cx + s * .25 + lx, by - s * .94 + ly, Math.max(1.6, s * .022), 0, 6.283); x2.fill();
+    x2.fillStyle = "#9c9a93"; x2.font = `12px "Geist Mono", monospace`; x2.textAlign = "center";
+    x2.fillText(sizeLabel, cx, base + 18);
+  }
+  let animal = "cat";
+  function draw(){
+    x2.clearRect(0, 0, cw, ch);
+    const slotW = cw / N, maxH = Math.min(130, slotW * 1.05, ch * .5), base = ch - 28, lift = Math.min(70, ch * .3);
+    x2.strokeStyle = "rgba(236,234,228,.18)"; x2.lineWidth = 1;
+    for (const k of cats) {
+      const h = maxH * (.42 + .58 * k.size / N), cx = slotW * (k.x + .5);
+      const col = cmp.includes(k.id) ? "#c6f24e" : (k.y > .05 || k.id === pivot) ? "#ff9a5a" : "rgba(236,234,228,.86)";
+      (animal === "cat" ? cat : llama)(cx, base - k.y * lift, h, col, String(k.size), Math.sin(Math.min(1, k.hop) * Math.PI) * 10);
+    }
+  }
+  function frame(){
+    let moving = false;
+    for (const k of cats) {
+      const dx = k.slot - k.x, dy = k.ty - k.y;
+      k.x += dx * .18; k.y += dy * .2;
+      if (k.hop > 0) { k.hop = Math.max(0, k.hop - .06); moving = true; }
+      if (Math.abs(dx) > .002 || Math.abs(dy) > .002) moving = true;
+    }
+    draw();
+    raf = live ? requestAnimationFrame(frame) : 0;
+  }
+  function tick(){
+    if (!live) return;
+    if (si < steps.length) { apply(steps[si++]); timer = setTimeout(tick, DELAY[steps[si - 1].t] ?? 250); }
+    else timer = setTimeout(() => { plan(); tick(); }, 2600);
+  }
+  function startCats(){ if (reduce.matches) { plan(); finish(); draw(); return; } if (!raf) raf = requestAnimationFrame(frame); if (!timer) tick(); }
+  function stopCats(){ live = false; cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); timer = 0; }
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { live = true; startCats(); } else stopCats(); }).observe(c);
+  const restart = () => { clearTimeout(timer); timer = 0; plan(); if (reduce.matches) { finish(); draw(); } else { live = true; startCats(); } };
+  document.getElementById("catbtn").onclick = restart;
+  const an = document.getElementById("animals");
+  an.innerHTML = [["cat","Cats"],["llama","Llamas"]].map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === animal}" data-k="${k}">${v}</button>`).join("");
+  an.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; animal = b.dataset.k; an.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); draw(); });
+  const ab = document.getElementById("algos");
+  ab.innerHTML = Object.entries(SORTS).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === algo}" data-a="${k}">${v.label}</button>`).join("");
+  ab.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; algo = b.dataset.a; ab.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); restart(); });
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const b = c.getBoundingClientRect(); looking = {x: e.clientX - b.left, y: e.clientY - b.top}; });
+  reduce.addEventListener("change", () => { if (reduce.matches) { stopCats(); finish(); draw(); } else { live = true; startCats(); } });
+  new ResizeObserver(size).observe(c);
+  plan(); size();
+}
+
+// ---------- hero: dithered dot field, live ASCII near the cursor ----------
+const cv = document.getElementById("field"), g = cv.getContext("2d"), hero = document.querySelector(".hero");
+let W = 0, H = 0, mx = -999, my = -999, tx = -999, ty = -999, running = false, visible = true, t = 0;
+const RAMP = " .:-=+*#%@";
+function size(){ const dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr,0,0,dpr,0,0); draw(); }
+function draw(){
+  g.clearRect(0,0,W,H);
+  const step = W < 600 ? 22 : 18, R = 230;
+  g.font = `500 ${step - 4}px "Geist Mono", ui-monospace, monospace`; g.textAlign = "center"; g.textBaseline = "middle";
+  for (let y = step/2; y < H; y += step) for (let x = step/2; x < W; x += step) {
+    const bayer = [0,.5,.75,.25][((x/step|0)&1) + (((y/step|0)&1)<<1)];
+    const wave = .5 + .5 * Math.sin(x * .012 + y * .018 + t * .6);
+    const dx = x - mx, dy = y - my, d = Math.sqrt(dx*dx + dy*dy), near = d < R ? 1 - d / R : 0;
+    const fade = Math.min(1, x / W * 1.4) * (1 - y / H * .5);
+    if (near > .18) { const k = Math.min(RAMP.length - 1, Math.floor((near * .8 + wave * .35) * RAMP.length)); g.fillStyle = `rgba(198,242,78,${(.25 + near * .7) * fade})`; g.fillText(RAMP[k], x, y); continue; }
+    if (wave * fade < bayer * .9) continue;
+    const r = (.55 + wave * .7) * fade; g.fillStyle = `rgba(236,234,228,${.07 + wave * .1})`; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+}
+function loop(){ if (!running) return; t += .016; mx += (tx - mx) * .12; my += (ty - my) * .12; draw(); requestAnimationFrame(loop); }
+function start(){ if (running || reduce.matches || coarse.matches || !visible) return; running = true; requestAnimationFrame(loop); }
+hero.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const b = cv.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; if (mx < -900) { mx = tx; my = ty; } });
+hero.addEventListener("pointerleave", () => { tx = ty = -999; });
+const hio = new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : (running = false); }); hio.observe(hero);
+reduce.addEventListener("change", () => { reduce.matches ? (running = false, draw()) : start(); });
+const ro = new ResizeObserver(size); ro.observe(cv); size();
+}
+</script>
+</body>
+</html>
