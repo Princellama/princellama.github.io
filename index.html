@@ -189,6 +189,10 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
 .term b{color:var(--acc);font-weight:500}
 .cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:-2px;background:var(--acc);margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gal figure{margin:0}.gal video,.gal img{display:block;width:100%;aspect-ratio:760/460;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#14161c}
+.gal figcaption{font:12px var(--mono);color:var(--mute);margin-top:6px}
+@media(max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
 .ba{position:relative;overflow:hidden;min-height:270px;border:1px solid var(--line);border-radius:14px;--x:50%}
 .ba .pane{position:absolute;inset:0;padding:20px}
 .ba .raw{font:14.5px/1.7 var(--mono);color:#b9b6ae;background:rgba(10,11,13,.7)}
@@ -273,7 +277,7 @@ const P = [
   schema:{in:[["Claude Code logs","~/.claude/projects"],["Status line","5h · weekly limits"],["Your rules","keyword → category"]],core:["Token Ledger","Mac app"],store:["Saved history","per-session totals"],out:[["Cost by category","typical · per call"],["Limits left","countdowns"],["Menu bar","Σ $ today"]]},
   flow:[["Log","Claude Code writes every model call to a log on the Mac."],["Read","The app reads the logs locally and drops duplicate lines."],["Price","Each kind of token is priced at published API rates."],["Sort","Keyword rules put sessions into projects."],["Keep","Totals are saved, so history outlasts the 30-day log cleanup."]],
   term:"❯ token-ledger --month\nJIRO        <b>$59.04</b>  673 calls\nMILO        <b>$38.69</b>  499 calls\nCPA         <b>$28.14</b>  331 calls\nMedicare    <b>$9.77</b>   144 calls\n5h 94% left · week 57% · resets Fri"},
- {id:"toomanytabs", name:"Too Many Tabs", tag:"New", tc:"warm", app:null, page:"toomanytabs/", addr:"Chrome · Too Many Tabs side panel", shot:"shots/toomanytabs.jpg", vid:"shots/toomanytabs.mp4",
+ {id:"toomanytabs", name:"Too Many Tabs", tag:"New", tc:"warm", app:"/TooManyTabs/", appLabel:"See the extension", addr:"princellama.com/TooManyTabs", gallery:[["shots/tmt-suggest.mp4","shots/tmt-suggest.jpg","Claude explains every pick"],["shots/tmt-recall.mp4","shots/tmt-recall.jpg","Recall brings tabs back"],["shots/tmt-rules.mp4","shots/tmt-rules.jpg","Rules in plain English"],[null,"toomanytabs/media/schema-human.jpg","How it works"]], shot:"shots/toomanytabs.jpg", vid:"shots/toomanytabs.mp4",
   line:"A Chrome extension where Claude groups my open tabs by task, says which ones I'm done with and why, and keeps a list so nothing is lost.",
   stack:["Chrome extension","Claude API","Haiku 5.5","chrome.storage"],
   schema:{in:[["Open tabs","titles · sites"],["Your rules","plain English"],["Safety list","never close"]],core:["Claude","Haiku 5.5"],store:["Recall log","this computer"],out:[["Tab groups","by task"],["Close list","with reasons"],["Auto Close","with undo"]]},
@@ -335,14 +339,15 @@ function schema(s){
   return `<svg class="schema" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out"><text class="col" x="20" y="20">INPUTS</text><text class="col" x="${cx}" y="20">ENGINE</text><text class="col" x="870" y="20">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
 }
 const frame = (p, still = false) => `<div class="browser" data-p="${p.id}"><div class="bbar"><i></i><i></i><i></i><span>${esc(p.addr)}</span>${p.dark && !still ? `<div class="mode" role="radiogroup" aria-label="${esc(p.name)} theme"><button type="button" role="radio" aria-checked="false" data-m="light">Light</button><button type="button" role="radio" aria-checked="true" data-m="dark">Dark</button></div>` : ""}</div>${p.vid && !still ? `<video class="shot" src="${esc(p.vid)}" poster="${esc(p.shot)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} in action"></video>` : p.shot ? `<img class="shot" src="${esc(p.shot)}" alt="${esc(p.name)} screenshot" loading="lazy">` : `<div class="ph"><div><b>${esc(p.name)}</b>Screenshot coming soon</div></div>`}</div>`;
-const appLink = (p, cls = "btn p") => p.app ? `<a class="${cls}" href="${p.app}" target="_blank" rel="noopener">Open app ↗</a>` : "";
+const ext = u => /^https?:/.test(u);
+const appLink = (p, cls = "btn p") => p.app ? `<a class="${cls}" href="${p.app}"${ext(p.app) ? ' target="_blank" rel="noopener"' : ""}>${esc(p.appLabel || "Open app")}${ext(p.app) ? " ↗" : " →"}</a>` : "";
 
 // ---------- index ----------
 document.getElementById("ix").innerHTML = P.map((p, i) => `
   <li class="reveal"><div class="row" data-id="${p.id}">
     <span class="num">${String(i + 1).padStart(2, "0")}</span>
     <a href="#${p.id}" style="text-decoration:none"><span class="nm">${esc(p.name)}</span><span class="ln">${esc(p.line)}</span></a>
-    <div class="rmeta"><span class="tag ${p.tc || ""}">${esc(p.tag)}</span>${p.app ? `<a class="go" href="${p.app}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} app">Open ↗</a>` : ""}</div>
+    <div class="rmeta"><span class="tag ${p.tc || ""}">${esc(p.tag)}</span>${p.app ? `<a class="go" href="${p.app}"${ext(p.app) ? ' target="_blank" rel="noopener"' : ""} aria-label="Open ${esc(p.name)}">Open ${ext(p.app) ? "↗" : "→"}</a>` : ""}</div>
   </div></li>`).join("");
 
 // ---------- smaller projects ----------
@@ -383,6 +388,7 @@ document.getElementById("chapters").innerHTML = P.map((p, i) => `
       <div class="reveal">${frame(p)}</div>
       <div><p class="cap">UNDER THE HOOD</p><div class="pipe scroll">${schema(p.schema)}</div></div>
       ${p.term ? `<div><p class="cap">IN ACTION · SAMPLE</p><pre class="term" data-term="${p.id}"></pre></div>` : ""}
+      ${p.gallery ? `<div><p class="cap">MORE CLIPS · CONCEPT</p><div class="gal">${p.gallery.map(g => `<figure>${g[0] ? `<video class="shot" src="${esc(g[0])}" poster="${esc(g[1])}" muted loop playsinline preload="metadata" aria-label="${esc(g[2])}"></video>` : `<a href="${esc(g[1])}" target="_blank" rel="noopener"><img src="${esc(g[1])}" alt="${esc(g[2])}" loading="lazy"></a>`}<figcaption>${esc(g[2])}</figcaption></figure>`).join("")}</div></div>` : ""}
       ${p.ba ? `<div><p class="cap">BEFORE / AFTER · SAMPLE</p><div class="ba"><div class="pane raw">hey eric!! quick q — my wife's bone shot (prolia?) copay, same next yr or no?? should she order now or wait. also new email, use that one pls</div><div class="pane out"><dl><dt>Type</dt><dd>Plan cost question</dd><dt>Drug</dt><dd>Prolia · every 6 months</dd><dt>Asks</dt><dd>2026 vs 2027 · order now?</dd><dt>Also</dt><dd>Update email</dd><dt>Status</dt><dd style="color:var(--acc)">✓ Draft ready for review</dd></dl></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the raw message with what Claude files"><div class="handle" aria-hidden="true"></div></div></div>` : ""}
     </div>
   </div></section>`).join("");
@@ -427,7 +433,7 @@ document.querySelectorAll(".reveal").forEach((el, i) => { if (el.closest(".ix"))
 // ---------- ⌘K launcher ----------
 const pal = document.getElementById("palette"), pq = document.getElementById("pq"), plist = document.getElementById("plist");
 const ACTIONS = P.flatMap(p => [
-  ...(p.app ? [{label:`Open ${p.name}`, hint:p.app.replace("https://", "") + " ↗", go:() => window.open(p.app, "_blank", "noopener")}] : []),
+  ...(p.app ? [{label:`Open ${p.name}`, hint:ext(p.app) ? p.app.replace("https://", "") + " ↗" : "princellama.com" + p.app.replace(/\/$/, ""), go:() => ext(p.app) ? window.open(p.app, "_blank", "noopener") : (location.href = p.app)}] : []),
   {label:`${p.name}: under the hood`, hint:"jump", go:() => document.getElementById(p.id).scrollIntoView({behavior: reduce.matches ? "auto" : "smooth"})}
 ]).concat(S.filter(s => s.url).map(s => ({label:`Open ${s.name}`, hint:s.par + " ↗", go:() => window.open(s.url, "_blank", "noopener")})));
 let shown = ACTIONS, sel = 0;
