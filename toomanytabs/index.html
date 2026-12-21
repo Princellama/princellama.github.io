@@ -51,6 +51,7 @@ img{max-width:100%;display:block}
 .hero h1{font-size:clamp(40px,5.4vw,62px);font-weight:800}
 .hero .lead{font-size:19px;margin:18px 0 26px;max-width:34em}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.dlnote{font-size:13.5px;margin-top:10px;color:light-dark(#21405f,#a9bfd6)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
 .stat{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border-radius:14px;padding:12px 14px}
 .stat b{display:block;font-family:Outfit,Inter,sans-serif;font-size:24px;line-height:1.1}
@@ -63,7 +64,8 @@ img{max-width:100%;display:block}
   <div>
     <h1>Your tabs aren't a to-do list.</h1>
     <p class="lead">Too Many Tabs is a Chrome extension that hands your open tabs to Claude. Claude groups them by what you're working on, tells you which ones you're done with and why, and keeps a list of everything it closes so you can get any of it back.</p>
-    <div class="ctas"><a class="btn a" href="#build">Build it with Claude</a><a class="btn b" href="#features">See it work</a></div>
+    <div class="ctas"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.2.0.zip" download>Download the extension</a><a class="btn b" href="#install">How to install</a></div>
+    <p class="dlnote">Free · version 1.2 · Chrome on Mac or Windows · uses your own Claude API key</p>
     <div class="stats">
       <div class="stat"><b>34 → 32</b><span>tabs, from 11 windows down to 2</span></div>
       <div class="stat"><b>7 groups</b><span>made in one click, by task, not website</span></div>
@@ -247,7 +249,8 @@ img{max-width:100%;display:block}
 </style>
 <section class="install" id="install"><div class="wrap">
   <h2>How to install</h2>
-  <p class="sub">Once Claude hands you the .zip, unzip it somewhere permanent, like Documents. Chrome runs the extension from that folder, so don't delete it. Setup takes about two minutes.</p>
+  <p class="sub">Download the .zip (or build your own copy with Claude above), unzip it somewhere permanent like Documents, then follow these steps. Chrome runs the extension from that folder, so don't delete it. Setup takes about two minutes.</p>
+  <p style="margin:-8px 0 30px"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.2.0.zip" download>Download too-many-tabs-1.2.0.zip</a></p>
   <div class="steps">
     <div class="st"><h3>Load it into Chrome</h3><ol>
       <li>Go to <code>chrome://extensions</code></li>
@@ -297,7 +300,8 @@ img{max-width:100%;display:block}
   <details><summary>What does Claude actually see?</summary><p>Each tab's title, site and page path, how long since you used it, and flags such as pinned or duplicate. The ?query part of addresses is left out unless you turn it on. Claude never sees page contents, passwords or cookies.</p></details>
   <details><summary>What does it cost?</summary><p>You use your own Claude API key. A scan of about 30 tabs is roughly 4,500 tokens on Haiku, a fraction of a cent. The plan is reused for 15 minutes, and rules you write run with no API cost.</p></details>
   <details><summary>Could it close something I need?</summary><p>Close Tabs never closes anything until you check it. Auto Close only takes the "safe to close" ones. Pinned tabs, anything playing, the tab you're on, meetings, Flown and your protected sites are always skipped. Everything closed is in Recall, and Undo is one click.</p></details>
-  <details><summary>Is it on the Chrome Web Store?</summary><p>Not yet. It's built with Claude and loaded with Chrome's Load unpacked, which takes about two minutes. Use the build spec above to make your own copy.</p></details>
+  <details><summary>Is it on the Chrome Web Store?</summary><p>Not yet. For now, download the .zip and load it with Chrome's Load unpacked, which takes about two minutes. Chrome may remind you at startup that a developer-mode extension is on; that's expected. You can also build your own copy with Claude using the build spec.</p></details>
+  <details><summary>What about my privacy?</summary><p>Requests go straight from your browser to Anthropic with your own API key. Your key, settings and closed-tab history stay in your Chrome profile, and nothing is sent to Prince Llama Labs. <a href="https://princellama.com/toomanytabs/privacy/">Read the privacy policy</a>.</p></details>
 </div></section>
 
 <style>
@@ -322,7 +326,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .zoom.on{display:grid}
 .zoom img{max-height:92vh;max-width:96vw;border-radius:10px}
 </style>
-<footer><div class="wrap"><span>Too Many Tabs · a Prince Llama Labs project</span><a href="https://princellama.com">princellama.com</a></div></footer>
+<footer><div class="wrap"><span>Too Many Tabs · a Prince Llama Labs project</span><span><a href="https://princellama.com/toomanytabs/privacy/">Privacy</a> · <a href="https://princellama.com">princellama.com</a></span></div></footer>
 <div class="zoom" id="zoom" role="dialog" aria-label="Screenshot"><img alt=""></div>
 
 <script>
