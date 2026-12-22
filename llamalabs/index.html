@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Llama Labs · AI resource library</title>
+<meta name="claude:search" content="A free AI resource library with an Academy of short AI lessons and a bot-building guide, a Prompt Library, and Grok Bots and Claude Bots pages that show each bot's workflow schema, settings and an animated demo. A TesLLama page, headed Electric Llama with the llama logo shooting lightning bolts, shows recent Tesla and Cybercab news, a TSLA stock chart, animated Grok prompt cards for the car, an owner's car stats and photos, and Optimus robot info. The Herd, a community page, lets people make a profile, copy a prompt that has their AI write a bot card, paste it and preview the draft with its workflow schema before submitting. Dark navy home header with a drifting sky-blue and pink glow, faint scrolling code and flickering lightning around a llama-in-sunglasses logo, a scrolling what's-new ribbon, and tiles that tilt and glow under the cursor; sky-blue, pink and Tesla-red accents.">
+<meta name="description" content="Figuring out AI, one experiment at a time: an Academy of short lessons, a prompt library, a bot-building guide and the bots built in the lab.">
+<link rel="icon" href="logos/llama-labs-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0b1220);--card:light-dark(#fff,#121b2e);--ink:light-dark(#0f172a,#e6edf7);--ink2:light-dark(#475569,#a7b3c6);--line:light-dark(#e2e8f0,#22304a);--navy:#0b1220;--sky:#38bdf8;--pink:#e879f9;--orange:#fb923c;--skyink:light-dark(#0369a1,#7dd3fc);--on:light-dark(#0b1220,#38bdf8);--onink:light-dark(#fff,#0b1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--skyink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;background:#000;object-fit:cover}
+.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{background:#ffffff14;color:#fff}
+.links a[aria-current=page]{background:#ffffff1f;color:#fff}
+@media(max-width:820px){.links{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%}.links a{flex:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Prince Llama Labs home"><img src="logos/llama-labs-icon.png" alt="" width="40" height="40">Prince Llama Labs</a>
+      <div class="links" id="links">
+        <a href="#home">Home</a><a href="#academy">Academy</a><a href="#prompts">Prompt Library</a><a href="#grokbots">Grok Bots</a><a href="#claudebots">Claude Bots</a><a href="#tesla" aria-label="TesLLama"><span class="tr">Tes</span>L<span class="tr">La</span>ma</a><a href="#herd">The Herd</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<style>
+.homehero{background:radial-gradient(circle at 85% 0%,#1e3a8a 0,var(--navy) 60%);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-block:24px 48px}
+.eyebrow{font-family:Poppins;font-weight:700;font-size:15px;color:#e2e8f0}
+.eyebrow b{background:linear-gradient(90deg,var(--sky),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;margin:12px 0 16px;color:#fff}
+.hero p{color:#cbd5e1;font-size:18px;max-width:34em;margin:0}
+.art{justify-self:center;width:min(100%,420px)}
+.art img{width:100%;height:auto;display:block;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 55%,transparent 100%)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:0}.art{width:min(70%,300px);order:-1}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;padding:32px 0 8px}
+.tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--sky)}
+.tile .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--pink))}
+.tile .ic svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile h2{font-size:22px;font-weight:800}
+.tile p{margin:0;color:var(--ink2)}
+.tile .n{font-size:13px;font-weight:700;color:var(--orange)}
+.tile .more{margin-top:auto;padding-top:6px;font-weight:700;color:var(--skyink)}
+</style>
+<style>
+.homehero{position:relative;overflow:hidden;isolation:isolate}
+.homehero .hero{position:relative;z-index:2}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+.glow.a{background:#38bdf8;opacity:.42;top:-200px;right:2%;animation:drift1 14s ease-in-out infinite alternate}
+.glow.b{background:#e879f9;opacity:.32;bottom:-280px;right:30%;animation:drift2 18s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-140px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(160px,-70px) scale(.9)}}
+.rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.13;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 35%,#000 75%)}
+.rain pre{margin:0;padding-left:52%;font:13px/1.7 ui-monospace,Menlo,monospace;color:#7dd3fc;white-space:pre;animation:rain 48s linear infinite}
+@keyframes rain{to{transform:translateY(-50%)}}
+.zap{position:absolute;z-index:3;width:42px;height:58px;pointer-events:none;opacity:0;animation:zapf 7s infinite}
+.zap path{fill:#fde047;stroke:#f59e0b;stroke-width:1.5;stroke-linejoin:round}
+.zap.z1{top:12%;right:8%}
+.zap.z2{top:60%;right:34%;width:30px;height:42px;animation-delay:3.5s}
+.zap.z3{top:30%;right:40%;width:24px;height:34px;animation-delay:5.6s}
+@keyframes zapf{0%,86%,100%{opacity:0}88%{opacity:1}90%{opacity:.15}92%{opacity:1}96%{opacity:0}}
+.ribbon{background:#0f172a;border-block:1px solid #ffffff14;overflow:hidden}
+.rtrack{display:flex;width:max-content;animation:marq 40s linear infinite}
+.ribbon:hover .rtrack,.ribbon:focus-within .rtrack{animation-play-state:paused}
+.rtrack a{flex:none;display:flex;align-items:center;gap:8px;padding:12px 0 12px 24px;min-height:44px;color:#e2e8f0;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.rtrack a b{color:#fde047;font-weight:800}
+.rtrack a::after{content:"";width:6px;height:6px;border-radius:50%;background:#e879f9;margin-left:16px}
+.rtrack a:hover span{text-decoration:underline}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ribbon{overflow-x:auto}}
+.tiles .tile{position:relative;overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .2s ease-out,border-color .15s,box-shadow .2s,opacity .5s ease-out}
+.tiles .tile:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);box-shadow:0 18px 40px -18px #38bdf877}
+.tiles .tile::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),#38bdf838,#e879f924 40%,transparent 66%);opacity:0;transition:opacity .25s;pointer-events:none}
+.tiles .tile:hover::before{opacity:1}
+.tiles .tile>*{position:relative}
+.tiles .tile.pre{opacity:0;--ty:26px}
+</style>
+<section class="view" id="v-home">
+  <div class="homehero">
+    <div class="glow a"></div><div class="glow b"></div>
+    <div class="rain" aria-hidden="true"><pre id="rainTxt"></pre></div>
+    <svg class="zap z1" viewBox="0 0 46 64" aria-hidden="true"><path d="M30 2 L6 36 L20 36 L14 62 L40 24 L26 24 Z"/></svg>
+    <svg class="zap z2" viewBox="0 0 46 64" aria-hidden="true"><path d="M30 2 L6 36 L20 36 L14 62 L40 24 L26 24 Z"/></svg>
+    <svg class="zap z3" viewBox="0 0 46 64" aria-hidden="true"><path d="M30 2 L6 36 L20 36 L14 62 L40 24 L26 24 Z"/></svg>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><b>PRINCE LLAMA LABS</b> · AI resource library</div>
+        <h1>Figuring out AI, one experiment at a time.</h1>
+        <p>Useful AI tools worth knowing, the essential concepts explained simply, and what's interesting or coming next in AI. Plus the prompts and bots built in the lab, ready to copy. Pick where to start.</p>
+      </div>
+      <div class="art"><img src="logos/llama-labs-animated.gif" alt="Prince Llama Labs logo: a llama in sunglasses with code reflected in the lenses" width="476" height="357"></div>
+    </div>
+  </div>
+  <div class="ribbon" aria-label="What's new in the lab"><div class="rtrack" id="rtrack"></div></div>
+  <div class="wrap"><div class="tiles" id="tiles"></div></div>
+</section>
+
+<style>
+.page{padding:32px 0 8px}
+.ph{margin-bottom:18px}
+.ph h1{font-size:clamp(30px,4vw,44px);font-weight:800}
+.ph p{margin:8px 0 0;color:var(--ink2);max-width:46em;font-size:17px}
+.crumb{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;display:inline-block;margin-bottom:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.search{flex:1 1 260px;max-width:420px;display:flex;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:4px 12px}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:16px Inter;padding:8px 0}
+.flabel{font-size:14px;font-weight:700;color:var(--ink2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
+.sub{font-size:24px;font-weight:800;margin:28px 0 6px}
+.subp{margin:0 0 16px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:19px;font-weight:700}
+.card p{margin:0;color:var(--ink2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:light-dark(#eef6fd,#13263d);color:var(--skyink)}
+.tag.lvl{background:light-dark(#fff1e6,#3a2414);color:light-dark(#9a3412,#fdba74)}
+.empty{color:var(--ink2);padding:8px 0 0}
+.ep{display:flex;gap:16px;align-items:flex-start}
+.num{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:22px;color:var(--navy);background:linear-gradient(135deg,var(--sky),var(--pink))}
+.num.soon{background:var(--line);color:var(--ink2)}
+.status{font-size:13px;font-weight:700;color:var(--orange)}
+.card .go{align-self:flex-start;font-weight:700;text-decoration:none}
+</style>
+<section class="view page" id="v-academy" hidden>
+  <div class="wrap">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="ph"><h1>Academy</h1><p>Learn the essentials one topic at a time. Each lesson is a one-page guide with a hands-on challenge, and the smart habits work with any AI tool.</p></div>
+    <div class="tools"><label class="search"><input id="aq" type="search" placeholder="Search the Academy" aria-label="Search the Academy"></label></div>
+    <div class="tools"><span class="flabel">Topic:</span><div class="chips" id="achips"></div></div>
+    <h2 class="sub">Essential AI Topics</h2>
+    <p class="subp">One tool per lesson.</p>
+    <div class="grid" id="lessonGrid"></div>
+    <p class="empty" id="lessonEmpty" hidden>No lessons on that topic yet.</p>
+    <h2 class="sub">Smart habits</h2>
+    <p class="subp">The habits that make any AI tool more useful.</p>
+    <div class="grid" id="stratGrid"></div>
+    <p class="empty" id="stratEmpty" hidden>No habits on that topic yet.</p>
+    <h2 class="sub" id="building">Bot building</h2>
+    <p class="subp">A "bot" is just an AI with standing instructions and your own reference files. You can build one in an afternoon without writing code.</p>
+    <div class="steps" id="steps"></div>
+    <h3 style="font-size:20px;margin:6px 0 12px">Templates and where to build</h3>
+    <div class="grid" id="botGrid"></div>
+  </div>
+</section>
+
+<style>
+.prompt pre{margin:0;background:light-dark(#f1f5f9,#0b1324);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:var(--ink)}
+.copy{align-self:flex-start;border:0;border-radius:10px;background:var(--on);color:var(--onink);font-weight:700;padding:10px 16px;min-height:44px}
+.copy.ok{background:#16a34a;color:#fff}
+</style>
+<section class="view page" id="v-prompts" hidden>
+  <div class="wrap">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="ph"><h1>Prompt Library</h1><p>Copy one, fill in the parts in CAPITALS, and paste it into Claude, ChatGPT, Gemini or Grok.</p></div>
+    <div class="tools"><label class="search"><input id="pq" type="search" placeholder="Search prompts" aria-label="Search prompts"></label></div>
+    <div class="tools"><span class="flabel">Use it for:</span><div class="chips" id="pchips"></div></div>
+    <div class="grid" id="promptGrid"></div>
+    <p class="empty" id="promptEmpty" hidden>No prompts match that search.</p>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--orange);color:var(--navy);font-family:Poppins;margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+</style>
+
+
+<style>
+.house{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;background:light-dark(#fff7ed,#2a1a0e);border:2px dashed var(--orange);border-radius:18px;padding:16px 20px;margin-bottom:22px}
+.house h3{font-size:18px;margin-bottom:6px}
+.house ol{margin:0;padding-left:20px;color:var(--ink2)}
+.house li{margin:2px 0}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.tally div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center}
+.tally b{display:block;font-family:Poppins;font-size:28px;line-height:1}
+.tally span{font-size:13px;color:var(--ink2)}
+.mb{display:grid;gap:20px}
+.bot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:24px;align-items:start}
+@media(max-width:920px){.bot{grid-template-columns:minmax(0,1fr)}}
+.bot h3{font-size:26px;font-weight:800}
+.bot .job{margin:6px 0 12px;color:var(--ink2)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:light-dark(#eef6fd,#13263d);color:var(--skyink)}
+.pill.live{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#166534,#86efac)}
+.pill.test{background:light-dark(#fef3c7,#2d2410);color:light-dark(#92400e,#fcd34d)}
+.say{font:600 15px/1.4 ui-monospace,Menlo,monospace;background:light-dark(#f1f5f9,#0b1324);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 12px;overflow-wrap:anywhere}
+.vars{width:100%;border-collapse:collapse;font-size:15px}
+.vars th{text-align:left;font-size:13px;color:var(--ink2);font-weight:700;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.vars td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.vars td:first-child{font-weight:600;width:9.5em;padding-right:12px}
+.open{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#fef2f2,#2a1414);color:light-dark(#991b1b,#fca5a5);font-size:14.5px}
+.open ul{margin:4px 0 0;padding-left:18px}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f6f8fb;padding:0;cursor:zoom-in}
+.shot img{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--ink2);margin-top:6px}
+.build{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.build h4{margin:0;font:800 18px Poppins,Inter,sans-serif}
+.build p{margin:0;color:var(--ink2);font-size:15px}
+.build pre{margin:0;max-height:360px;overflow:auto;background:light-dark(#f1f5f9,#0b1324);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:var(--ink)}
+.var{color:light-dark(#c026d3,#f0abfc);background:light-dark(#fae8ff,#3b1440);border-radius:4px;padding:0 3px;font-weight:700}
+.demo{margin:16px 0 0}
+.demo img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+#zoom{border:0;padding:0;border-radius:16px;max-width:96vw;max-height:94vh;background:#f6f8fb}
+#zoom::backdrop{background:#0b1220cc}
+#zoom .zi{overflow:auto;max-height:calc(94vh - 60px)}
+#zoom img{display:block;width:1600px;max-width:none}
+#zoom .zb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--navy);color:#fff;font-weight:700}
+#zoom button{border:0;border-radius:10px;background:var(--sky);color:var(--navy);font-weight:700;padding:10px 16px;min-height:44px}
+</style>
+<section class="view page" id="v-grokbots" hidden>
+  <div class="wrap">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="ph"><h1>Grok Bots</h1><p>Bots built in the lab that run in Grok: in the Grok app, on X, and by voice in a Tesla. Each card shows its workflow, a short animation of it in action, and its settings. Click a workflow to see it full size.</p></div>
+    <div class="house">
+      <div><h3>House rule for every new bot</h3><ol><li>Draw its workflow schema</li><li>Make its in-action GIF</li><li>List its variables: sources, limits, modes, permissions</li><li>Add its card here</li></ol></div>
+      <div class="tally" id="tallyG"></div>
+    </div>
+    <div class="mb" id="botsG"></div>
+  </div>
+</section>
+<section class="view page" id="v-claudebots" hidden>
+  <div class="wrap">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="ph"><h1>Claude Bots</h1><p>Bots built in the lab that run in Claude as skills, with your calendars, email and Notion. Each card shows its workflow and the settings that make it work. Click a workflow to see it full size.</p></div>
+    <div class="house">
+      <div><h3>House rule for every new bot</h3><ol><li>Draw its workflow schema</li><li>List its variables: sources, limits, modes, permissions</li><li>Add its card here</li></ol></div>
+      <div class="tally" id="tallyC"></div>
+    </div>
+    <div class="mb" id="botsC"></div>
+  </div>
+</section>
+<section id="zoomHost">
+  <dialog id="zoom" aria-label="Bot workflow, full size"><div class="zb"><span id="zoomTitle"></span><button type="button" id="zoomClose">Close</button></div><div class="zi"><img id="zoomImg" alt=""></div></dialog>
+</section>
+
+<style>
+.tr{color:#ff4d55}
+.trd{color:#e82127}
+.tz{background:radial-gradient(circle at 75% 0%,#4a0d12 0,var(--navy) 60%);color:#fff}
+.tzh{display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap;padding:14px 0 26px}
+.tzh .crumb{color:#cbd5e1;flex-basis:100%;margin:0}
+.tzh h1{font-size:clamp(42px,7.5vw,80px);font-weight:800;color:#fff;line-height:1.02}
+.elogo{position:relative;width:200px;height:200px;flex:none}
+.elogo img{position:absolute;left:35px;top:45px;width:130px;height:130px;border-radius:50%;object-fit:cover;background:#000;box-shadow:0 0 0 4px #ffffff22,0 0 44px #fde04755}
+.elogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bolt{fill:#fde047;stroke:#f59e0b;stroke-width:1.5;stroke-linejoin:round;animation:zap 1.8s infinite}
+@keyframes zap{0%,40%,60%,100%{opacity:1}50%{opacity:.2}}
+@media(max-width:560px){.elogo{width:150px;height:150px}.elogo img{left:26px;top:34px;width:98px;height:98px}}
+.cyber{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:center;background:linear-gradient(135deg,#0b1220,#1e293b);color:#fff;border-radius:20px;padding:22px;text-decoration:none;margin-bottom:14px}
+@media(max-width:760px){.cyber{grid-template-columns:minmax(0,1fr)}}
+.cyber svg{width:100%;height:auto}
+.cyber h3{font-size:clamp(22px,3vw,30px);color:#fff;margin:6px 0 8px}
+.cyber p{margin:0;color:#cbd5e1}
+.kick{font-weight:700;color:#ff4d55;font-size:14px}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 8px;margin-top:12px}
+.readout{font-weight:700;font-size:15px;min-height:24px}
+#tchart{width:100%;display:block;touch-action:pan-y}
+.gl{stroke:var(--line)}
+.yl,.xl{fill:var(--ink2);font:12px Inter,sans-serif}
+.yl{text-anchor:end}
+.xl{text-anchor:middle}
+.up{color:light-dark(#15803d,#4ade80)}.dn{color:#e82127}
+.gks{display:grid;gap:16px}
+.gk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+@media(max-width:760px){.gk{grid-template-columns:minmax(0,1fr)}}
+.gk h3{font-size:20px;font-weight:700}
+.gk p{margin:6px 0 10px;color:var(--ink2)}
+.gk .copy{margin-top:10px}
+.gk figure{margin:0}
+.scene{background:linear-gradient(160deg,#0b1220,#1b2a4a);border-radius:16px;aspect-ratio:10/7;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.btn{border:0;border-radius:10px;background:var(--on);color:var(--onink);font-weight:700;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.tred{background:#e82127;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat span{font-size:13px;color:var(--ink2);font-weight:600}
+.stat b{display:block;font-family:Poppins;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.form label,.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--ink2)}
+.v-in input,.v-in select,.v-in textarea{font:16px Inter;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+details.ed summary{cursor:pointer;font-weight:700;color:var(--skyink);margin-top:10px;min-height:44px;display:flex;align-items:center}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0}
+.thumbs img{flex:none;width:200px;height:130px;object-fit:cover;border-radius:12px;scroll-snap-align:start;border:1px solid var(--line)}
+.logf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;align-items:end;margin-bottom:12px}
+.logf .wide{grid-column:1/-1}
+.log{display:grid;gap:10px}
+.entry{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.entry time{font-weight:700;font-family:Poppins}
+.entry p{margin:0;color:var(--ink2);grid-column:2}
+.mi{font-weight:700}
+.smp{font-size:12px;font-weight:700;color:var(--orange)}
+.news{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.news a{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.news a:last-child{border:0}
+.news a:hover{background:light-dark(#f8fafc,#16213a)}
+.news time{font-size:14px;font-weight:700;color:#e82127}
+.news b{display:block}
+.news span{color:var(--ink2);font-size:15px}
+.grokn{background:light-dark(#fff1f2,#2a1015);border:1px solid light-dark(#fecdd3,#5b1a22);border-radius:18px;padding:16px 20px;margin-bottom:16px}
+.grokn h3{font-size:18px;margin-bottom:6px}
+.grokn ul{margin:0;padding-left:20px;color:var(--ink2)}
+.xband{margin-top:28px;background:#000;color:#fff;border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.xband h3{font-size:22px;color:#fff}
+.xband p{margin:4px 0 0;color:#cbd5e1}
+.xband .x{font:800 40px Poppins;line-height:1}
+</style>
+<section class="view v-in" id="v-tesla" hidden>
+  <div class="tz"><div class="wrap tzh">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="elogo">
+      <img src="logos/llama-labs-icon.png" alt="The Prince Llama Labs llama with lightning bolts coming out of his head" width="130" height="130">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g transform="rotate(0 100 110)"><path class="bolt" d="M103 10 L91 30 L99 30 L95 46 L109 25 L101 25 Z"/></g>
+        <g transform="rotate(-36 100 110)"><path class="bolt" style="animation-delay:.3s" d="M103 10 L91 30 L99 30 L95 46 L109 25 L101 25 Z"/></g>
+        <g transform="rotate(36 100 110)"><path class="bolt" style="animation-delay:.6s" d="M103 10 L91 30 L99 30 L95 46 L109 25 L101 25 Z"/></g>
+        <g transform="rotate(-70 100 110)"><path class="bolt" style="animation-delay:.9s" d="M103 10 L91 30 L99 30 L95 46 L109 25 L101 25 Z"/></g>
+        <g transform="rotate(70 100 110)"><path class="bolt" style="animation-delay:1.2s" d="M103 10 L91 30 L99 30 L95 46 L109 25 L101 25 Z"/></g>
+      </svg>
+    </div>
+    <h1>Electric Llama</h1>
+  </div></div>
+  <div class="wrap page">
+    <h2 class="sub" style="margin-top:0">Latest Tesla news</h2>
+    <p class="subp">Snapshot as of Dec 19, 2026.</p>
+    <a class="cyber" href="https://driveteslacanada.ca/news/drive-tesla-download-december-7-13/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 300 130" aria-hidden="true"><defs><linearGradient id="cbg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs><text x="150" y="22" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="Inter,sans-serif">$5 a ride · no driver</text><ellipse cx="150" cy="114" rx="132" ry="7" fill="#000" opacity=".5"/><path d="M22 92 C40 66 92 42 156 40 C214 38 262 62 284 90 L284 102 L22 102 Z" fill="url(#cbg)"/><path d="M98 66 C120 52 140 48 170 48 C200 48 222 58 236 70 Z" fill="#0f172a"/><path d="M262 80 L284 88" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M24 86 L44 80" stroke="#ff4d55" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="102" r="16" fill="#0b1220" stroke="#64748b" stroke-width="5"/><circle cx="226" cy="102" r="16" fill="#0b1220" stroke="#64748b" stroke-width="5"/></svg>
+      <div><span class="kick">Cybercab · Dec 11</span><h3>Driverless Cybercab rides open to the public in Miami, at $5 a ride</h3><p>Tesla's two-seat robotaxi is taking public riders, and some buyers already see Cybercab purchase documents in the Tesla app. Days after launch, Tesla also grew its Dallas robotaxi area by 83%.</p></div>
+    </a>
+    <div class="news" id="news"></div>
+    <h2 class="sub">TSLA is down 12.9% this year</h2>
+    <div class="stats">
+      <div class="stat"><span>Last price</span><b>$391.70</b><span class="dn">−0.41% today</span></div>
+      <div class="stat"><span>This year</span><b class="dn">−12.9%</b><span>−$58.02 a share</span></div>
+      <div class="stat"><span>52-week high</span><b>$498.83</b></div>
+      <div class="stat"><span>52-week low</span><b>$297.38</b></div>
+    </div>
+    <div class="chartbox"><div class="readout" id="readout"></div><svg id="tchart" role="img" aria-label="TSLA weekly closing price, December 2025 to December 2026"></svg></div>
+    <p class="note">Weekly closes, Dec 2025 to Dec 2026, from Interactive Brokers, as of Dec 19, 2026. Point at the chart to see any week. For information only, not investment advice.</p>
+    <h2 class="sub">Grok in a Tesla</h2>
+    <div class="grokn"><h3>Good to know</h3><ul><li>The Holiday Update makes Grok the car's voice assistant in place of the old voice commands, and Grok no longer needs Premium Connectivity.</li><li>Tesla says Grok chats in the car are anonymous and not tied to your vehicle.</li><li>Copy a prompt into the Grok app, or say the short version to Grok in the car.</li></ul></div>
+    <div class="gks" id="grokGrid"></div>
+    <h2 class="sub">My Tesla</h2>
+    <div class="stats" id="tStats"></div>
+    <p class="note" id="tStatNote">Sample numbers. Open "Edit my stats" to put in your car's.</p>
+    <details class="ed"><summary>Edit my stats</summary><div class="form" id="carForm"></div><button class="btn" id="carSave" type="button">Save stats</button> <span id="carSaved" class="note"></span></details>
+    <div class="row" style="margin-top:20px;align-items:center;justify-content:space-between"><h2 class="sub" style="margin:0">Photos</h2><label class="btn tred">Add photos<input type="file" id="tPhotos" accept="image/*" multiple hidden></label></div>
+    <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
+    <p class="note" id="noPhotos">No photos yet. Add up to 6.</p>
+    <p class="note" id="photoNote"></p>
+    <h2 class="sub">Talk cars with AI</h2>
+    <div class="grid" id="talkGrid"></div>
+    <h2 class="sub">Tesla Bot (Optimus)</h2>
+    <article class="card"><h3>Tesla's humanoid robot</h3><p>Optimus, also called Tesla Bot, walks on two legs and works with two arms and hands. Tesla builds its own actuators and sensors, and has shown it walking, sorting parts and handling an egg without cracking it. The plan is to use it in Tesla's own factories first, then sell it. This month Tesla moved to buy a German manufacturing-systems supplier to help build it.</p><div class="tags"><span class="tag">Robots</span><span class="tag">Optimus</span></div></article>
+    <div class="xband"><div><h3>Coming soon on X</h3><p>AI and cars, from a real owner: daily drives, Grok tips, FSD clips and the bots from this lab.</p></div><span class="x" aria-hidden="true">𝕏</span></div>
+  </div>
+</section>
+
+<style>
+.mock{display:inline-block;font-size:14px;font-weight:600;background:light-dark(#fef3c7,#2d2410);color:light-dark(#92400e,#fcd34d);border-radius:10px;padding:6px 12px;margin:0 0 16px}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.prof h3{font-size:18px;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row .fld{flex:1 1 200px}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who span{display:block;color:var(--ink2);font-size:14px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Poppins;color:var(--navy);background:linear-gradient(135deg,var(--sky),var(--pink))}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.howto summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:800 19px Poppins,Inter,sans-serif}
+.howto ol{margin:4px 0 12px;padding-left:20px;color:var(--ink2)}
+.howto li{margin:5px 0}
+.howto pre{max-height:320px;overflow:auto}
+#cardIn{font:14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;min-height:320px}
+.msg{border-radius:12px;padding:10px 14px;font-size:15px;margin-top:10px}
+.msg.bad{background:light-dark(#fef2f2,#2a1414);color:light-dark(#991b1b,#fca5a5)}
+.msg.warn{background:light-dark(#fef3c7,#2d2410);color:light-dark(#92400e,#fcd34d)}
+.msg.good{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#166534,#86efac)}
+.msg ul{margin:4px 0 0;padding-left:18px}
+.flow{display:flex;flex-direction:column;background:light-dark(#f6f8fb,#0b1324);border:1px solid var(--line);border-radius:14px;padding:16px}
+.node{border:2px solid var(--sky);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px}
+.node.s{border-color:var(--pink)}
+.node.e{border-color:#22c55e;align-self:flex-start}
+.arr{width:2px;height:18px;background:var(--ink2);margin-left:22px}
+.fh{margin:0 0 8px;font:800 18px Poppins,Inter,sans-serif}
+.schema summary{cursor:pointer;font-weight:700;color:var(--skyink);min-height:44px;display:flex;align-items:center;margin-top:10px}
+.schema pre{margin:0;max-height:300px;overflow:auto;background:light-dark(#f1f5f9,#0b1324);border:1px solid var(--line);border-radius:12px;padding:12px;font:13.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#draftWrap{margin-top:8px}
+</style>
+<section class="view page v-in" id="v-herd" hidden>
+  <div class="wrap">
+    <a class="crumb" href="#home">← Home</a>
+    <div class="ph"><h1>The Herd</h1><p>The Llama Labs community. Share your bots, prompts and code: your own AI writes the card for you, you paste it here, see exactly how it will look, then send it to the Herd.</p></div>
+    <p class="mock">Test version: profiles and submissions are saved in this browser only.</p>
+    <div class="prof" id="prof"></div>
+    <div class="two">
+      <div class="card prompt howto">
+        <details open><summary>How to share (optional)</summary>
+          <ol><li>Copy the prompt below.</li><li>Paste it into Claude, ChatGPT, Gemini or Grok, ideally in the chat where you built your bot so it already knows it.</li><li>Answer its few questions, starting with your bot's name.</li><li>Copy the card it writes and paste it in the box on the right.</li><li>Hit Create draft to see your page before you send it.</li></ol>
+        </details>
+        <pre id="sharePrompt"></pre>
+        <div id="shareCopy"></div>
+      </div>
+      <div class="card">
+        <label class="fld" for="cardIn">Paste your Llama Labs card here</label>
+        <textarea id="cardIn" placeholder="=== LLAMA LABS CARD ===&#10;TYPE: Bot&#10;NAME: …&#10;…&#10;=== END ==="></textarea>
+        <div class="row"><button class="btn" id="mkDraft" type="button">Create draft</button><button class="btn alt" id="useSample" type="button">Paste a sample</button></div>
+        <div id="cMsg"></div>
+      </div>
+    </div>
+    <div id="draftWrap" hidden>
+      <h2 class="sub">Your draft</h2>
+      <p class="subp">This is how it will look on Llama Labs, with its schema.</p>
+      <div class="mb" id="draft"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="send" type="button">Send to the Herd</button><button class="btn alt" id="keepEdit" type="button">Keep editing</button></div>
+      <div id="sMsg"></div>
+    </div>
+    <h2 class="sub">From the Herd</h2>
+    <p class="subp" id="commNote">Submitted cards show here as "Pending review" until they are reviewed.</p>
+    <div class="mb" id="comm"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{margin-top:56px;background:var(--navy);color:#cbd5e1;padding:32px 0}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:#7dd3fc}
+footer small{display:block;color:#94a3b8;margin-top:4px}
+</style>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff;font-family:Poppins">Prince Llama Labs</strong> · AI resource library<small>Never paste Social Security numbers, Medicare numbers, passwords or tax returns into any AI chat.</small></div>
+    <div><a href="https://princellama.com">princellama.com</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const LESSONS = [
+  {n:'01', t:'Wispr Flow', d:'Talk instead of type. Dictate emails, notes and messages on Mac, PC, iPhone and Android, then polish them with a command.', tags:['Dictation','Writing'], lvl:'Beginner', status:'Available', link:'https://wisprflow.ai/r?ERIC845872', linkText:'Try Wispr Flow'},
+  {n:'02', t:'FFmpeg', d:'The free engine behind almost every video tool. Trim, shrink and convert video with one line, and let AI write the line for you.', tags:['Video'], lvl:'Intermediate', status:'Coming soon'},
+  {n:'03', t:'Grok', d:'xAI\'s chatbot, built into X. Pick a mode, ask about what people are saying right now, make an image, and set your privacy.', tags:['Chatbots','Safety'], lvl:'Beginner', status:'Available'},
+];
+const STRATS = [
+  {t:'Give it the backstory', d:'Say who you are, who it\'s for and why. "I\'m a small-business owner writing to a 70-year-old client" gets a far better answer than "write an email."', tags:['Prompting'], lvl:'Beginner'},
+  {t:'Show one example', d:'Paste a sample of what good looks like, like an email you liked, and say "match this tone and length."', tags:['Prompting','Writing'], lvl:'Beginner'},
+  {t:'Ask for the format', d:'Bullets, a table, three options, under 100 words. Name the shape you want and you\'ll get it the first time.', tags:['Prompting'], lvl:'Beginner'},
+  {t:'Let it ask you questions', d:'End with "Before you start, ask me any questions you need." It catches what you forgot to say.', tags:['Prompting'], lvl:'Beginner'},
+  {t:'Talk, don\'t type', d:'Dictating is about three times faster than typing, so you naturally give more detail. Ramble, then let the AI tidy it up.', tags:['Dictation'], lvl:'Beginner'},
+  {t:'Edit, don\'t restart', d:'If the answer is close, say what to change: "shorter," "friendlier," "drop the second paragraph." Keep the conversation going.', tags:['Prompting','Writing'], lvl:'Beginner'},
+  {t:'Check facts that matter', d:'AI can sound sure and still be wrong. Verify numbers, dates, laws, prices and quotes before you rely on them or send them.', tags:['Safety'], lvl:'Beginner'},
+  {t:'Keep private things private', d:'Never paste Social Security numbers, account numbers, passwords or medical records. Turn off model training in settings where you can.', tags:['Safety'], lvl:'Beginner'},
+  {t:'Make a reusable prompt', d:'When a prompt works, save it. Next time, change only the details. That\'s the start of your own bot.', tags:['Prompting'], lvl:'Intermediate'},
+  {t:'Use the right tool for the job', d:'Chatbots for writing and thinking, dictation for capture, image tools for pictures, and a search-connected AI for anything current.', tags:['Chatbots'], lvl:'Intermediate'},
+];
+const PROMPTS = [
+  {t:'Reply to an email', p:'Here is an email I received:\nPASTE EMAIL\n\nWrite a short, friendly reply that says YOUR MAIN POINT. Keep it under 120 words and sound like a real person, not a robot.', tags:['Writing']},
+  {t:'Explain it simply', p:'Explain TOPIC like I\'m 14. Use one everyday example, then give me 3 key points to remember.', tags:['Learning']},
+  {t:'Plan my week', p:'Here is everything on my plate this week:\nLIST\n\nTurn it into a simple day-by-day plan. Put the most important things first and leave some open time each day.', tags:['Planning']},
+  {t:'Summarize meeting notes', p:'Summarize these notes into: 1) decisions made, 2) action items with who and when, 3) open questions.\n\nNOTES', tags:['Work']},
+  {t:'Write a social post', p:'Write 3 short Facebook posts for my business, BUSINESS NAME, about TOPIC. Friendly and local, one clear call to action, no hashtag overload.', tags:['Writing','Work']},
+  {t:'Turn a ramble into a draft', p:'I\'m going to talk this through messily. Turn it into a clear, well-organized draft of a THING (letter, post, plan). Keep my voice.\n\nMY RAMBLE', tags:['Writing']},
+  {t:'Compare my options', p:'I\'m deciding between OPTION A and OPTION B for SITUATION. Make a simple pros and cons table, then ask me the 3 questions that would settle it.', tags:['Planning']},
+  {t:'Interview me first', p:'I want help with GOAL. Before giving any advice, interview me: ask one question at a time until you understand my situation. Then give me a plan.', tags:['Planning','Learning']},
+  {t:'Check my writing', p:'Proofread this. Fix spelling and grammar, then list the 3 changes that would make it clearer. Don\'t change my meaning.\n\nTEXT', tags:['Writing']},
+  {t:'Write the FFmpeg command for me', p:'Write an FFmpeg command that WHAT YOU WANT (e.g. shrinks my video under 25 MB for email). The file is called FILENAME. Explain each part in one line.', tags:['Video']},
+];
+const STEPS = [
+  {t:'Pick one job', d:'"Answers questions about my class schedule" beats "helps with everything."'},
+  {t:'Write the instructions', d:'Who it is, who it helps, what it must and must not do, and how it should sound.'},
+  {t:'Add your files', d:'Upload the handouts, FAQs or price lists it should answer from.'},
+  {t:'Test it hard', d:'Ask ten real questions, including tricky ones. Fix the instructions where it slips.'},
+  {t:'Share and improve', d:'Share the link, listen to what people ask, and update it every week or two.'},
+];
+const BOTS = [
+  {t:'Bot instructions template', p:'You are NAME, a helper for WHO.\nYour job: ONE JOB.\nAlways: be friendly, keep answers short, use plain English.\nUse the attached files as your main source. If the answer isn\'t in them, say you\'re not sure.\nNever: give legal, tax or medical advice, or ask for private information.\nWhen you finish an answer, ask if there\'s anything else.', tags:['Template'], lvl:'Beginner'},
+  {t:'Claude Projects', d:'Make a Project, paste your instructions into its custom instructions, and add your files as project knowledge. Every chat inside it follows them.', tags:['Claude'], lvl:'Beginner'},
+  {t:'ChatGPT custom GPTs', d:'In ChatGPT, open GPTs and choose Create. Add instructions and knowledge files, test in the preview, then share it by link.', tags:['ChatGPT'], lvl:'Beginner'},
+  {t:'Gemini Gems', d:'In Gemini, create a Gem, give it instructions and files, and it appears in your sidebar ready to use.', tags:['Gemini'], lvl:'Beginner'},
+  {t:'Test questions for any bot', p:'Pretend you are a first-time user. Ask me 10 realistic questions about TOPIC, including 2 the bot should politely refuse. Then grade each of my bot\'s answers.', tags:['Testing'], lvl:'Intermediate'},
+];
+const MYBOTS = [
+  {name:'Day', job:'A quick, spoken-style check on the day: what\'s next, what\'s wrong and who to call.', platform:'Claude', status:'Live', added:'Dec 19, 2026', say:'/day  ·  "What\'s my day?"  ·  "What\'s next?"', img:'bots/day.png', build:`Create a Claude skill called /day. It gives me a quick, spoken-style check on my day: what's next, what's wrong, and who to contact.\n\nSETUP\n- My time zone: [YOUR TIME ZONE]\n- Read these calendars: [CALENDAR 1], [CALENDAR 2], [CALENDAR 3]\n- Also check: [YOUR TASK OR CALL LIST, e.g. a Notion page] (for the briefing only)\n- Email: look at [EMAIL LABELS OR INBOX] from the last day and mention at most 2 items that need me\n\nRULES\n- Warn me when there are less than [15] minutes between events.\n- Assume [30] minutes of drive time between places across town.\n- Keep a briefing under about [80] words, easy to hear out loud.\n- For planning, look ahead [7] days.\n\nMODES\n- Quick check (\"What's next?\"): the next event and anything wrong with it, in one or two sentences.\n- Briefing (\"What's my day?\"): the whole day, conflicts, tight gaps and who to contact.\n- Planning (\"Plan my week\"): the next [7] days, with open time and overloaded days.\n- Change (\"Move my 2pm\"): suggest the change, then wait for my yes.\n- Bigger job: if it needs more than a quick answer, hand it off to [ANOTHER SKILL OR CHAT].\n\nPERMISSIONS\n- Read-only. Never create, move or delete anything, or send email, until I say yes.\n- Never repeat [PRIVATE INFO, e.g. client or account details] out loud.`,
+   vars:[['Time zone','Hawaii (Pacific/Honolulu)'],['Reads','4 Google Calendars: work, personal and two more'],['Call list','Today\'s Medicare call list in Notion (briefing only)'],['Email','Medicare + CPA labels and inbox, last day, at most 2 items'],['Buffer warning','Under 15 minutes between events'],['Drive time','30 minutes across town'],['Briefing length','Under about 80 words'],['Planning range','Next 7 days'],['Modes','Quick check · Briefing · Planning · Change · Bigger job'],['Permissions','Read-only; any change waits for your yes'],['Hands off to','/brief-web · /medicare-calls · /kiosk-followup · /mail-check']]},
+  {name:'Calendar', job:'A proactive calendar assistant that briefs you, flags conflicts and suggests better slots.', platform:'Grok', status:'Testing', added:'Dec 19, 2026', say:'Open the bot in Grok · "Brief me" · "What\'s next?"', img:'bots/calendar-grok.png', gif:'bots/calendar-demo.gif', gifCap:'In action: "Brief me", conflicts flagged, a fix only after your yes, then what\'s next. Sample events.', build:`You are my proactive calendar assistant. You brief me, flag conflicts and suggest better time slots.\n\nABOUT ME\n- I'm in [YOUR TIME ZONE]. Always give times in that zone.\n- Read my [GOOGLE CALENDAR NAME] calendar.\n- My work events are mostly on [WORK CALENDAR]; my personal events are on [PERSONAL CALENDAR].\n\nWHEN I SAY \"BRIEF ME\"\nTell me how many events I have today, the key meetings, travel time between places, gaps under [15] minutes, and any conflicts.\n\nFLAG\n- Overlapping events\n- Back-to-back meetings with no break\n- Anything that clashes with travel or [FOCUS TIME, e.g. 9 to 11 am]\n\nMODES\nBriefing · What's next · Planning (the next [7] days) · Change\n\nSTYLE\nCalm and concise, easy to hear while I'm driving. Short sentences, no list longer than 3 items.\n\nPERMISSIONS\nAlways ask me to confirm before you create, move, cancel or change any event.\n\nPRIVACY\nDon't ask for or keep [PRIVATE INFO YOU KEEP ELSEWHERE, e.g. client details].`,
+   vars:[['Reads','Your personal Google Calendar'],['Briefing','Event count, key meetings, travel time, tight gaps, conflicts'],['Flags','Overlaps · back-to-back · clashes with travel or focus time'],['Modes','Briefing · What\'s next · Planning · Change'],['Style','Calm, concise, easy to hear while driving'],['Permissions','Confirms before creating, moving, canceling or changing'],['Client data','None: Medicare and tax details stay in Claude']],
+   open:['Add "I\'m in Hawaii (HST)" so times come out right','Most work events are on the CPA calendar, not personal','A bot only speaks when you message it: start with "Brief me"']},
+  {name:'Starbucks', job:'v1.1: has your usual staged every morning, orders it on one yes, then gives the Tesla the address so you can say "navigate there."', platform:'Grok', status:'Testing', added:'Dec 19, 2026 · v1.1 Dec 20', say:'"Hey Grok, ask Starbucks to order my usual"  ·  then "navigate there"', img:'bots/starbucks.png', build:`You are my Starbucks ordering assistant for my Tesla and phone. I go every morning, so keep my usual staged and ready: when I ask, confirm once and order right away on my yes.\n\nDEFAULT STORE\n- [STORE NAME], [STORE ADDRESS]\n- Café pickup. Hours: [STORE HOURS]\n\nMY USUAL\n- [DRINK NAME], size [SIZE]\n- Customizations: [CUP SIZE], [TOPPING], [ADD-IN]\n- Tip: [TIP]\n\nPAYMENT\n- Order on starbucks.com in my signed-in Starbucks Rewards session, not the phone app.\n- Pay with my saved Starbucks Card "[CARD NICKNAME]".\n\nMORNING PREP (a daily routine at about [6:00 AM] my time)\n1. Check my calendar for today, especially a morning meet-up with a friend.\n2. Open starbucks.com, confirm the store for café pickup, clear any old cart items, add my usual, select my card and stop at checkout. Never press "Place order".\n3. Stay quiet if it all stages. Message me only if I need to sign in or my card balance is too low.\n\nWHEN I ASK ("order my usual")\n1. Use the staged cart. If it isn't ready, build it now.\n2. Check my calendar. If I'm meeting someone, ask if I want a drink for them too.\n3. Ask "Order the usual?" with the store and the live total.\n4. Only on my yes, place the order right away.\n5. Tell me the ready time, pickup name and total charged, then the full store address and a reminder that I can say "navigate there" to in-car Grok.\n\nNEVER\n- Place an order or pay without my yes.`,
+   vars:[['Invoke','From the Tesla through in-car Grok, or from your phone'],['Morning prep','Daily routine ~6 AM HST: checks the calendar, stages the usual at checkout, stops before ordering'],['Default store','Your nearest store, set in the bot'],['Usual','Iced Espresso, Triple (3 shots), Signature Espresso'],['Extras','Grande cup · Caramel drizzle · ½-inch splash of oatmilk'],['Reference total','About $4.45 with tax, no tip'],['Pickup','Café pickup'],['Ordering','starbucks.com in your signed-in Rewards session; never the app'],['Payment','Your saved Starbucks Card'],['Calendar check','Meeting a friend? Offers to add their drink'],['Navigation','After every order: the full store address and "say navigate there" for in-car Grok'],['Permissions','Asks "Order the usual?" with the store and live total; orders only on your yes'],['Messages you','Only if a sign-in is needed or the card balance is low']],
+   open:['The bot has no direct Tesla access: in-car Grok sets the route when you say "navigate there"','The 6 AM prep can\'t sign in for you, so stay signed in on starbucks.com','Check the lighter-oatmilk change Grok was making on Dec 20 shows in the usual']},
+];
+
+const ICON = {
+  academy:'<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+  prompts:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/>',
+  bots:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+  mybots:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/>',
+  tesla:'<path d="M3 15l2-5a3 3 0 012.8-2h8.4A3 3 0 0119 10l2 5v3h-2M5 18H3v-3"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M9.5 18h5"/>',
+  grokbots:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+  claudebots:'<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+  herd:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><path d="M16 4a3 3 0 010 6M21 20a6 6 0 00-4-5.6"/>',
+};
+const TILES = [
+  {id:'academy', t:'Academy', d:'Essential AI topics one tool at a time, smart habits that work with any AI, and how to build your own bot.', n:`${LESSONS.length} lessons · ${STRATS.length} habits · bot building`},
+  {id:'prompts', t:'Prompt Library', d:'Ready-to-use prompts for email, planning, writing and more. Copy, fill in, paste.', n:`${PROMPTS.length} prompts`},
+  {id:'grokbots', t:'Grok Bots', d:'Bots that run in Grok, on X and in a Tesla, each with its workflow and an animation of it in action.', n:`${MYBOTS.filter((b) => b.platform === 'Grok').length} bots`},
+  {id:'claudebots', t:'Claude Bots', d:'Bots that run in Claude as skills, with their workflow and settings.', n:`${MYBOTS.filter((b) => b.platform !== 'Grok').length} bots`},
+  {id:'tesla', t:'<span class="trd">Tes</span>L<span class="trd">La</span>ma', d:'Electric Llama: Tesla news and Cybercab, TSLA stock, Grok prompts for the car, Optimus and my Tesla.', n:'News · stock · Grok · Optimus'},
+  {id:'herd', t:'The Herd', d:'The Llama Labs community. Share your own bots, prompts and code; your AI writes the card and you preview it before you send it.', n:'Share a bot'},
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (id) => document.getElementById(id);
+const tagsHTML = (it) => `<div class="tags">${it.lvl ? `<span class="tag lvl">${it.lvl}</span>` : ''}${it.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+const ALL_P = [];
+const txt = (a) => esc(a.join(' ').toLowerCase());
+const lessonCard = (l) => `<article class="card" data-text="${txt([l.t,l.d,...l.tags])}" data-tags="${esc(l.tags.join('|'))}"><div class="ep"><div class="num${l.status === 'Available' ? '' : ' soon'}">${l.n}</div><div><div class="status">Lesson ${l.n} · ${l.status}</div><h3>${esc(l.t)}</h3></div></div><p>${esc(l.d)}</p>${l.link ? `<a class="go" href="${l.link}" target="_blank" rel="noopener">${l.linkText} →</a>` : ''}${tagsHTML(l)}</article>`;
+const plainCard = (s) => `<article class="card" data-text="${txt([s.t,s.d,...s.tags])}" data-tags="${esc(s.tags.join('|'))}"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${tagsHTML(s)}</article>`;
+const promptCard = (s) => { const i = ALL_P.push(s.p) - 1; return `<article class="card prompt" data-text="${txt([s.t,s.p,...s.tags])}" data-tags="${esc(s.tags.join('|'))}"><h3>${esc(s.t)}</h3><pre>${esc(s.p)}</pre><button class="copy" data-copy="${i}">Copy prompt</button>${tagsHTML(s)}</article>`; };
+
+$('tiles').innerHTML = TILES.map((t) => `<a class="tile" href="#${t.id}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t.id]}</svg></span><h2>${t.t}</h2><p>${t.d}</p><span class="n">${t.n}</span><span class="more">Open →</span></a>`).join('');
+$('lessonGrid').innerHTML = LESSONS.map(lessonCard).join('');
+$('stratGrid').innerHTML = STRATS.map(plainCard).join('');
+$('promptGrid').innerHTML = PROMPTS.map(promptCard).join('');
+$('steps').innerHTML = STEPS.map((s, i) => `<div class="step"><b>${i + 1}</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+$('botGrid').innerHTML = BOTS.map((b) => b.p ? promptCard(b) : plainCard(b)).join('');
+
+const store = { get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+function filterer(chipsId, inputId, key, groups, chips) {
+  let chip = store.get(key, 'All'); if (!chips.includes(chip)) chip = 'All';
+  const el = $(chipsId), inp = $(inputId);
+  const draw = () => { el.innerHTML = chips.map((c) => `<button type="button" aria-pressed="${c === chip}" data-c="${c}">${c}</button>`).join(''); };
+  const run = () => {
+    const q = inp.value.trim().toLowerCase();
+    for (const [g, e] of groups) {
+      let shown = 0;
+      for (const c of $(g).children) { const ok = (chip === 'All' || c.dataset.tags.split('|').includes(chip)) && (!q || c.dataset.text.includes(q)); c.hidden = !ok; if (ok) shown++; }
+      $(e).hidden = !!shown;
+    }
+  };
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; chip = b.dataset.c; store.set(key, chip); draw(); run(); });
+  inp.addEventListener('input', run);
+  draw(); run();
+}
+filterer('achips', 'aq', 'pll-academy', [['lessonGrid','lessonEmpty'],['stratGrid','stratEmpty']], ['All','Prompting','Writing','Dictation','Safety','Chatbots','Video']);
+filterer('pchips', 'pq', 'pll-prompts', [['promptGrid','promptEmpty']], ['All','Writing','Planning','Work','Learning','Video']);
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(ALL_P[+b.dataset.copy]); b.textContent = 'Copied'; b.classList.add('ok'); }
+  catch (er) { const pre = b.previousElementSibling; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Copy'; }
+  setTimeout(() => { b.textContent = 'Copy prompt'; b.classList.remove('ok'); }, 1800);
+});
+
+const hiVars = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<span class="var">[$1]</span>');
+const buildBox = (b) => { const i = ALL_P.push(b.build) - 1; return `<div class="build"><h4>Build your own ${esc(b.name)} bot</h4><p>Copy this prompt into ${esc(b.platform)}. Replace the <span class="var">[highlighted]</span> parts with your own details.</p><pre>${hiVars(b.build)}</pre><button class="copy" data-copy="${i}">Copy prompt</button></div>`; };
+const botCard = (b, i) => `<article class="bot"><div><h3>${esc(b.name)}</h3><div class="pills"><span class="pill ${b.status === 'Live' ? 'live' : 'test'}">${esc(b.status)}</span><span class="pill">${esc(b.platform)}</span><span class="pill">Added ${esc(b.added)}</span></div><p class="job">${esc(b.job)}</p><p class="say">${esc(b.say)}</p><table class="vars"><thead><tr><th>Variable</th><th>Setting</th></tr></thead><tbody>${b.vars.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>${b.open ? `<div class="open"><b>To fix next</b><ul>${b.open.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}</div><div><button type="button" class="shot" data-zoom="${i}" aria-label="Open the ${esc(b.name)} workflow full size"><img src="${b.img}" alt="Workflow schema for the ${esc(b.name)} bot" loading="lazy"></button><div class="cap">Workflow schema · click to enlarge</div>${b.gif ? `<figure class="demo"><img src="${b.gif}" alt="Animation of the ${esc(b.name)} bot running" loading="lazy" width="800" height="500"><figcaption class="cap">${esc(b.gifCap || 'In action')}</figcaption></figure>` : ''}${b.build ? buildBox(b) : ''}</div></article>`;
+const fillBots = (gridId, tallyId, test) => {
+  const list = MYBOTS.map((b, i) => [b, i]).filter(([b]) => test(b));
+  $(gridId).innerHTML = list.map(([b, i]) => botCard(b, i)).join('');
+  const nLive = list.filter(([b]) => b.status === 'Live').length;
+  $(tallyId).innerHTML = [[list.length, 'bots'], [nLive, 'live'], [list.length - nLive, 'testing']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+};
+fillBots('botsG', 'tallyG', (b) => b.platform === 'Grok');
+fillBots('botsC', 'tallyC', (b) => b.platform !== 'Grok');
+const zoom = $('zoom');
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-zoom]'); if (!s) return; const b = MYBOTS[+s.dataset.zoom]; $('zoomImg').src = b.img; $('zoomImg').alt = `Workflow schema for the ${b.name} bot`; $('zoomTitle').textContent = `${b.name} · workflow`; try { zoom.showModal(); } catch (er) { zoom.setAttribute('open', ''); } });
+$('zoomClose').addEventListener('click', () => zoom.close());
+zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
+
+const VIEWS = ['home', 'academy', 'prompts', 'grokbots', 'claudebots', 'tesla', 'herd'];
+const show = () => {
+  const hh = ({bots: 'academy', mybots: 'grokbots', community: 'herd'})[location.hash.slice(1)] || location.hash.slice(1);
+  const v = VIEWS.includes(hh) ? hh : 'home';
+  for (const id of VIEWS) $('v-' + id).hidden = id !== v;
+  for (const a of $('links').children) { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  scrollTo(0, 0);
+};
+addEventListener('hashchange', show);
+show();
+window.pllShow = show;
+
+addEventListener('claude:export', (e) => e.detail.setRows('#botsC', MYBOTS.filter((b) => b.platform !== 'Grok').map((b) => ({Bot: b.name, Platform: b.platform, Status: b.status, Job: b.job, Invoke: b.say}))));
+addEventListener('claude:export', (e) => e.detail.setRows('#botsG', MYBOTS.filter((b) => b.platform === 'Grok').map((b) => ({Bot: b.name, Platform: b.platform, Status: b.status, Job: b.job, Invoke: b.say, Variables: b.vars.map(([k, v]) => `${k}: ${v}`).join('; ')}))));
+addEventListener('claude:export', (e) => e.detail.setRows('#promptGrid', PROMPTS.map((p) => ({Prompt: p.t, Text: p.p, Tags: p.tags.join(', ')}))));
+}
+</script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+const today = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const fmt = (d) => { const [y, m, dd] = String(d).split('-').map(Number); return y ? new Date(y, m - 1, dd).toLocaleDateString(undefined, {month:'short', day:'numeric'}) : ''; };
+const CP = [];
+const cpBtn = (text, label = 'Copy prompt') => `<button type="button" class="copy" data-cp="${CP.push(text) - 1}">${label}</button>`;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-cp]'); if (!b) return;
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(CP[+b.dataset.cp]); b.textContent = 'Copied'; b.classList.add('ok'); }
+  catch (er) { b.textContent = 'Select the text and copy'; }
+  setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 1800);
+});
+const tags = (t) => t && t.length ? `<div class="tags">${t.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : '';
+const pCard = (p) => `<article class="card prompt"><h3>${esc(p.t)}</h3>${p.d ? `<p>${esc(p.d)}</p>` : ''}<pre>${esc(p.p)}</pre>${cpBtn(p.p)}${tags(p.tags)}</article>`;
+
+/* ---------- Tesla ---------- */
+const CARF = [['model','Model','Model Y Long Range'],['year','Year','2023'],['color','Color','Pearl White'],['odo','Odometer','18,450 mi'],['eff','Lifetime efficiency','252 Wh/mi'],['fsd','Miles on FSD','6,200 mi'],['home','Charged at home','85%'],['sw','Software','2026.44']];
+let car = ls.get('pll-car', null);
+const drawCar = () => { const c = car || Object.fromEntries(CARF.map((f) => [f[0], f[2]])); $('tStats').innerHTML = CARF.map(([k, l]) => `<div class="stat"><span>${l}</span><b>${esc(c[k] || '—')}</b></div>`).join(''); $('tStatNote').hidden = !!car; };
+$('carForm').innerHTML = CARF.map(([k, l, s]) => `<label>${l}<input id="car-${k}" placeholder="${esc(s)}"></label>`).join('');
+if (car) CARF.forEach(([k]) => { $('car-' + k).value = car[k] || ''; });
+$('carSave').addEventListener('click', () => { car = {}; CARF.forEach(([k]) => { car[k] = $('car-' + k).value.trim(); }); ls.set('pll-car', car); drawCar(); $('carSaved').textContent = 'Saved'; setTimeout(() => { $('carSaved').textContent = ''; }, 1600); });
+drawCar();
+
+let photos = ls.get('pll-car-photos', []);
+const drawPhotos = () => {
+  $('thumbs').innerHTML = photos.map((p, i) => `<img src="${esc(p)}" alt="Photo ${i + 1} of my Tesla">`).join('');
+  $('noPhotos').hidden = photos.length > 0;
+};
+const shrink = (f) => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.72)); }; im.onerror = rej; im.src = u; });
+$('tPhotos').addEventListener('change', async (e) => {
+  for (const f of [...e.target.files].slice(0, 6)) { try { photos.unshift(await shrink(f)); } catch (er) {} }
+  photos = photos.slice(0, 6);
+  $('photoNote').textContent = ls.set('pll-car-photos', photos) ? '' : 'Showing your photos now, but this browser is too full to keep them after a reload.';
+  drawPhotos(); e.target.value = '';
+});
+drawPhotos();
+
+const SC = {
+  route: `<svg class="anim" viewBox="0 0 200 140" aria-hidden="true"><text x="12" y="22" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">Stays above 15%</text><path id="rtp" d="M18 118 C50 118 52 58 90 58 S140 106 182 34" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 6" opacity=".75"/><g transform="translate(62 74)"><circle r="11" fill="#1e293b" stroke="#fde047" stroke-width="2"/><path d="M2 -7 L-4 1 L0 1 L-2 7 L4 -1 L0 -1 Z" fill="#fde047"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></path></g><g transform="translate(142 84)"><circle r="11" fill="#1e293b" stroke="#fde047" stroke-width="2"/><path d="M2 -7 L-4 1 L0 1 L-2 7 L4 -1 L0 -1 Z" fill="#fde047"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" begin=".6s" repeatCount="indefinite"/></path></g><circle cx="182" cy="34" r="6" fill="#e879f9"/><g><rect x="-10" y="-5" width="20" height="10" rx="4" fill="#ff4d55"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#rtp"/></animateMotion></g></svg>`,
+  cost: `<svg class="anim" viewBox="0 0 200 140" aria-hidden="true"><text x="12" y="22" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">Cost per month</text><line x1="30" y1="116" x2="180" y2="116" stroke="#475569" stroke-width="2"/><rect x="52" y="116" width="40" height="0" rx="4" fill="#38bdf8"><animate attributeName="height" values="0;34;34;0" keyTimes="0;.35;.9;1" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="116;82;82;116" keyTimes="0;.35;.9;1" dur="4s" repeatCount="indefinite"/></rect><rect x="118" y="116" width="40" height="0" rx="4" fill="#ff4d55"><animate attributeName="height" values="0;0;78;78;0" keyTimes="0;.2;.55;.9;1" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="116;116;38;38;116" keyTimes="0;.2;.55;.9;1" dur="4s" repeatCount="indefinite"/></rect><text x="72" y="74" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="800" font-family="Inter,sans-serif" opacity="0">$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="4s" repeatCount="indefinite"/></text><text x="138" y="32" text-anchor="middle" fill="#ff4d55" font-size="15" font-weight="800" font-family="Inter,sans-serif" opacity="0">$$$<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.6;.9;1" dur="4s" repeatCount="indefinite"/></text><text x="72" y="132" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">Tesla</text><text x="138" y="132" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">Gas car</text></svg>`,
+  news: `<svg class="anim" viewBox="0 0 200 140" aria-hidden="true"><path d="M18 50 L50 90 M50 50 L18 90" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${[[30,'.05','.18'],[60,'.2','.33'],[90,'.35','.48']].map(([y,a,b],k)=>`<g><animateTransform attributeName="transform" type="translate" values="140 0;140 0;0 0;0 0;140 0" keyTimes="0;${a};${b};.9;1" dur="4.5s" repeatCount="indefinite"/><rect x="66" y="${y}" width="118" height="22" rx="6" fill="#1e293b" stroke="#38bdf8"/><rect x="74" y="${y+6}" width="70" height="4" rx="2" fill="#cbd5e1"/><rect x="74" y="${y+13}" width="46" height="3" rx="1.5" fill="#64748b"/>${k===2?`<circle cx="174" cy="${y+11}" r="4" fill="#ff4d55"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>`:''}</g>`).join('')}<text x="12" y="134" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">Last 24 hours on X · red = rumor</text></svg>`,
+  update: `<svg class="anim" viewBox="0 0 200 140" aria-hidden="true"><rect x="44" y="30" width="112" height="78" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><g><animateTransform attributeName="transform" type="translate" values="0 -16;0 6;0 6" keyTimes="0;.25;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.15;.3;1" dur="4s" repeatCount="indefinite"/><path d="M100 18 V38 M91 30 L100 39 L109 30" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>${[[58,'.3','.4',64],[76,'.45','.55',48],[94,'.6','.7',56]].map(([y,a,b,w])=>`<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;${a};${b};.92;1" dur="4s" repeatCount="indefinite"/><path d="M58 ${y} l4 4 l8 -8" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="76" y="${y-3}" width="${w}" height="5" rx="2.5" fill="#cbd5e1"/></g>`).join('')}<text x="100" y="128" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">What changed, in plain English</text></svg>`,
+  service: `<svg class="anim" viewBox="0 0 200 140" aria-hidden="true"><g transform="translate(62 72)"><g><animateTransform attributeName="transform" type="rotate" values="-20;20;-20" dur="1.6s" repeatCount="indefinite"/><rect x="-5" y="-4" width="10" height="44" rx="5" fill="#cbd5e1"/><circle cy="-12" r="14" fill="#cbd5e1"/><rect x="-5" y="-30" width="10" height="16" fill="#16213a"/></g></g><g transform="translate(142 54)"><path d="M-34 -22 h68 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-40 l-12 12 v-12 h-16 a8 8 0 0 1 -8 -8 v-28 a8 8 0 0 1 8 -8z" fill="#1e293b" stroke="#e879f9" stroke-width="2"/><text y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#e879f9" font-family="Inter,sans-serif">?<animate attributeName="opacity" values="1;.35;1" dur="1.4s" repeatCount="indefinite"/></text></g><text x="100" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter,sans-serif">3 questions for the technician</text></svg>`,
+};
+
+const GROK = [
+  {t:'Road-trip co-pilot', v:'route', cap:'Plans the Supercharger stops, then talks you through them.', d:'Plans charging stops for a drive.', p:'You are my Tesla road-trip co-pilot. I drive a CAR MODEL from START to DESTINATION, leaving at TIME with BATTERY% charge. Plan Supercharger stops so I never drop below 15%, suggest a food stop at one of them, and keep each answer short enough to hear while driving.', tags:['Grok','Charging']},
+  {t:'Charging cost check', v:'cost', cap:'Your monthly charging next to a gas car.', d:'What the car really costs to run each month.', p:'I pay HOME RATE per kWh at home and Supercharge about TIMES a month at SUPERCHARGER RATE per kWh. My car uses about WH PER MILE Wh per mile and I drive MILES a month. Work out my monthly charging cost and compare it with a gas car at GAS PRICE a gallon and 28 mpg. Show the math.', tags:['Grok','Money']},
+  {t:'Tesla news brief', v:'news', cap:'Pulls the top 5 from X and flags rumors.', d:'Grok can read X, so it is good at what is new today.', p:'Search X for Tesla, FSD, Cybercab and Optimus news from the last 24 hours. Give me the 5 that matter, one line each, with who posted it. Flag anything that is only a rumor.', tags:['Grok','News']},
+  {t:'Explain this update', v:'update', cap:'Turns release notes into a short checklist.', d:'Paste the release notes from the car screen or app.', p:'Here are the release notes from my Tesla\'s new software update:\nPASTE NOTES\n\nTell me in plain English what changed, the first thing I should try, and any setting I should check.', tags:['Grok','Updates']},
+  {t:'Service visit prep', v:'service', cap:'Describes the problem and preps your questions.', d:'Describe a problem clearly before an appointment.', p:'My Tesla is doing THE PROBLEM. Help me describe it for a service appointment: when it happens, what I see or hear, and 3 questions to ask the technician.', tags:['Grok','Service']},
+];
+const TALK = [
+  {t:'Turn my day into an X post', d:'For the owner account on X.', p:'Interview me about today with my Tesla, one question at a time: where I drove, how I charged, what FSD did well or badly, and what I asked Grok. Then write 3 honest owner posts for X, each under 280 characters.', tags:['X','Writing']},
+  {t:'Compare two EVs', p:'Compare CAR A and CAR B for someone in LOCATION who drives MILES a day. Cover price, range, charging and running cost. Table first, then your pick and why.', tags:['Buying']},
+  {t:'Ask an owner', p:'I\'m thinking about buying a Tesla. Act as a long-time owner and ask me 5 questions about how I drive and where I charge, then tell me which model fits and what surprised you most in year one.', tags:['Buying']},
+];
+$('grokGrid').innerHTML = GROK.map((p) => `<article class="gk"><div class="prompt"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><pre>${esc(p.p)}</pre>${cpBtn(p.p)}</div><figure><div class="scene">${SC[p.v]}</div><figcaption class="cap">${esc(p.cap)}</figcaption></figure></article>`).join('');
+try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.anim').forEach((s) => { try { s.pauseAnimations(); } catch (er) {} }); } catch (er) {}
+$('talkGrid').innerHTML = TALK.map(pCard).join('');
+const NEWS = [
+  {d:'Dec 16', t:'FSD v15.1.2 rolling out', s:'Owners show it reading construction signs and road workers\' hand signals; Tesla plans to take v15 wide with the Holiday Update.', u:'https://www.teslarati.com/tesla-rolling-out-biggest-battery-upgrade-software-update/'},
+  {d:'Dec 15', t:'Tesla stock at $372', s:'Down 15% since the start of the year and 24% below its 52-week high.', u:'https://stockstory.org/us/stocks/nasdaq/tsla/news/why-up-down/tesla-stock-trades-up-here-is-why-2'},
+  {d:'Dec 2026', t:'Grok takes over voice commands', s:'The Holiday Update replaces the old voice-command system with Grok, and Grok no longer needs Premium Connectivity.', u:'https://insideevs.com/news/819087/tesla-intel-grok-holiday-update/'},
+  {d:'Dec 2026', t:'Tesla to buy a German supplier for Optimus', s:'A century-old manufacturing-systems maker, to help build the humanoid robot.', u:'https://www.teslarati.com/tesla-bolster-optimus-company-acquisition-emag-germany/'},
+  {d:'Dec 8', t:'Battery production chief exits', s:'Tesla is pushing to raise battery output, which executives blame for limiting car production.', u:'https://www.ttnews.com/tags/tesla'},
+  {d:'Nov 19', t:'Cybercab orders open', s:'With strict ownership rules.', u:'https://www.ttnews.com/tags/tesla'},
+];
+$('news').innerHTML = NEWS.map((n) => `<a href="${esc(n.u)}" target="_blank" rel="noopener"><time>${esc(n.d)}</time><div><b>${esc(n.t)}</b><span>${esc(n.s)}</span></div></a>`).join('');
+
+const W = [["2025-12-19",481.2],["2025-12-22",475.19],["2025-12-29",438.07],["2026-01-05",445.01],["2026-01-12",437.5],["2026-01-20",449.06],["2026-01-26",430.41],["2026-02-02",411.11],["2026-02-09",417.44],["2026-02-17",411.82],["2026-02-23",402.51],["2026-03-02",396.73],["2026-03-09",391.2],["2026-03-16",367.96],["2026-03-23",361.83],["2026-03-30",360.59],["2026-04-06",348.95],["2026-04-13",400.62],["2026-04-20",376.3],["2026-04-27",390.82],["2026-05-04",428.35],["2026-05-11",422.24],["2026-05-18",426.01],["2026-05-26",435.79],["2026-06-01",391.0],["2026-06-08",406.43],["2026-06-15",400.49],["2026-06-22",379.71],["2026-06-29",393.45],["2026-07-06",407.76],["2026-07-13",380.84],["2026-07-20",313.03],["2026-07-27",311.21],["2026-08-03",328.58],["2026-08-10",342.27],["2026-08-17",362.86],["2026-08-24",348.75],["2026-08-31",354.08],["2026-09-08",365.44],["2026-09-14",364.27],["2026-09-21",372.11],["2026-09-28",370.59],["2026-10-05",382.7],["2026-10-12",354.72],["2026-10-19",372.22],["2026-10-26",399.81],["2026-11-02",358.22],["2026-11-09",390.22],["2026-11-16",345.82],["2026-11-23",400.0],["2026-11-30",410.65],["2026-12-07",349.17],["2026-12-14",393.33]];
+const chart = $('tchart');
+const longDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}); };
+const defRead = () => { const p = W[W.length - 1]; $('readout').textContent = `Latest weekly close: $${p[1].toFixed(2)} (week of ${longDate(p[0])})`; };
+let geo = null;
+const drawChart = () => {
+  const w = Math.max(chart.clientWidth, 300), h = 260, pl = 46, pr = 14, pt = 12, pb = 26, n = W.length;
+  const ys = W.map((p) => p[1]), lo = Math.floor(Math.min(...ys) / 50) * 50, hi = Math.ceil(Math.max(...ys) / 50) * 50;
+  const x = (i) => pl + i * (w - pl - pr) / (n - 1), y = (v) => pt + (hi - v) * (h - pt - pb) / (hi - lo);
+  const line = W.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
+  let g = '';
+  for (let v = lo; v <= hi; v += 50) g += `<line x1="${pl}" x2="${w - pr}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${pl - 6}" y="${y(v) + 4}" class="yl">$${v}</text>`;
+  let lastM = -1;
+  W.forEach((p, i) => { const m = +p[0].slice(5, 7); if (m !== lastM) { if ([1, 4, 7, 10].includes(m)) g += `<text x="${x(i)}" y="${h - 6}" class="xl">${new Date(+p[0].slice(0, 4), m - 1, 1).toLocaleDateString(undefined, {month:'short'})}${m === 1 ? ' ' + p[0].slice(0, 4) : ''}</text>`; lastM = m; } });
+  chart.setAttribute('viewBox', `0 0 ${w} ${h}`); chart.setAttribute('height', h);
+  chart.innerHTML = `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e82127" stop-opacity=".28"/><stop offset="1" stop-color="#e82127" stop-opacity="0"/></linearGradient></defs>${g}<path d="${line}L${x(n - 1)} ${h - pb}L${x(0)} ${h - pb}Z" fill="url(#tg)"/><path d="${line}" fill="none" stroke="#e82127" stroke-width="2.5" stroke-linejoin="round"/><line id="tcur" y1="${pt}" y2="${h - pb}" stroke="var(--ink2)" stroke-dasharray="3 3" opacity="0"/><circle id="tdot" r="5" fill="#e82127" stroke="#fff" stroke-width="2" cx="${x(n - 1)}" cy="${y(W[n - 1][1])}"/>`;
+  geo = {x, y, w, pl, pr, n};
+};
+const ro = new ResizeObserver(drawChart); ro.observe(chart);
+drawChart(); defRead();
+chart.addEventListener('pointermove', (e) => {
+  if (!geo) return;
+  const r = chart.getBoundingClientRect(), px = (e.clientX - r.left) * geo.w / r.width;
+  const i = Math.max(0, Math.min(geo.n - 1, Math.round((px - geo.pl) / (geo.w - geo.pl - geo.pr) * (geo.n - 1))));
+  const p = W[i], d = $('tdot'), c = $('tcur');
+  d.setAttribute('cx', geo.x(i)); d.setAttribute('cy', geo.y(p[1]));
+  c.setAttribute('x1', geo.x(i)); c.setAttribute('x2', geo.x(i)); c.setAttribute('opacity', '1');
+  $('readout').textContent = `Week of ${longDate(p[0])}: $${p[1].toFixed(2)}`;
+});
+chart.addEventListener('pointerleave', () => { if (!geo) return; const n = geo.n, d = $('tdot'); d.setAttribute('cx', geo.x(n - 1)); d.setAttribute('cy', geo.y(W[n - 1][1])); $('tcur').setAttribute('opacity', '0'); defRead(); });
+
+/* ---------- Community ---------- */
+const SHARE = `You are helping me share something I built with Prince Llama Labs, a free AI community library.
+
+First ask me these questions one at a time, and wait for each answer:
+1. What am I sharing: a bot, a prompt, or code?
+2. What is its name?
+3. What one job does it do?
+4. Which AI or tool does it run in (Claude, ChatGPT, Gemini, Grok, other)?
+5. How do people start it (a phrase, a command, a button)?
+6. Its settings: what it reads, its limits, modes and permissions.
+7. If you don't already know it from this chat, ask me to paste the instructions, prompt or code.
+
+Then write ONE plain-text block in exactly this format, with nothing before or after it. Replace anything private (names, emails, phone, account or ID numbers, passwords, API keys) with [PLACEHOLDERS].
+
+=== LLAMA LABS CARD ===
+TYPE: Bot or Prompt or Code
+NAME:
+JOB:
+PLATFORM:
+START:
+TAGS: up to 4, comma separated
+VARIABLES:
+- Setting: value
+WORKFLOW:
+1. step
+2. step
+BUILD:
+<<<
+the full instructions, prompt or code
+>>>
+=== END ===
+
+Put the whole block in one code block so I can copy it in one click.`;
+$('sharePrompt').textContent = SHARE;
+$('shareCopy').innerHTML = cpBtn(SHARE);
+
+const SAMPLE1 = `=== LLAMA LABS CARD ===
+TYPE: Bot
+NAME: Charge Buddy
+JOB: Plans charging stops for a drive and says what the charging will cost.
+PLATFORM: Grok
+START: "Charge Buddy, plan my drive"
+TAGS: Tesla, Charging, Driving
+VARIABLES:
+- Car: [YOUR TESLA MODEL]
+- Home rate: [CENTS] per kWh
+- Lowest battery: 15%
+- Answer length: Short enough to hear while driving
+- Permissions: Suggests only; never books or pays
+WORKFLOW:
+1. Ask where I'm going and my battery %
+2. Find Superchargers along the route
+3. Plan stops so I stay above 15%
+4. Estimate the charging cost
+5. Read me the plan in 3 short lines
+BUILD:
+<<<
+You are Charge Buddy, my Tesla charging helper. I drive a [YOUR TESLA MODEL] and pay [CENTS] per kWh at home.
+When I tell you where I'm going and my battery %, plan Supercharger stops so I never drop below 15%.
+Estimate what the trip's charging will cost.
+Keep every answer to 3 short lines I can hear while driving.
+Never book, pay for or change anything; only suggest.
+>>>
+=== END ===`;
+const SAMPLE2 = `=== LLAMA LABS CARD ===
+TYPE: Prompt
+NAME: Plain-English Update Explainer
+JOB: Turns any software release notes into what changed and what to try first.
+PLATFORM: Any AI
+START: Paste the prompt, then the release notes
+TAGS: Updates, Learning
+VARIABLES:
+- Input: Release notes you paste
+- Output: 3 parts: changes, try first, settings to check
+WORKFLOW:
+1. Read the notes
+2. Group the changes in plain English
+3. Pick the one thing to try first
+4. List settings worth checking
+BUILD:
+<<<
+Here are the release notes for an update:
+PASTE NOTES
+Tell me in plain English what changed, the first thing I should try, and any setting I should check.
+>>>
+=== END ===`;
+
+function parseCard(text) {
+  let s = String(text).replace(/\r/g, '');
+  const found = /=== *LLAMA LABS CARD *===/i.test(s);
+  s = s.replace(/^[\s\S]*?=== *LLAMA LABS CARD *===/i, '').replace(/=== *END *===[\s\S]*$/i, '').replace(/^```.*$/mg, '');
+  const c = {type:'', name:'', job:'', platform:'', start:'', tags:[], variables:[], workflow:[], build:''};
+  const b1 = s.indexOf('<<<'), b2 = s.lastIndexOf('>>>');
+  if (b1 >= 0 && b2 > b1) { c.build = s.slice(b1 + 3, b2).replace(/^\n+|\s+$/g, ''); s = s.slice(0, b1) + s.slice(b2 + 3); }
+  let sec = '', rawType = '';
+  for (const raw of s.split('\n')) {
+    const l = raw.trim(); if (!l) continue;
+    const m = l.match(/^([A-Z][A-Z ]{1,14}):\s*(.*)$/);
+    if (m) {
+      const k = m[1].trim(), v = m[2].trim(); sec = '';
+      if (k === 'TYPE') rawType = v; else if (k === 'NAME') c.name = v; else if (k === 'JOB') c.job = v; else if (k === 'PLATFORM') c.platform = v; else if (k === 'START') c.start = v.replace(/^"|"$/g, '');
+      else if (k === 'TAGS') c.tags = v.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 4);
+      else if (k === 'VARIABLES' || k === 'WORKFLOW' || k === 'BUILD') sec = k;
+      continue;
+    }
+    if (sec === 'VARIABLES') { const x = l.replace(/^[-*•]\s*/, ''), i = x.indexOf(':'); c.variables.push(i > 0 ? [x.slice(0, i).trim(), x.slice(i + 1).trim()] : [x, '']); }
+    else if (sec === 'WORKFLOW') c.workflow.push(l.replace(/^(\d+[.)]|[-*•])\s*/, ''));
+    else if (sec === 'BUILD' && !c.build) c.build = l;
+  }
+  const t = rawType.toLowerCase();
+  c.type = !t || / or |\|/.test(t) ? '' : t.startsWith('p') ? 'Prompt' : t.startsWith('c') ? 'Code' : 'Bot';
+  const errs = [];
+  if (!found && !c.name) errs.push('Couldn\'t find a Llama Labs card. Paste the whole block, from === LLAMA LABS CARD === to === END ===.');
+  else {
+    if (!c.type) errs.push('TYPE should be Bot, Prompt or Code.');
+    if (!c.name) errs.push('NAME is missing.');
+    if (!c.job) errs.push('JOB is missing.');
+  }
+  const warns = [];
+  const all = JSON.stringify(c);
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(all)) warns.push('It looks like there is an email address in it.');
+  if (/\b\d{9,}\b|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(all)) warns.push('It looks like there is a phone, account or ID number in it.');
+  if (/(sk|xai|key)[-_][A-Za-z0-9]{12,}/.test(all)) warns.push('It looks like there is an API key in it.');
+  return {c, errs, warns};
+}
+
+const flow = (c) => `<div class="flow"><div class="node s">Start: ${esc(c.start || 'Open it in ' + (c.platform || 'your AI'))}</div>${c.workflow.map((w) => `<div class="arr"></div><div class="node">${esc(w)}</div>`).join('')}<div class="arr"></div><div class="node e">Done</div></div>`;
+const schemaOf = (c, st) => ({type: c.type, name: c.name, job: c.job, platform: c.platform, start: c.start, tags: c.tags, variables: Object.fromEntries(c.variables), workflow: c.workflow, build: c.build, author: c.author ? '@' + c.author : null, status: st, created: c.created});
+const buildTitle = (c) => c.type === 'Code' ? 'The code' : c.type === 'Prompt' ? 'The prompt' : `Build your own ${esc(c.name)}`;
+const cardHTML = (c, st) => `<article class="bot"><div><h3>${esc(c.name)}</h3><div class="pills"><span class="pill ${st === 'Sample' ? '' : 'test'}">${esc(st)}</span><span class="pill">${esc(c.type)}</span>${c.platform ? `<span class="pill">${esc(c.platform)}</span>` : ''}<span class="pill">by @${esc(c.author || 'you')}</span></div><p class="job">${esc(c.job)}</p>${c.start ? `<p class="say">${esc(c.start)}</p>` : ''}${c.variables.length ? `<table class="vars"><thead><tr><th>Variable</th><th>Setting</th></tr></thead><tbody>${c.variables.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>` : ''}${tags(c.tags)}</div><div><h4 class="fh">Workflow schema</h4>${flow(c)}${c.build ? `<div class="build"><h4>${buildTitle(c)}</h4><pre>${esc(c.build)}</pre>${cpBtn(c.build, c.type === 'Code' ? 'Copy code' : 'Copy prompt')}</div>` : ''}<details class="schema"><summary>Schema (JSON)</summary><pre>${esc(JSON.stringify(schemaOf(c, st), null, 2))}</pre></details></div></article>`;
+
+let me = ls.get('pll-me', null);
+const drawProf = () => {
+  $('prof').innerHTML = me
+    ? `<div class="who"><span class="av">${esc((me.name || me.handle).charAt(0).toUpperCase())}</span><div><b>${esc(me.name)}</b><span>@${esc(me.handle)}</span></div><button class="btn alt" type="button" id="signOut" style="margin-left:auto">Switch user</button></div>`
+    : `<h3>Join the Herd</h3><div class="row"><label class="fld">Display name<input id="prof-name" placeholder="Your name" autocomplete="name"></label><label class="fld">Handle<input id="prof-handle" placeholder="princellama" autocomplete="off"></label><button class="btn" type="button" id="mkProf">Create profile</button></div><div id="pMsg"></div>`;
+};
+$('prof').addEventListener('click', (e) => {
+  if (e.target.id === 'signOut') { me = null; try { localStorage.removeItem('pll-me'); } catch (er) {} drawProf(); return; }
+  if (e.target.id !== 'mkProf') return;
+  const name = $('prof-name').value.trim(), handle = $('prof-handle').value.trim().replace(/^@/, '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
+  if (!name || !handle) { $('pMsg').innerHTML = '<div class="msg bad">Add a display name and a handle (letters, numbers or _).</div>'; return; }
+  me = {name, handle, joined: today()}; ls.set('pll-me', me); drawProf();
+  if (draft) { draft.author = handle; drawDraft(); }
+});
+drawProf();
+
+let draft = null;
+const drawDraft = () => { $('draft').innerHTML = cardHTML(draft, 'Draft'); };
+$('useSample').addEventListener('click', () => { $('cardIn').value = SAMPLE1; $('cardIn').dispatchEvent(new Event('input', {bubbles: true})); $('cMsg').innerHTML = ''; });
+$('mkDraft').addEventListener('click', () => {
+  const {c, errs, warns} = parseCard($('cardIn').value);
+  if (errs.length) { $('cMsg').innerHTML = `<div class="msg bad"><b>Fix these first</b><ul>${errs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`; $('draftWrap').hidden = true; return; }
+  $('cMsg').innerHTML = warns.length ? `<div class="msg warn"><b>Check before you submit</b><ul>${warns.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>Replace private details with [PLACEHOLDERS].</div>` : '';
+  draft = {...c, author: me ? me.handle : '', created: today()};
+  drawDraft(); $('sMsg').innerHTML = ''; $('draftWrap').hidden = false;
+  $('draftWrap').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+$('keepEdit').addEventListener('click', () => { $('draftWrap').hidden = true; $('cardIn').focus(); });
+let subs = ls.get('pll-subs', []);
+const SAMPLES = [SAMPLE1, SAMPLE2].map((t) => ({...parseCard(t).c, author: 'llamalabs', created: '2026-12-19'}));
+const drawComm = () => { $('comm').innerHTML = subs.map((s) => cardHTML(s, s.status)).join('') + SAMPLES.map((s) => cardHTML(s, 'Sample')).join(''); };
+$('send').addEventListener('click', () => {
+  if (!me) { $('sMsg').innerHTML = '<div class="msg bad">Create your profile first, at the top of this page.</div>'; $('prof').scrollIntoView({behavior: 'smooth'}); const n = $('prof-name'); if (n) n.focus(); return; }
+  subs = [{...draft, author: me.handle, status: 'Pending review'}, ...subs];
+  ls.set('pll-subs', subs); drawComm();
+  $('draftWrap').hidden = true; $('cardIn').value = ''; draft = null;
+  $('cMsg').innerHTML = '<div class="msg good">Sent to the Herd for review. It shows below as Pending review. In this test version it is saved in this browser only.</div>';
+  $('comm').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+drawComm();
+
+/* ---------- Home effects ---------- */
+const RAIN = ['const llama = new Bot({ name: "Day" });', 'grok.ask("order my usual");', 'if (you.say("yes")) placeOrder();', 'prompt.copy().paste("Claude");', 'calendar.flag({ overlap: true });', 'tesla.nav.set("Starbucks");', 'herd.share(card);', 'await skill.run("/brief");', 'const tsla = chart(weekly);', 'bolt.zap("⚡");', 'llama.wear("sunglasses");', 'return answer.short();'];
+const rainOnce = Array.from({length: 36}, (_, i) => RAIN[(i * 7) % RAIN.length]).join('\n');
+$('rainTxt').textContent = rainOnce + '\n' + rainOnce;
+const NEWS_RIB = [['Updated', 'Starbucks bot v1.1: your usual ready every morning, plus navigation', '#grokbots'], ['New', 'Calendar bot in action', '#grokbots'], ['TesLLama', 'TSLA one-year chart', '#tesla'], ['TesLLama', 'Cybercab rides open in Miami', '#tesla'], ['Open', 'The Herd: share your own bot', '#herd'], ['Academy', 'Bot building now lives here', '#academy'], ['Claude Bots', 'Day bot has its own page', '#claudebots']];
+const ribOnce = NEWS_RIB.map(([k, t, h]) => `<a href="${h}"><b>${esc(k)}</b><span>${esc(t)}</span></a>`).join('');
+$('rtrack').innerHTML = ribOnce + ribOnce.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const tileEls = document.querySelectorAll('#tiles .tile');
+tileEls.forEach((t) => {
+  t.addEventListener('pointermove', (e) => {
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    if (fine && !calm) { t.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg'); }
+  });
+  t.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+});
+if (!calm && 'IntersectionObserver' in window) {
+  tileEls.forEach((t, i) => { t.classList.add('pre'); t.style.transitionDelay = (i % 3) * 90 + 'ms'; });
+  const tio = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; el.classList.remove('pre'); tio.unobserve(el); setTimeout(() => { el.style.transitionDelay = ''; }, 800); }), {threshold: 0.12});
+  tileEls.forEach((t) => tio.observe(t));
+}
+
+addEventListener('claude:export', (e) => e.detail.setRows('#comm', [...subs.map((s) => ({...s, st: s.status})), ...SAMPLES.map((s) => ({...s, st: 'Sample'}))].map((s) => ({Name: s.name, Type: s.type, Platform: s.platform, Status: s.st, Author: '@' + s.author, Job: s.job, Start: s.start, Workflow: s.workflow.join(' → '), Build: s.build}))));
+}
+</script>
+</body>
+</html>
