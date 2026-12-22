@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDuet · Princellama</title>
+<meta name="description" content="MyDuet: how Eric Barayuga works with Claude. Every job in every channel, what starts it, what Claude does and where it stops for a person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1013;--bg2:#16181d;--line:rgba(236,234,228,.12);--line2:rgba(236,234,228,.24);--ink:#eceae4;--soft:#c9c6bf;--mute:#a5a39c;--acc:#c6f24e;--stop:#ff6b5e;--go:#5fd38d;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(1344px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px 9px 18px;border-radius:16px;border:1px solid var(--line2);background:rgba(22,24,29,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;color:var(--mute);font-size:16px;padding:9px 12px;border-radius:10px}
+.links a:hover{color:var(--ink)}
+@media(max-width:860px){.links a:not(.home){display:none}}
+header{padding:130px 0 70px}
+header h1{font-size:clamp(64px,9vw,124px)}
+header .sub{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,44px);color:var(--acc);margin:6px 0 18px}
+.lede{max-width:700px;color:var(--soft);font-size:20px;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}
+.key li{display:flex;align-items:center;gap:9px}
+
+/* diagrams: real HTML boxes, lines drawn behind them */
+.flow{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.flow>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flow path{fill:none;stroke:var(--line2);stroke-width:2}
+.flow path.lit{stroke:var(--c)}
+.dot{fill:var(--c)}
+.cols{position:relative;display:grid;align-items:center}
+.col{display:grid;gap:14px}
+.box{position:relative;border:1.5px solid var(--line2);border-radius:14px;background:#1b1e24;padding:14px 16px;transition:border-color .3s,background .3s,box-shadow .3s}
+.box b{display:block;font-weight:600;font-size:18px;line-height:1.28}
+.box small{display:block;color:var(--mute);font-size:15px;line-height:1.35;margin-top:3px}
+.box.on{border-color:var(--c)}
+.lab{font:500 14px var(--mono);color:var(--mute);margin:0}
+
+/* overview */
+#over .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:90px;padding:38px 36px}
+#over .hub{background:var(--ink);color:#101208;border-color:var(--ink);padding:26px 24px;text-decoration:none;display:block}
+#over .hub b{font:400 38px/1 var(--serif)}#over .hub small{color:#47463f;font-size:16px;margin-top:8px}
+#over .to{text-decoration:none;display:block;border-left:6px solid var(--c)}
+#over .to b{font:400 28px/1.1 var(--serif)}#over .to small{font-size:16px}
+#over .to:hover{border-color:var(--c)}
+
+/* channels */
+.chan{border-top:1px solid var(--line);padding:84px 0 90px}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px 40px;align-items:end;margin-bottom:30px}
+.chead h2{font-size:clamp(50px,6.4vw,88px);color:var(--c)}
+.chead p{margin:0;color:var(--soft)}
+.chead .n{color:var(--mute);font-size:16px;margin-top:6px}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start}
+.pick{display:grid;gap:2px}
+.pick .g{color:var(--mute);font-size:15px;margin:14px 0 4px 12px}.pick .g:first-child{margin-top:0}
+.pick button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:10px;padding:9px 12px;min-height:44px;font-size:17px;line-height:1.25;color:var(--soft);cursor:pointer}
+.pick button:hover{background:rgba(236,234,228,.06);color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--c);color:var(--on);font-weight:600}
+.pick button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--go)}
+.pick button.s i{border-radius:2px;background:var(--stop)}
+.pick button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--on)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.top h3{font-size:36px;margin-right:auto}
+.chip{font-size:15px;border:1px solid var(--line2);border-radius:99px;padding:4px 12px;color:var(--soft);white-space:nowrap}
+.chip.next{border-style:dashed}
+.ctl{background:none;border:1px solid var(--line2);border-radius:10px;min-height:44px;min-width:88px;padding:0 14px;font-size:16px;cursor:pointer}
+.ctl:hover{border-color:var(--ink)}
+.job .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1fr);gap:46px;padding:22px 24px 30px;min-height:380px;align-items:stretch}
+.job .stage{display:grid;grid-template-rows:auto 1fr;gap:14px}
+.job .mid{align-self:center;display:grid;gap:14px}
+.claude{border-color:var(--c);padding:18px}
+.claude>b{font:400 32px/1 var(--serif);color:var(--c)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px;line-height:1.3;color:var(--mute);transition:color .3s}
+.steps li::before{content:"";width:18px;height:18px;margin-top:2px;border:2px solid var(--line2);border-radius:50%;transition:.3s}
+.steps li.on{color:var(--ink)}.steps li.on::before{border-color:var(--c);background:var(--c);box-shadow:inset 0 0 0 3px #1b1e24}
+.out.on{background:color-mix(in srgb,var(--c) 14%,#1b1e24)}
+.end{text-align:center;padding:20px 14px;--c:var(--go)}
+.end.s{--c:var(--stop)}
+.end svg{display:block;width:58px;height:58px;margin:0 auto 12px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.end .shape{fill:none;stroke:var(--c);stroke-width:2.5}.end .mark{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.end text{font:600 15px var(--sans);fill:var(--c);text-anchor:middle}
+.end.on{background:color-mix(in srgb,var(--c) 13%,#1b1e24)}
+.end.on svg{transform:scale(1.14)}.end.on .shape{fill:var(--c)}.end.on .mark{stroke:#0f1013}.end.on text{fill:#0f1013}
+.note{color:var(--mute);font-size:16px;margin:18px 0 0;max-width:760px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}.pick{display:flex;flex-wrap:wrap;gap:6px}.pick .g{display:none}.pick button{border:1px solid var(--line2)}}
+@media(max-width:860px){
+ .wrap{padding:0 18px}header{padding:112px 0 50px}.chan{padding:60px 0}
+ .chead{grid-template-columns:minmax(0,1fr)}
+ #over .cols{grid-template-columns:minmax(0,1fr);gap:44px;padding:22px 18px}
+ .job .cols{grid-template-columns:minmax(0,1fr);gap:40px;padding:20px 18px 24px;min-height:0}
+ .job .stage{gap:10px}.col,.job .mid{gap:10px}.job h3{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#c6f24e" stroke-width="1.5"/><path d="M9 20V9h6a3.5 3.5 0 0 1 0 7H9" fill="none" stroke="#eceae4" stroke-width="1.8" stroke-linecap="round"/></svg>Princellama</a><div class="links" id="links"></div></nav>
+<header><div class="wrap">
+  <h1>MyDuet</h1>
+  <p class="sub">how I work with Claude</p>
+  <p class="lede">I give each part of my life its own channel. In every channel Claude does the busywork, and anything that needs my judgment, my signature or my voice stops and waits for me.</p>
+  <ul class="key"><li><svg width="24" height="24" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 4h20l16 16v20L40 56H20L4 40V20z" fill="#ff6b5e"/></svg>Stops for a person</li><li><svg width="24" height="24" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#5fd38d"/><path d="M19 31l8 8 15-17" fill="none" stroke="#0f1013" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs to the end by itself</li></ul>
+</div></header>
+<section class="wrap" aria-label="How the channels connect" style="padding-bottom:90px"><div class="flow" id="over"></div></section>
+<main id="chans"></main>
+<footer><div class="wrap"><span>© 2026 Princellama · Eric Barayuga</span><span>An independent project, not affiliated with Anthropic. Claude is a trademark of Anthropic.</span></div></footer>
+
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+// A job: n name, w what starts it, i inputs [title, detail], s Claude's three steps, o result, stop = who it waits for (left out when it runs to the end), t status label
+const C = [
+ {id:"main", name:"Main chat", c:"#c6f24e", on:"#101208", d:"My desk. Briefs, check-ins and anything that crosses areas start here, then go to the right channel.", jobs:[
+  {n:"Morning brief", w:"Every morning", i:[["Mail"],["Calendar"],["Open tasks"]], s:["Read what came in","Sort out what's urgent","Write it up on one page"], o:["What needs me today"]},
+  {n:"Daily dashboard", w:"Every morning", i:[["Meetings"],["Client list"],["Notes"]], s:["Line up the day","Match meetings to clients","Update the dashboard"], o:["Oggi, ready for the day"]},
+  {n:"Check-ins", w:"Through the day", i:[["Since last time","mail, tasks, calendar"]], s:["Compare with the last check","Skip what hasn't changed","Flag what's waiting on me"], o:["A short update"]},
+  {n:"Mail check", w:"A few times a day", i:[["New mail"],["Sent mail"]], s:["Read both sides","Match each one to a task","Close what I've answered"], o:["A current to-do list"]},
+  {n:"Hand-offs", w:"When I queue one", i:[["A task for a teammate"],["Their replies"]], s:["Email the hand-off","Read the reply","Update the task"], o:["The task, with its status"], stop:"My teammate does the work"},
+  {n:"Captures", w:"When I ask", i:[["Voice notes"],["Texts"],["Screenshots"]], s:["Read each capture","Find who it's about","File it in Notion"], o:["Notes in the right place"], stop:"I pick when two names look alike"}]},
+ {id:"cpa", name:"CPA practice", c:"#6db1ff", on:"#071522", d:"Client messages, general excise returns, payroll and letters for my accounting practice.", jobs:[
+  {n:"Client messages", w:"When a client writes", i:[["Client portal chat"]], s:["Open the chat","Read the whole thread","Add it to my list"], o:["A to-do with a link","straight to the chat"], stop:"I reply to the client"},
+  {n:"GE tax returns", t:"Testing", w:"Each filing period", i:[["Gross income"],["Filing period"]], s:["Collect the gross","Figure the tax","Fill in the state return"], o:["Return filled in","confirmation saved and logged"], stop:"I submit the payment"},
+  {n:"Payroll entry", t:"Building", w:"In the evening", i:[["Hourly lists"]], s:["Read the hours","Enter them for each person","Stop at the check screen"], o:["Payroll, ready to verify"], stop:"My teammate verifies and prints"},
+  {n:"Letters and retainers", w:"When I ask", i:[["Client details"],["Scope of work"]], s:["Pull the details","Draft the letter","Lay it out to sign"], o:["Proposal or engagement letter"], stop:"I send it, the client signs"},
+  {n:"GE watch", t:"Coming next", w:"Monthly, before the due date", i:[["Client list"],["Numbers received"]], s:["Check who has sent numbers","List who hasn't","Draft the ask"], o:["Who to follow up with"], stop:"I contact the client"},
+  {n:"Books pull", t:"Coming next", w:"Monthly", i:[["QuickBooks"]], s:["Open the books","Pull the month's gross","Log it for the return"], o:["Gross, ready for GE"]}]},
+ {id:"medicare", name:"Medicare agency", c:"#ff9a5a", on:"#1d0f05", d:"Calls, quotes, forms and follow-up for the people I help with Medicare.", note:"Claude prepares the paperwork. I'm a licensed agent, and I review it. The client always chooses the plan.", jobs:[
+  {g:"Find", n:"News and campaign count", w:"A few mornings a week", i:[["Medicare news"],["Campaign leads"]], s:["Scan the news","Count leads by campaign","Write the summary"], o:["What's new, what's working"]},
+  {g:"Find", n:"Call list and scripts", w:"\u201cWho do I call?\u201d", i:[["Follow-ups due"],["Notes from past calls"]], s:["Build today's list","Write a script for each person","Add a voicemail version"], o:["Call list with scripts"], stop:"I make the calls"},
+  {g:"Find", n:"Social posts", w:"When I add photos", i:[["Event photos"]], s:["Look at the photos","Write the post","Size it for the page"], o:["A post, ready to go"], stop:"I post it"},
+  {g:"Quote", n:"Survey and intake", w:"When someone new asks", i:[["Client survey"]], s:["Draft the survey email","Read the answers","File them in the CRM"], o:["A complete client record"], stop:"I send the survey"},
+  {g:"Quote", n:"Scope of Appointment", w:"Before we talk plans", i:[["Client details"],["Appointment"]], s:["Open the form","Fill it to the signature page","File the signed copy"], o:["Scope, ready to sign"], stop:"The client signs"},
+  {g:"Quote", n:"Plan comparison", w:"\u201cQuote this for next year\u201d", i:[["Doctors"],["Prescriptions"],["Current plan"]], s:["Pull the client's details","Look up the plans","Lay them side by side"], o:["A clear comparison"], stop:"The client picks the plan"},
+  {g:"Enroll", n:"Enrollment paperwork", w:"After the client decides", i:[["The client's choice"],["Client details"]], s:["Fill in the application","Save the confirmation","Draft the welcome email"], o:["Application and welcome email"], stop:"I review, the client and I sign"},
+  {g:"Enroll", n:"Part B request", w:"When a client needs it", i:[["Client details"]], s:["Open form CMS-40B","Fill in what's on file","Leave private numbers blank"], o:["A draft of the form"], stop:"The client finishes and signs"},
+  {g:"Follow up", n:"Pipeline upkeep", w:"After each step", i:[["Calls"],["Quotes"],["Enrollments"]], s:["See what changed","Move the person's stage","Update the record"], o:["An up-to-date CRM"]},
+  {g:"Follow up", n:"Plan check-ins", w:"On a set date", i:[["Client's new plan"]], s:["Remember the date","Look up the plan","Draft a how's-it-going note"], o:["An email draft"], stop:"I send it"}]},
+ {id:"apps", name:"Apps and AI", c:"#3fd6ad", on:"#04160f", d:"Building and looking after my own software: Oggi, MILO, JIRO, this site and the rest.", jobs:[
+  {n:"E-ink dashboard", w:"Before I wake up", i:[["Today's plan"]], s:["Gather the day","Draw the e-ink screen","Publish it"], o:["A fresh bedside screen"]},
+  {n:"App changes", w:"\u201cAdd this to Oggi\u201d", i:[["My request"],["The app's code"]], s:["Build it on the side","Test it with demo data","Show me the result"], o:["A change, ready to merge"], stop:"I approve it to go live"},
+  {n:"Manual sections", w:"\u201cWrite a tutorial\u201d", i:[["How a feature works"]], s:["Walk through the feature","Write the steps","Add it to the manual"], o:["A new how-to in MILO"]},
+  {n:"Tech stack upkeep", w:"When a skill changes", i:[["New or changed skill"]], s:["Read the skill","Draw its diagram","Add it to the list"], o:["A current tech stack page"]},
+  {n:"New skills", w:"\u201cTurn this into a skill\u201d", i:[["A job I keep repeating"]], s:["Write down the steps","Test them","Tidy up the wording"], o:["A reusable skill"], stop:"I approve it"}]},
+ {id:"personal", name:"Personal", c:"#b9a2ff", on:"#120b26", d:"Languages, books, talks, trips and the small things that are easy to forget.", jobs:[
+  {n:"Italian practice", w:"\u201cItalian brief\u201d", i:[["New words"],["Lesson recordings"]], s:["Fill in the new words","Write the lesson","Make the quiz"], o:["Lessons and quizzes"]},
+  {n:"Reading", w:"\u201cQuiz me\u201d", i:[["Chapters I've read"]], s:["Summarize the chapters","Pull the takeaways","Write a quiz"], o:["Book notes that stick"]},
+  {n:"Card perks", w:"When I add card files", i:[["Card activity"]], s:["Sort the spending","Check the credits","Update the board"], o:["A current Coin board"]},
+  {n:"Licenses and CE", w:"\u201cCheck CE\u201d", i:[["Course records"],["Renewal dates"]], s:["Add up the credits","Check the deadlines","Show what's left"], o:["What's due, and when"], stop:"We take the courses and renew"},
+  {n:"Talk pages", w:"\u201cTalk page for\u2026\u201d", i:[["My notes"]], s:["Shape the outline","Write the script","Make the cue cards"], o:["A page to speak from"], stop:"I give the talk"},
+  {n:"Cinemagraphs", w:"When I send a photo", i:[["A travel photo"]], s:["Find what should move","Animate just that part","Loop it smoothly"], o:["A photo that moves"]},
+  {n:"Reminders", w:"On a set date", i:[["A date I gave"]], s:["Watch the date","Remind me","Offer the next step"], o:["A nudge at the right time"], stop:"I take it from there"}]}
+];
+const NS = "http://www.w3.org/2000/svg", small = matchMedia("(max-width:860px)");
+// Line from box a to box b, inside root: sideways on wide screens, downward when stacked
+function line(root, a, b){
+  const r = root.getBoundingClientRect(), A = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+  if (!small.matches) { const x = A.right - r.left, y = A.top + A.height/2 - r.top, X = B.left - r.left, Y = B.top + B.height/2 - r.top, m = (x + X)/2; return `M${x} ${y}C${m} ${y} ${m} ${Y} ${X} ${Y}`; }
+  const x = A.left + A.width/2 - r.left, y = A.bottom - r.top, Y = B.top - r.top; return `M${x} ${y}L${x} ${Y}`;
+}
+const box = (x, k = "box") => `<div class="${k}"><b>${esc(x[0])}</b>${x[1] ? `<small>${esc(x[1])}</small>` : ""}</div>`;
+document.getElementById("links").innerHTML = C.map(c => `<a href="#${c.id}">${esc(c.name.split(" ")[0])}</a>`).join("") + `<a class="home" href="/">All projects</a>`;
+
+// ---------- overview ----------
+const over = document.getElementById("over");
+over.innerHTML = `<svg aria-hidden="true"></svg><div class="cols"><div class="col"><p class="lab">What comes in</p>${box(["Mail and messages"])}${box(["Voice notes"])}${box(["A quick ask","typed or spoken"])}</div><div class="col"><a class="box hub" href="#main"><b>Main chat</b><small>Claude reads it and sends it to the right channel</small></a></div><div class="col">${C.slice(1).map(c => `<a class="box to" href="#${c.id}" style="--c:${c.c}"><b>${esc(c.name)}</b><small>${c.jobs.length} jobs, ${c.jobs.filter(j => j.stop).length} stop for a person</small></a>`).join("")}</div></div>`;
+function drawOver(){
+  const hub = over.querySelector(".hub"), ins = [...over.querySelectorAll(".col:first-child .box")], outs = [...over.querySelectorAll(".to")];
+  const L = small.matches ? [[ins.at(-1), hub, "#c6f24e"], [hub, outs[0], outs[0].style.getPropertyValue("--c")]] : ins.map(a => [a, hub, "#c6f24e"]).concat(outs.map(b => [hub, b, b.style.getPropertyValue("--c")]));
+  over.querySelector("svg").innerHTML = L.map(([a, b, c], i) => { const d = line(over, a, b); return `<path d="${d}" style="stroke:${c};opacity:.5"/>` + (reduce ? "" : `<circle r="6" fill="${c}"><animateMotion dur="${2.4 + i % 3 * .5}s" begin="-${i * .6}s" repeatCount="indefinite" path="${d}"/></circle>`); }).join("");
+}
+
+// ---------- channels ----------
+const endIcon = s => s ? `<svg viewBox="0 0 60 60" aria-hidden="true"><path class="shape" style="stroke:var(--c)" d="M20 4h20l16 16v20L40 56H20L4 40V20z"/><text x="30" y="35.5">STOP</text></svg>` : `<svg viewBox="0 0 60 60" aria-hidden="true"><circle class="shape" cx="30" cy="30" r="26"/><path class="mark" style="stroke-width:4" d="M19 31l8 8 15-17"/></svg>`;
+document.getElementById("chans").innerHTML = C.map((c, k) => { let g = ""; const stops = c.jobs.filter(j => j.stop).length; return `<section class="chan" id="${c.id}" style="--c:${c.c};--on:${c.on}" aria-labelledby="h-${c.id}"><div class="wrap">
+  <div class="chead"><h2 id="h-${c.id}">${esc(c.name)}</h2><div><p>${esc(c.d)}</p><p class="n">${c.jobs.length} jobs: ${stops} stop for a person, ${c.jobs.length - stops} finish without me</p></div></div>
+  <div class="grid"><div class="pick" role="group" aria-label="${esc(c.name)} jobs">${c.jobs.map((j, i) => { const h = j.g && j.g !== g ? `<div class="g">${esc(g = j.g)}</div>` : ""; return h + `<button type="button" data-i="${i}" aria-pressed="false"${j.stop ? ' class="s"' : ""}><i aria-hidden="true"></i>${esc(j.n)}</button>`; }).join("")}</div>
+  <div><div class="flow job"></div>${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}</div></div></div></section>`; }).join("");
+
+const EASE = t => t < .5 ? 2*t*t : 1 - (-2*t + 2)**2/2;
+const players = C.map(c => {
+  const sec = document.getElementById(c.id), flow = sec.querySelector(".flow"), btns = [...sec.querySelectorAll(".pick button")];
+  const P = {i:0, t:0, auto:true, play:!reduce, seen:false};
+  let el = {}, paths = [];
+  P.show = i => {
+    P.i = i; P.t = 0; const j = c.jobs[i];
+    btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    flow.innerHTML = `<svg aria-hidden="true"></svg><div class="top"><h3>${esc(j.n)}</h3>${j.t ? `<span class="chip${j.t === "Coming next" ? " next" : ""}">${esc(j.t)}</span>` : ""}<span class="chip">Starts: ${esc(j.w)}</span>${reduce ? "" : `<button type="button" class="ctl">${P.play ? "Pause" : "Play"}</button>`}</div>
+    <div class="cols"><div class="stage"><p class="lab">Goes in</p><div class="mid">${j.i.map(x => box(x, "box in")).join("")}</div></div>
+    <div class="stage"><p class="lab">Claude does</p><div class="mid"><div class="box claude"><b>Claude</b><ol class="steps">${j.s.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div></div></div>
+    <div class="stage"><p class="lab">Comes out</p><div class="mid">${box(j.o, "box out")}</div></div>
+    <div class="stage"><p class="lab">Then</p><div class="mid"><div class="box end${j.stop ? " s" : ""}">${endIcon(j.stop)}<b>${esc(j.stop || "Done. Nothing needs me")}</b></div></div></div></div>`;
+    const q = s => flow.querySelector(s);
+    el = {ins:[...flow.querySelectorAll(".in")], cl:q(".claude"), st:[...flow.querySelectorAll(".steps li")], out:q(".out"), end:q(".end"), svg:q("svg")};
+    const b = q(".ctl"); if (b) b.onclick = () => { P.play = !P.play; b.textContent = P.play ? "Pause" : "Play"; };
+    P.draw(); P.paint();
+  };
+  P.draw = () => {
+    const ins = small.matches ? [el.ins.at(-1)] : el.ins, L = ins.map(a => [a, el.cl]).concat([[el.cl, el.out], [el.out, el.end]]);
+    el.svg.innerHTML = L.map(([a, b]) => `<path d="${line(flow, a, b)}"/>`).join("") + L.map(() => `<circle class="dot" r="8" opacity="0"/>`).join("");
+    const p = [...el.svg.querySelectorAll("path")], d = [...el.svg.querySelectorAll("circle")]; paths = p.map((x, k) => ({p:x, d:d[k], len:x.getTotalLength()}));
+  };
+  // seconds: in 0.3-1.4, steps 1.4-4.1, out 4.1-4.9, end 5.4-6.2, hold to 9
+  const run = (o, a, b) => { const t = Math.max(0, Math.min(1, (P.t - a)/(b - a))), pt = o.p.getPointAtLength(o.len * EASE(t)); o.d.setAttribute("cx", pt.x); o.d.setAttribute("cy", pt.y); o.d.setAttribute("opacity", t > 0 && t < 1 ? 1 : 0); o.p.classList.toggle("lit", t > 0); };
+  P.paint = () => {
+    if (reduce) P.t = 8; const T = P.t, n = paths.length;
+    paths.slice(0, n - 2).forEach((o, k) => run(o, .3 + k*.12, 1.4 + k*.12)); run(paths[n-2], 4.1, 4.9); run(paths[n-1], 5.4, 6.2);
+    el.ins.forEach(e => e.classList.toggle("on", T > .2));
+    el.st.forEach((e, k) => e.classList.toggle("on", T > 1.6 + k*.85));
+    el.out.classList.toggle("on", T > 4.9); el.end.classList.toggle("on", T > 6.2);
+  };
+  P.tick = dt => { if (!P.play || !P.seen) return; P.t += dt; if (P.t > 9) { if (P.auto) return P.show((P.i + 1) % c.jobs.length); P.t = 0; } P.paint(); };
+  // choosing a job stops the tour and replays that job
+  btns.forEach((b, i) => b.onclick = () => { P.auto = false; if (!reduce) P.play = true; P.show(i); if (small.matches) flow.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"}); });
+  new IntersectionObserver(e => P.seen = e.at(-1).isIntersecting, {threshold:.15}).observe(flow);
+  new ResizeObserver(() => { P.draw(); P.paint(); }).observe(flow);
+  // hold the tallest job's height, so nothing below moves when the job changes
+  P.fit = () => { const i = P.i, t = P.t; let h = 0; flow.style.minHeight = ""; c.jobs.forEach((_, k) => { P.show(k); h = Math.max(h, flow.offsetHeight); }); flow.style.minHeight = h + "px"; P.show(i); P.t = t; P.paint(); };
+  P.fit(); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; P.fit(); } });
+  return P;
+});
+new ResizeObserver(drawOver).observe(over); document.fonts?.ready.then(() => { drawOver(); players.forEach(p => p.fit()); });
+let last = performance.now();
+if (!reduce) requestAnimationFrame(function loop(n){ const dt = Math.min(.05, (n - last)/1000); last = n; players.forEach(p => p.tick(dt)); requestAnimationFrame(loop); });
+if (location.search.includes("test")) window.__players = players;
+}
+</script>
+</body>
+</html>

@@ -170,18 +170,20 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
 .ph{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:var(--mute);font:13px var(--mono);background-color:#13151a;background-image:radial-gradient(circle,rgba(236,234,228,.12) 1px,transparent 1.4px);background-size:12px 12px}
 .ph b{display:block;font:400 34px var(--serif);color:var(--ink);margin-bottom:6px}
 .pipe{border:1px solid var(--line);border-radius:16px;padding:14px;background:radial-gradient(ellipse at 50% 50%,rgba(198,242,78,.05),transparent 60%)}
-.schema{display:block;width:100%;min-width:560px;height:auto}
+.hood{margin-top:44px}.hood .cap{font-size:14px}
+.schema{display:block;width:100%;height:auto}.schema.tall{display:none}
+@media(max-width:700px){.schema.wide{display:none}.schema.tall{display:block}.pipe{padding:10px 4px}}
 .schema .n rect{fill:rgba(24,26,32,.92);stroke:rgba(236,234,228,.22)}
-.schema .n text{fill:#eceae4;font:15px "Geist",system-ui,sans-serif}
-.schema .n text.s{fill:#9c9a93;font:12px "Geist Mono",monospace}
-.schema .col{fill:#9c9a93;font:12px "Geist Mono",monospace;letter-spacing:.04em}
-.schema path{fill:none;stroke:rgba(236,234,228,.18);stroke-width:1.2}
+.schema .n text{fill:#eceae4;font:500 19px "Geist",system-ui,sans-serif}
+.schema .n text.s{fill:#aeaca5;font:14px "Geist Mono",monospace}
+.schema .col{fill:#aeaca5;font:14px "Geist Mono",monospace;letter-spacing:.04em}
+.schema path{fill:none;stroke:rgba(236,234,228,.18);stroke-width:1.8}
 .schema .core rect{fill:#c6f24e;stroke:none}
 .schema .core text{fill:#101208;font-weight:600}
 .schema .core text.s{fill:#2a3210;font-weight:400}
 .schema .store rect{fill:rgba(255,154,90,.08);stroke:rgba(255,154,90,.45);stroke-dasharray:4 4}
 .js .schema .n{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
-.js .schema path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .9s ease}
+.js .schema path{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset .9s ease}
 .js .schema .pulse{opacity:0;transition:opacity .4s 1s}
 .js .built .n{opacity:1;transform:none}.js .built path{stroke-dashoffset:0}.js .built .pulse{opacity:1}
 .js .built path.dash{stroke-dasharray:3 4;stroke-dashoffset:0}
@@ -215,7 +217,7 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
       <h2 style="font-size:clamp(44px,5.5vw,72px)">How it all connects</h2>
       <p style="color:var(--mute);margin:0;max-width:420px">Every project shares one engine. Work comes in from mail, records and voice notes, and lands as briefs, paperwork, drafts and apps.</p>
     </div>
-    <div class="pipe scroll" id="allpipe"></div>
+    <div class="pipe" id="allpipe"></div>
   </div>
 </section>
 
@@ -282,6 +284,11 @@ const P = [
   schema:{in:[["Open tabs","titles · sites"],["Your rules","plain English"],["Safety list","never close"]],core:["Claude","Haiku 5.5"],store:["Recall log","this computer"],out:[["Tab groups","by task"],["Close list","with reasons"],["Auto Close","with undo"]]},
   flow:[["Scan","The side panel reads every tab's title, site and last use."],["Plan","Claude groups them by task and flags what I'm done with, with a reason for each."],["Guard","Pinned tabs, anything playing, meetings and protected sites never close."],["Recall","Everything closed is logged, so any tab is one click from coming back."]],
   term:"❯ too-many-tabs scan\n34 tabs · 11 windows\nClaude: <b>7 groups</b> · 2 to close · 4,742 tokens\nclosed 2 → Recall\n32 tabs · <b>2 windows</b>"},
+ {id:"myduet", name:"MyDuet", tag:"New", tc:"warm", app:"/myduet/", appLabel:"See every channel", addr:"princellama.com/myduet", shot:"shots/myduet.jpg",
+  line:"How I work with Claude: every job in every channel, what starts it, and where it stops for me.",
+  stack:["Claude","Claude skills","Scheduled tasks","Notion"],
+  schema:{in:[["Mail and messages","all day"],["Voice notes","on the go"],["A quick ask","typed or spoken"]],core:["Main chat","sorts and sends"],store:["Notion + Oggi","shared notes"],out:[["CPA practice","returns · payroll"],["Medicare agency","quotes · forms"],["Apps and AI","builds · fixes"],["Personal","books · trips"]]},
+  flow:[["Ask","A message, a voice note or a schedule starts the job."],["Route","Main chat sends it to the right channel."],["Work","Claude gathers, fills in and drafts."],["Stop","Anything that needs judgment or a signature waits for a person."]]},
  {id:"oggi", name:"Oggi", tag:"Private", app:"https://oggi.princellama.com", addr:"oggi.princellama.com/italian", shot:"shots/oggi-dark.jpg", vid:"shots/oggi-dark.mp4", light:["shots/oggi.mp4","shots/oggi.jpg"], dark:["shots/oggi-dark.mp4","shots/oggi-dark.jpg"],
   line:"My daily command center: briefs, follow-ups, calls, Italian practice and spending.",
   stack:["Railway","Notion","Claude skills","Gmail"],
@@ -321,26 +328,39 @@ const P = [
 ];
 
 // ---------- schema drawing ----------
-function schema(s){
-  const W = 1100, H = 440, cx = 470, cw = 160, cy = 190, nh = 54;
-  const node = (x, y, w, h, t, sub, cls, i) => `<g class="${cls}" style="transition-delay:${i * 70}ms"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/><text x="${x + 16}" y="${y + 24}">${esc(t)}</text><text class="s" x="${x + 16}" y="${y + 42}">${esc(sub)}</text></g>`;
-  const ys = n => { const gap = Math.min(110, (H - 60) / n), mid = H / 2 + 10; return Array.from({length:n}, (_, i) => (mid - (n - 1) * gap / 2) + i * gap - nh / 2); };
+const node = (x, y, w, h, t, sub, cls, i) => `<g class="${cls}" style="transition-delay:${i * 70}ms"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/><text x="${x + 16}" y="${y + h/2 - 5}">${esc(t)}</text><text class="s" x="${x + 16}" y="${y + h/2 + 17}">${esc(sub)}</text></g>`;
+const pulse = (d, c, dur, beg) => `<circle class="pulse" r="5" fill="${c}"><animateMotion dur="${dur}s" begin="-${beg}s" repeatCount="indefinite" path="${d}"/></circle>`;
+function schemaWide(s, label){
+  const W = 1100, nh = 66, n = Math.max(s.in.length, s.out.length), H = Math.max(410, 50 + n * 88), iw = 250, cx = 440, cw = 220, cy = H/2 - 30;
+  const ys = n => { const gap = n > 3 ? 84 : 112; return Array.from({length:n}, (_, i) => H/2 + 14 - (n - 1) * gap/2 + i * gap - nh/2); };
   let paths = "", dots = "", nodes = "", k = 1;
   ys(s.in.length).forEach((y, i) => {
-    const d = `M230 ${y + nh/2} C 350 ${y + nh/2}, 350 ${cy}, ${cx} ${cy}`;
-    paths += `<path d="${d}"/>`; nodes += node(20, y, 210, nh, s.in[i][0], s.in[i][1], "n", k++);
-    dots += `<circle class="pulse" r="3.2" fill="#c6f24e"><animateMotion dur="${2.4 + i * .4}s" begin="-${.2 + i * .45}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    const d = `M${10 + iw} ${y + nh/2} C 350 ${y + nh/2}, 350 ${cy}, ${cx} ${cy}`;
+    paths += `<path d="${d}"/>`; nodes += node(10, y, iw, nh, s.in[i][0], s.in[i][1], "n", k++); dots += pulse(d, "#c6f24e", 2.4 + i * .4, .2 + i * .45);
   });
-  nodes += `<g class="n core" style="transition-delay:${k++ * 70}ms"><rect x="${cx}" y="${cy - 40}" width="${cw}" height="80" rx="16"/><text x="${cx + 18}" y="${cy - 4}" style="font-size:20px">${esc(s.core[0])}</text><text class="s" x="${cx + 18}" y="${cy + 18}">${esc(s.core[1])}</text></g>`;
-  const sy = cy + 110;
-  paths += `<path class="dash" d="M${cx + cw/2} ${cy + 40} L ${cx + cw/2} ${sy}"/>`;
+  nodes += node(cx, cy - 46, cw, 92, s.core[0], s.core[1], "n core", k++);
+  const sy = cy + 100;
+  paths += `<path class="dash" d="M${cx + cw/2} ${cy + 46} L ${cx + cw/2} ${sy}"/>`;
   nodes += node(cx - 10, sy, cw + 20, nh, s.store[0], s.store[1], "n store", k++);
   ys(s.out.length).forEach((y, i) => {
-    const d = `M${cx + cw} ${cy} C 750 ${cy}, 750 ${y + nh/2}, 870 ${y + nh/2}`;
-    paths += `<path d="${d}"/>`; nodes += node(870, y, 210, nh, s.out[i][0], s.out[i][1], "n", k++);
-    dots += `<circle class="pulse" r="3.2" fill="#ff9a5a"><animateMotion dur="${2.3 + i * .4}s" begin="-${.8 + i * .4}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    const d = `M${cx + cw} ${cy} C 750 ${cy}, 750 ${y + nh/2}, 840 ${y + nh/2}`;
+    paths += `<path d="${d}"/>`; nodes += node(840, y, iw, nh, s.out[i][0], s.out[i][1], "n", k++); dots += pulse(d, "#ff9a5a", 2.3 + i * .4, .8 + i * .4);
   });
-  return `<svg class="schema" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out"><text class="col" x="20" y="20">INPUTS</text><text class="col" x="${cx}" y="20">ENGINE</text><text class="col" x="870" y="20">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
+  return `<svg class="schema wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><text class="col" x="10" y="20">INPUTS</text><text class="col" x="${cx}" y="20">ENGINE</text><text class="col" x="840" y="20">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
+}
+// Phones: the same diagram stacked top to bottom, so the text stays full size
+function schemaTall(s, label){
+  const x = 34, w = 272, nh = 62, gap = 74; let y = 32, paths = "", dots = "", nodes = "", k = 1;
+  const iy = s.in.map(() => (y += gap) - gap); y += 30; const cy = y, sy = cy + 112; y = sy + nh + 60; const oy = s.out.map(() => (y += gap) - gap);
+  iy.forEach((v, i) => { const d = `M${x} ${v + nh/2} H14 V${cy + 40} H${x}`; paths += `<path d="${d}"/>`; nodes += node(x, v, w, nh, s.in[i][0], s.in[i][1], "n", k++); dots += pulse(d, "#c6f24e", 2.6 + i * .4, .3 + i * .5); });
+  nodes += node(x, cy, w, 82, s.core[0], s.core[1], "n core", k++);
+  paths += `<path class="dash" d="M${x + w/2} ${cy + 82} V${sy}"/>`; nodes += node(x, sy, w, nh, s.store[0], s.store[1], "n store", k++);
+  oy.forEach((v, i) => { const d = `M${x + w} ${cy + 40} H326 V${v + nh/2} H${x + w}`; paths += `<path d="${d}"/>`; nodes += node(x, v, w, nh, s.out[i][0], s.out[i][1], "n", k++); dots += pulse(d, "#ff9a5a", 2.6 + i * .4, .8 + i * .5); });
+  return `<svg class="schema tall" viewBox="0 0 340 ${y}" role="img" aria-label="${label}"><text class="col" x="${x}" y="20">INPUTS</text><text class="col" x="${x}" y="${cy - 10}">ENGINE</text><text class="col" x="${x}" y="${oy[0] - 12}">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
+}
+function schema(s){
+  const label = `${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out`;
+  return schemaWide(s, label) + schemaTall(s, label);
 }
 const frame = (p, still = false) => `<div class="browser" data-p="${p.id}"><div class="bbar"><i></i><i></i><i></i><span>${esc(p.addr)}</span>${p.dark && !still ? `<div class="mode" role="radiogroup" aria-label="${esc(p.name)} theme"><button type="button" role="radio" aria-checked="false" data-m="light">Light</button><button type="button" role="radio" aria-checked="true" data-m="dark">Dark</button></div>` : ""}</div>${p.vid && !still ? `<video class="shot" src="${esc(p.vid)}" poster="${esc(p.shot)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} in action"></video>` : p.shot ? `<img class="shot" src="${esc(p.shot)}" alt="${esc(p.name)} screenshot" loading="lazy">` : `<div class="ph"><div><b>${esc(p.name)}</b>Screenshot coming soon</div></div>`}</div>`;
 const ext = u => /^https?:/.test(u);
@@ -390,12 +410,12 @@ document.getElementById("chapters").innerHTML = P.map((p, i) => `
     </div>
     <div class="main">
       <div class="reveal">${frame(p)}</div>
-      <div><p class="cap">UNDER THE HOOD</p><div class="pipe scroll">${schema(p.schema)}</div></div>
       ${p.term ? `<div><p class="cap">IN ACTION · SAMPLE</p><pre class="term" data-term="${p.id}"></pre></div>` : ""}
       ${p.gallery ? `<div><p class="cap">MORE CLIPS · CONCEPT</p><div class="gal">${p.gallery.map(g => `<figure>${g[0] ? `<video class="shot" src="${esc(g[0])}" poster="${esc(g[1])}" muted loop playsinline preload="metadata" aria-label="${esc(g[2])}"></video>` : `<a href="${esc(g[1])}" target="_blank" rel="noopener"><img src="${esc(g[1])}" alt="${esc(g[2])}" loading="lazy"></a>`}<figcaption>${esc(g[2])}</figcaption></figure>`).join("")}</div></div>` : ""}
       ${p.ba ? `<div><p class="cap">BEFORE / AFTER · SAMPLE</p><div class="ba"><div class="pane raw">hey eric!! quick q — my wife's bone shot (prolia?) copay, same next yr or no?? should she order now or wait. also new email, use that one pls</div><div class="pane out"><dl><dt>Type</dt><dd>Plan cost question</dd><dt>Drug</dt><dd>Prolia · every 6 months</dd><dt>Asks</dt><dd>2026 vs 2027 · order now?</dd><dt>Also</dt><dd>Update email</dd><dt>Status</dt><dd style="color:var(--acc)">✓ Draft ready for review</dd></dl></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the raw message with what Claude files"><div class="handle" aria-hidden="true"></div></div></div>` : ""}
     </div>
-  </div></section>`).join("");
+  </div>
+  <div class="wrap hood"><p class="cap">UNDER THE HOOD</p><div class="pipe">${schema(p.schema)}</div></div></section>`).join("");
 document.getElementById("allpipe").innerHTML = schema({
   in:[["Gmail","client mail"],["Notion","records"],["TaxDome","CPA chats"],["Plaud","voice notes"],["Terminal","code"]],
   core:["Claude","Opus 5.5 · skills"], store:["Notion · Postgres","shared data"],
