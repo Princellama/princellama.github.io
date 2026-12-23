@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too Many Tabs</title>
-<meta name="claude:search" content="Landing page for Too Many Tabs, a Chrome extension that uses Claude to group open tabs, suggest which to close, auto-close with undo, and keep a Recall list of closed tabs. Bright sky-blue ad-style page with animated GIF demos, real screenshots, a how-it-works diagram and a build-it-yourself spec image you can hand to Claude. A product launch page, like a Chrome Web Store listing.">
+<meta name="claude:search" content="Landing page for Too Many Tabs, a Chrome extension that uses Claude to group open tabs, suggest which to close, auto-close with undo, and keep a Recall list of closed tabs, plus OpenSaysMe, which saves Chrome window layouts across monitors and reopens them in one click. Bright sky-blue ad-style page with animated GIF demos, real screenshots, a how-it-works diagram and a build-it-yourself spec image you can hand to Claude. A product launch page, like a Chrome Web Store listing.">
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -42,7 +42,7 @@ img{max-width:100%;display:block}
 <header class="nav"><div class="wrap">
   <img src="media/icon.png" alt="">
   <div><b>Too Many Tabs</b> <small>· Prince Llama Labs</small></div><img class="pl" src="media/prince-llama-icon.png" alt="Prince Llama Labs logo">
-  <nav><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#build">Build your own</a><a href="#install">Install</a></nav>
+  <nav><a href="#opensaysme">OpenSaysMe</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#build">Build your own</a><a href="#install">Install</a></nav>
 </div></header>
 
 <style>
@@ -56,16 +56,19 @@ img{max-width:100%;display:block}
 .stat{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border-radius:14px;padding:12px 14px}
 .stat b{display:block;font-family:Outfit,Inter,sans-serif;font-size:24px;line-height:1.1}
 .stat span{font-size:13.5px;color:light-dark(#21405f,#a9bfd6)}
+.newpill{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:5px 14px 5px 5px;border-radius:999px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));font-size:14.5px;font-weight:600;text-decoration:none}
+.newpill b{background:var(--acc);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
 .hero .cap{font-size:13.5px;margin-top:10px;color:light-dark(#21405f,#a9bfd6)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.stats{grid-template-columns:1fr}}
 </style>
 <section class="hero"><div class="wrap">
   <div>
+    <a class="newpill" href="#opensaysme"><b>New in 1.5</b> OpenSaysMe: your whole window setup in one click →</a>
     <h1>Your tabs aren't a to-do list.</h1>
     <p class="lead">Too Many Tabs is a Chrome extension that hands your open tabs to Claude. Claude groups them by what you're working on, tells you which ones you're done with and why, and keeps a list of everything it closes so you can get any of it back.</p>
-    <div class="ctas"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.4.0.zip" download>Download the extension</a><a class="btn b" href="#install">How to install</a></div>
-    <p class="dlnote">Free · version 1.4 · Chrome on Mac or Windows · uses your own Claude API key</p>
+    <div class="ctas"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.5.2.zip" download>Download the extension</a><a class="btn b" href="#install">How to install</a></div>
+    <p class="dlnote">Free · version 1.5 · Chrome on Mac or Windows · uses your own Claude API key</p>
     <div class="stats">
       <div class="stat"><b>34 → 32</b><span>tabs, from 11 windows down to 2</span></div>
       <div class="stat"><b>7 groups</b><span>made in one click, by task, not website</span></div>
@@ -91,6 +94,58 @@ img{max-width:100%;display:block}
   <div><p>Every morning starts with five windows and twenty-plus tabs. Too Many Tabs moves the remembering into a list Claude keeps for you, so the browser only shows what you're working on now.</p>
   <p>It's built for real work, too. Meetings and focus rooms are locked, and the sites you choose are ask-first, so it never closes the tab you're in the middle of.</p></div>
 </div></section>
+
+<style>
+.osm{padding:60px 0;background:var(--sky2);border-top:1px solid var(--line)}
+.osm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.osm .tag{display:inline-block;font-weight:700;font-size:14px;color:var(--accink);margin-bottom:8px}
+.osm h2{margin-bottom:12px}
+.osm p{color:var(--mute)}
+.osm ul{margin:16px 0 0;padding-left:20px}.osm li{margin:7px 0}
+.osm .lim{margin-top:16px;font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px}
+.desk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px -24px rgba(16,34,58,.4)}
+.desk .lay{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.desk .lay i{width:11px;height:11px;border-radius:50%;background:#8a4fd8;flex:none}
+.desk .lay b{font-family:Outfit,Inter,sans-serif;font-size:19px}
+.desk .lay span{font-size:12.5px;font-weight:600;background:color-mix(in srgb,#8a4fd8 22%,transparent);border-radius:6px;padding:1px 8px}
+.desk .lay em{margin-left:auto;font-style:normal;background:var(--acc);color:#fff;font-weight:700;font-size:14px;border-radius:9px;padding:6px 14px}
+.mons{display:grid;grid-template-columns:1fr 1.33fr 1fr;gap:10px;align-items:end}
+.mon{position:relative;aspect-ratio:16/10;border:1.5px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.mon.mid{aspect-ratio:16/9}
+.mon small{position:absolute;left:8px;bottom:4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.win{position:absolute;inset:7px 7px 22px;border:1.5px solid color-mix(in srgb,#8a4fd8 75%,transparent);border-radius:6px;background:color-mix(in srgb,#8a4fd8 18%,var(--card));padding:6px 8px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:flex-start}
+.win.l{right:51%}.win.r{left:51%}
+.win i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:2px}
+.desk p.cap{font-size:13px;margin-top:12px;text-align:center}
+.keys{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.keys kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:4px 10px;background:var(--bg)}
+@media(max-width:900px){.osm .wrap{grid-template-columns:1fr}}
+</style>
+<section class="osm" id="opensaysme"><div class="wrap">
+  <div>
+    <span class="tag">New in version 1.5</span>
+    <h2>OpenSaysMe: your whole desk, one click</h2>
+    <p>Tired of opening window after window and hunting for the right one? Set your Chrome windows up once, across every monitor, and save them as a layout. Next time, one click opens them all again, each on the same monitor and in the same spot.</p>
+    <ul>
+      <li><b>Save a layout.</b> Arrange your windows, click <b>Save layout</b> and name it, like Medicare or Month-end. Two windows side by side on one screen come back side by side.</li>
+      <li><b>Open it in one click.</b> Every window reopens with its tabs, pinned tabs and full-screen windows as you left them. If it's already open, it just comes to the front.</li>
+      <li><b>See it before you open it.</b> Each layout shows a mini map of your screens with every window drawn where it will land, and the map moves live as you arrange things.</li>
+      <li><b>Close it together.</b> One click closes the layout's windows, and every tab goes to Recall.</li>
+      <li><b>Stream Deck ready.</b> Give up to four layouts a keyboard shortcut, then point a Stream Deck key at it.</li>
+    </ul>
+    <p class="lim">Good to know: OpenSaysMe places Chrome windows only, not other apps, and works inside one Chrome profile. If your monitors change, windows go back in left-to-right order.</p>
+  </div>
+  <div class="desk" role="img" aria-label="Illustration: a saved layout called Medicare with three monitors, a sales tool on the left, a CRM in the middle and Claude on the right">
+    <div class="lay"><i></i><b>Medicare</b><span>⌘⇧1</span><em>Open</em></div>
+    <div class="mons">
+      <div class="mon"><div class="win"><i style="background:#2f9e5a"></i>Quotes</div><small>Left</small></div>
+      <div class="mon mid"><div class="win l"><i style="background:#4fb3e8"></i>CRM</div><div class="win r"><i style="background:#ea7a1c"></i>Calendar</div><small>Middle</small></div>
+      <div class="mon"><div class="win"><i style="background:#d97757"></i>Claude</div><small>Right</small></div>
+    </div>
+    <div class="keys"><kbd>Stream Deck key</kbd><span>→</span><kbd>⌘ Shift 1</kbd><span>→</span><kbd>4 windows, 3 screens</kbd></div>
+    <p class="cap">Illustration of a layout's mini map.</p>
+  </div>
+</div></div></section>
 
 <style>
 .feat{padding:40px 0}
@@ -250,7 +305,7 @@ img{max-width:100%;display:block}
 <section class="install" id="install"><div class="wrap">
   <h2>How to install</h2>
   <p class="sub">Download the .zip (or build your own copy with Claude above), unzip it somewhere permanent like Documents, then follow these steps. Chrome runs the extension from that folder, so don't delete it. Setup takes about two minutes.</p>
-  <p style="margin:-8px 0 30px"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.4.0.zip" download>Download too-many-tabs-1.4.0.zip</a></p>
+  <p style="margin:-8px 0 30px"><a class="btn a" href="https://princellama.com/toomanytabs/download/too-many-tabs-1.5.2.zip" download>Download too-many-tabs-1.5.2.zip</a></p>
   <div class="steps">
     <div class="st"><h3>Load it into Chrome</h3><ol>
       <li>Go to <code>chrome://extensions</code></li>
@@ -283,7 +338,8 @@ img{max-width:100%;display:block}
       <li>Download the new .zip and unzip it</li>
       <li>Replace the old folder's contents with the new files, keeping the same folder name and place</li>
       <li>Click the reload arrow on its card in <code>chrome://extensions</code></li>
-      <li>Your settings, rules and Recall history carry over. Coming from 1.2, your protected sites become Locked</li></ul></div>
+      <li>Your settings, rules and Recall history carry over. Coming from 1.2, your protected sites become Locked</li>
+      <li>Version 1.5 asks Chrome for one new permission, to read your monitor arrangement for OpenSaysMe</li></ul></div>
   </div>
 </div></section>
 
@@ -301,6 +357,7 @@ img{max-width:100%;display:block}
   <details><summary>What does Claude actually see?</summary><p>Each tab's title, site and page path, how long since you used it, and flags such as pinned or duplicate. The ?query part of addresses is left out unless you turn it on. Claude never sees page contents, passwords or cookies.</p></details>
   <details><summary>What does it cost?</summary><p>You use your own Claude API key. A scan of about 30 tabs is roughly 4,500 tokens on Haiku, a fraction of a cent. The plan is reused for 15 minutes, and rules you write run with no API cost.</p></details>
   <details><summary>Could it close something I need?</summary><p>Close Tabs never closes anything until you check it. Auto Close only takes the "safe to close" ones. Pinned tabs, anything playing, the tab you're on, meetings, Flown and your Locked sites are always skipped, and Ask first sites only close when you tick them. Everything closed is in Recall, and Undo is one click.</p></details>
+  <details><summary>Can OpenSaysMe open my other apps, or other Chrome profiles?</summary><p>Not yet. OpenSaysMe places Chrome windows in the Chrome profile it's installed in. Each profile needs its own copy of the extension and keeps its own layouts. Sites open signed in as you, because it's your own Chrome.</p></details>
   <details><summary>Is it on the Chrome Web Store?</summary><p>Not yet. For now, download the .zip and load it with Chrome's Load unpacked, which takes about two minutes. Chrome may remind you at startup that a developer-mode extension is on; that's expected. You can also build your own copy with Claude using the build spec.</p></details>
   <details><summary>What about my privacy?</summary><p>Requests go straight from your browser to Anthropic with your own API key. Your key, settings and closed-tab history stay in your Chrome profile, and nothing is sent to Prince Llama Labs. <a href="https://princellama.com/toomanytabs/privacy/">Read the privacy policy</a>.</p></details>
 </div></section>
