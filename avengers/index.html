@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Avengers: Road to Doomsday</title>
-<meta name="claude:search" content="An interactive fan timeline of how the Avengers films and key Marvel Cinematic Universe stories lead to Avengers: Doomsday (2026). Visitors scroll a glowing branching timeline, open movie cards, follow a cause-and-effect map, explore the stones and other key artifacts, a moral dilemma section, browse a character matrix, that maps Doomsday onto the lever trolley problem and compares how Thanos and Doctor Doom justify destruction. Dark cosmic look with red, gold, purple and electric blue accents, like a multiverse encyclopedia.">
+<meta name="claude:search" content="An interactive fan timeline of how the Avengers films and key Marvel Cinematic Universe stories lead to Avengers: Doomsday (2026). Visitors scroll a glowing branching timeline, open movie cards, follow a cause-and-effect map, explore the stones and other key artifacts, take a six-round quiz, browse a character matrix, and read a moral dilemma section that maps Doomsday onto the lever trolley problem and compares how Thanos and Doctor Doom justify destruction. Dark cosmic look with red, gold, purple and electric blue accents, like a multiverse encyclopedia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -280,6 +280,44 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--panel);border:1px
 .thor h3{font-size:28px;margin-bottom:8px}
 .thor p{color:var(--ink2);margin:0 0 8px}
 
+/* quiz */
+.decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.deck{text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;transition:.25s}
+.deck::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--dc)}
+.deck:hover{transform:translateY(-3px);border-color:var(--dc);box-shadow:0 0 30px color-mix(in srgb,var(--dc) 35%,transparent)}
+.deck b{font:600 24px/1.1 var(--h);color:#fff}
+.deck span{color:var(--ink2);font-size:15px}
+.deck small{margin-top:auto;padding-top:8px;font-weight:600;font-size:13px;color:var(--dc)}
+.qz{max-width:760px;margin:34px auto 0;padding:clamp(18px,3vw,30px);border-radius:22px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--dc)}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--ink3)}
+.qz-top button{border:0;background:none;color:var(--ink2);font-weight:600;font-size:14px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.qz-dots{display:flex;gap:5px;margin:4px 0 22px}
+.qz-dots i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.12)}
+.qz-dots .now{background:#fff}.qz-dots .r{background:var(--green)}.qz-dots .w{background:var(--red)}
+.qz h3{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-bottom:18px}
+.qz h3:focus{outline:none}
+.ans{display:grid;gap:10px}
+.ans button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:500;transition:.2s}
+.ans button:not(:disabled):hover{border-color:var(--dc);background:rgba(255,255,255,.09)}
+.ans button:disabled{cursor:default;color:var(--ink3)}
+.ans .ok:disabled{border-color:var(--green);background:rgba(62,224,143,.13);color:#fff}
+.ans .no:disabled{border-color:var(--red);background:rgba(239,59,59,.13);color:#fff}
+.ans em{flex:none;font-style:normal;font-weight:600;font-size:13px;color:var(--green)}.ans .no em{color:#ff8d8d}
+.why-box{margin-top:16px;display:grid;gap:14px}
+.why-box p{margin:0;color:var(--ink2)}.why-box b{color:#fff}
+.why-box .btn{justify-self:end}
+.qz .btn{font-size:16px}
+.res{text-align:center}
+.res svg{width:min(100%,380px);height:auto}
+.res svg g{transition:opacity .5s}
+.res .sc{font:700 clamp(48px,9vw,72px)/1 var(--h);margin:6px 0 4px}
+.res p{color:var(--ink2);margin:0 auto 6px;max-width:46ch}
+.res .cta{justify-content:center;margin-top:20px}
+.miss{margin-top:26px;border-top:1px solid var(--line);text-align:left}
+.miss div{padding:14px 0;border-bottom:1px solid var(--line)}
+.miss small{display:block;color:var(--ink3);font-size:14px}
+.miss strong{display:block;margin:2px 0}
+
 /* finale */
 .finale{text-align:center;padding:clamp(90px,14vw,170px) 0}
 .finale p{font:600 clamp(30px,5.6vw,64px)/1.1 var(--h);max-width:1000px;margin:0 auto}
@@ -295,7 +333,7 @@ footer p{max-width:80ch}
 @media(max-width:980px){
  .stones{grid-template-columns:repeat(3,minmax(0,1fr))}
  .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .map6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .map6,.decks{grid-template-columns:repeat(2,minmax(0,1fr))}
  .args{grid-template-columns:minmax(0,1fr)}
  .hero .wrap,.conv,.tro{grid-template-columns:minmax(0,1fr)}
  .lanes{grid-template-columns:minmax(0,1fr)}
@@ -311,7 +349,7 @@ footer p{max-width:80ch}
  .row .when{display:none}
  .vs{grid-template-columns:minmax(0,1fr)}
  .strands{grid-template-columns:repeat(2,minmax(0,1fr))}
- .qs,.ethics,.map6,.agrid,.stoneinfo{grid-template-columns:minmax(0,1fr)}
+ .qs,.ethics,.map6,.agrid,.stoneinfo,.decks{grid-template-columns:minmax(0,1fr)}
  .thor{grid-template-columns:minmax(0,1fr)}
  .thor svg{width:80px}
  .ln span{font-size:12px}
@@ -365,7 +403,7 @@ footer p{max-width:80ch}
   <div>
    <h1><span>An interactive multiverse timeline</span><b>The Avengers</b><br>Road to Doomsday</h1>
    <p class="lede">Fourteen years of stories, two branches out of Endgame, three Earths on a collision course. Follow how every Avengers turning point leads to <strong>Avengers: Doomsday (2026)</strong>, and the moral question waiting at the end.</p>
-   <div class="cta"><a class="btn hot" href="#infinity">Start the timeline</a><a class="btn" href="#dilemma">Jump to the moral dilemma</a><a class="btn" href="#artifacts">Artifacts and items</a><a class="btn" href="characters.html">Character matrix</a></div>
+   <div class="cta"><a class="btn hot" href="#infinity">Start the timeline</a><a class="btn" href="#dilemma">Jump to the moral dilemma</a><a class="btn" href="#artifacts">Artifacts and items</a><a class="btn" href="characters.html">Character matrix</a><a class="btn" href="#quiz">Take the quiz</a></div>
   </div>
   <svg id="tree" viewBox="0 0 600 520" role="img" aria-label="The timeline as a glowing branch: one line from 2012 to 2019, splitting into two branches at Endgame, then converging at Doomsday in 2026">
    <defs>
@@ -405,6 +443,7 @@ footer p{max-width:80ch}
   <a href="#map">Cause and effect</a>
   <a href="#philosophy">Philosophy</a>
   <a href="#dilemma">Moral dilemma</a>
+  <a href="#quiz">Quiz</a>
   <a href="characters.html">Character matrix</a>
   <button id="spBtn" type="button" aria-pressed="false">Show Doomsday spoilers</button>
  </div>
@@ -590,6 +629,15 @@ footer p{max-width:80ch}
      <p>Refusing the premise is its own moral position. It says a hero's job is to look for the fourth track, even when the math says it isn't there. Reed Richards' plan to push the worlds apart with giant cannons is the heroes' version of that fourth track <span class="badge b-rep">Reported</span>.</p>
     </div>
    </div>
+  </div>
+ </section>
+
+ <section id="quiz">
+  <div class="wrap">
+   <span class="tag" style="color:var(--gold)">Section 7 · Test yourself</span>
+   <h2>The Road to Doomsday quiz</h2>
+   <p class="lede">Pick a round. You'll see why each answer is right, and the better you score, the more Infinity Stones you light. Only the Doomsday round has spoilers.</p>
+   <div id="quizBox"></div>
   </div>
  </section>
 
@@ -875,6 +923,87 @@ const eth=[
  ['Moral impartiality',C.purple,'No life counts more because it\'s yours or someone you love.','Must treat sacrificing your own Earth as just as acceptable as theirs.']
 ];
 document.getElementById('ethics').innerHTML=eth.map(([h,c,p,k])=>`<div class="eth rise" style="--ec:${c}"><h4>${h}</h4><p>${p}</p><p class="pick">${k}</p></div>`).join('');
+
+/* quiz: [question, right answer, three wrong answers, why, section to reread]. Options are shuffled each time. */
+const decks={
+ inf:{n:'Infinity Saga',c:C.purple,d:'Loki\'s invasion to Tony\'s last snap.',q:[
+  ['Who gave Loki the army he used to invade Earth?','Thanos',['Ultron','Baron Zemo','He Who Remains'],'A final scene in The Avengers reveals Thanos was behind the invasion.','infinity'],
+  ['Tony built Ultron to protect people. What did Ultron decide was the threat?','Humanity itself',['The Infinity Stones','Thanos and his army','The people of Asgard'],'That is the turn in Age of Ultron: the protector picks the people it was built for as the danger.','infinity'],
+  ['Which agreement splits the team in Civil War?','The Sokovia Accords',['The Wakanda Treaty','The Stark Charter','The New York Protocol'],'It put the Avengers under government control. Tony signed and Steve refused.','infinity'],
+  ['Why does Thanos want to erase half of all life?','He thinks the rest will then thrive',['He wants to rule whoever is left','He is punishing worlds that fought him','He wants revenge on the Avengers'],'He watched Titan collapse from too many people, and he sees the snap as mercy.','philosophy'],
+  ['Where was the Soul Stone hidden?','Vormir',['Xandar','Titan','Nidavellir'],'It demands the life of someone you love. Thanos gives up Gamora there.','artifacts'],
+  ['What does Doctor Strange get in return for the Time Stone?','Tony Stark\'s life',['A truce on Titan','The Mind Stone','A way back to Earth'],'He had seen more than fourteen million futures, and only one of them ended in a win.','artifacts'],
+  ['Where does Stormbreaker hit Thanos in Infinity War?','In the chest',['In the head','In the left arm','In the back'],'Thor aims for the chest and not the head, so Thanos still has time to snap.','artifacts'],
+  ['How do the Avengers reach the past in Endgame?','Through the Quantum Realm',['With the Time Stone','Over the Bifrost','Through the Tesseract'],'Pym Particles and the quantum tunnel get them in and back out.','infinity'],
+  ['Who slips away with the Tesseract during the time heist?','Loki, from 2012',['Thanos, from 2014','Nebula, from 2014','Gamora, from 2014'],'His escape opens Branch A, and the TVA comes after him.','infinity'],
+  ['Whose snap brings everyone back in Endgame?','Bruce Banner\'s',['Tony Stark\'s','Carol Danvers\'s','Thor\'s'],'Bruce brings them back. Tony\'s snap comes later and ends Thanos and his army.','artifacts']]},
+ mv:{n:'Multiverse Saga',c:C.blue,d:'Variants, breaches and Earth-828.',q:[
+  ['Why does the TVA arrest Loki?','He broke the Sacred Timeline',['He stole the Time Stone','He invaded New York','He attacked a TVA judge'],'Escaping with the Tesseract was never meant to happen on the approved timeline.','multiverse'],
+  ['Who does Sylvie kill at the end of time?','He Who Remains',['Miss Minutes','Mobius','Ravonna Renslayer'],'After his death, time starts branching out of control.','multiverse'],
+  ['What does Loki do at the end of Season 2?','He holds the branches together himself',['He goes home to rule Asgard','He erases every branch but one','He takes over as head of the TVA'],'He gives up everything to become the living guardian of the multiverse.','multiverse'],
+  ['In No Way Home, what does Peter first ask Strange to make the world forget?','That he is Spider-Man',['That Tony Stark died','That he fought Thanos','That magic is real'],'The spell goes wrong and pulls in people from other universes.','multiverse'],
+  ['What is an incursion?','Two universes colliding',['A variant visiting another world','The TVA erasing a branch','A spell that opens a portal'],'One or both of the universes are destroyed. Multiverse of Madness defines it, and Doomsday is built on it.','multiverse'],
+  ['Which book does Wanda use to reach her variants in other universes?','The Darkhold',['The Book of Vishanti','The Book of Cagliostro','The Key of Solomon'],'It lets her dreamwalk. She later destroys every copy of it.','artifacts'],
+  ['Who ends The Marvels stranded in another universe?','Monica Rambeau',['Kamala Khan','Carol Danvers','Nick Fury'],'She stays behind to close the rift, then wakes up near an X-Men character.','multiverse'],
+  ['Which world do Deadpool and Wolverine save?','Earth-10005',['Earth-616','Earth-828','Earth-838'],'It is the world of the earlier X-Men films, and the TVA was trying to speed up its end.','multiverse'],
+  ['Who carries the shield in Brave New World?','Sam Wilson',['Bucky Barnes','John Walker','Joaquin Torres'],'Steve handed it to him at the end of Endgame.','multiverse'],
+  ['What would Galactus take in exchange for sparing Earth-828?','Reed and Sue\'s son',['Reed\'s inventions','The Silver Surfer','Johnny\'s powers'],'The Fantastic Four refuse the trade and face him instead.','multiverse']]},
+ art:{n:'Heroes and artifacts',c:C.gold,d:'Who did it, and what they were holding.',q:[
+  ['Which stone is inside the Tesseract?','The Space Stone',['The Time Stone','The Power Stone','The Reality Stone'],'That is why the cube opens portals.','artifacts'],
+  ['Which stone ends up in Vision\'s forehead?','The Mind Stone',['The Soul Stone','The Space Stone','The Time Stone'],'It started out in Loki\'s scepter.','artifacts'],
+  ['The Reality Stone first appears in what form?','The Aether',['The Orb','The Tesseract','The Eye of Agamotto'],'The Orb held the Power Stone, and the Eye held the Time Stone.','artifacts'],
+  ['Besides hitting very hard, what can Stormbreaker do?','Summon the Bifrost',['Turn back time','Shrink its target','Open the Quantum Realm'],'That is how Thor lands in the middle of the battle in Wakanda.','artifacts'],
+  ['Who lifts Mjolnir to fight Thanos in Endgame?','Steve Rogers',['Carol Danvers','Sam Wilson','Peter Parker'],'Only someone worthy can lift it.','artifacts'],
+  ['Who gives their life so the team can take the Soul Stone?','Natasha Romanoff',['Clint Barton','Tony Stark','Steve Rogers'],'Natasha and Clint fight over who will do it, and she wins.','artifacts'],
+  ['Who brings the team the idea for the time heist?','Scott Lang',['Tony Stark','Bruce Banner','Peter Parker'],'He spent five years in the Quantum Realm, and it felt like five hours to him.','infinity'],
+  ['What does the TVA\'s Temporal Loom do?','Weaves raw time into timelines',['Speeds up a timeline\'s death','Sends agents into the past','Shows every possible future'],'It can\'t cope with a branching multiverse, which is why Loki has to take over.','artifacts'],
+  ['What is the TVA\'s Time Ripper for?','Speeding up a timeline\'s death',['Bringing back erased people','Traveling to the end of time','Copying one timeline onto another'],'The TVA aims it at Earth-10005 in Deadpool & Wolverine.','artifacts'],
+  ['Where is adamantium found in Brave New World?','Celestial Island',['Wakanda','Sokovia','Mount Wundagore'],'The race for it pushes nations toward war.','artifacts']]},
+ mor:{n:'The moral dilemma',c:C.red,d:'Levers, trolleys and hard choices.',q:[
+  ['Which view says the right choice is the one that saves the most lives?','Utilitarianism',['Deontological ethics','Self-preservation','Moral impartiality'],'It counts outcomes. It doesn\'t care which Earth is lost, only how many people live.','dilemma'],
+  ['Which view says some acts are wrong whatever the result?','Deontological ethics',['Utilitarianism','Self-preservation','Moral impartiality'],'It may refuse to pull the lever at all, even if everyone dies.','dilemma'],
+  ['What does moral impartiality ask of you?','To count your own people no higher than others',['To protect your own people first','To let the largest group decide','To never take part in the choice'],'Giving up your own Earth has to be as acceptable to you as giving up theirs.','dilemma'],
+  ['If Doomsday is a trolley problem, what is the runaway trolley?','The incursions',['The Avengers','The three Earths','The TVA'],'The Earths are the tracks. The collisions are what is coming if nobody acts.','dilemma'],
+  ['Two Earths collide and nobody pulls a lever. How many people die?','16 billion',['8 billion','4 billion','None'],'Each world holds eight billion people, and doing nothing loses both.','trolley-problem'],
+  ['Why does Thanos call his plan fair?','The half who die are chosen at random',['Everyone gets to vote on it','He puts himself in the half','Only the guilty are chosen'],'Rich or poor, good or bad, everyone gets the same odds.','dilemma'],
+  ['What do critics say Thanos could have done with all six stones?','Made more resources',['Moved everyone to one world','Turned time back for Titan','Asked for volunteers'],'With that much power, fewer people was not the only way to end the shortage.','dilemma'],
+  ['Which question does Age of Ultron ask?','Can protecting people justify controlling them?',['Is freedom worth fighting for?','Who decides what is right?','How far should we go to undo a tragedy?'],'The others belong to The Avengers, Civil War and Endgame.','philosophy']]},
+ dd:{n:'Doomsday',c:C.green,sp:1,d:'The film itself, as recaps describe it.',q:[
+  ['Which three Earths are left?','616, 828 and 10005',['616, 838 and 10005','616, 828 and 838','828, 838 and 10005'],'The Avengers, the Fantastic Four and the X-Men each have one.','doomsday'],
+  ['Whose death leaves the multiverse without a keeper?','Loki\'s',['Thor\'s','Doctor Strange\'s','He Who Remains\'s'],'Thor and Steve find that he has been killed and his power taken.','doomsday'],
+  ['Where had Steve and Peggy been living?','Earth-828',['Earth-616','Earth-10005','Earth-838'],'Recaps differ on whether Steve chose that world or was hidden there from the TVA.','doomsday'],
+  ['What turned Victor into Doom?','Losing his wife and son',['Losing a duel with Reed','Being exiled by the TVA','Reading the Darkhold'],'The energy of Steve and Peggy\'s arrival overwhelmed one of his experiments.','doomsday'],
+  ['What were Reed\'s planetary cannons built to do?','Push the worlds apart',['Destroy Doom\'s castle','Shoot down the Sentinels','Open a door to Earth-616'],'They were the heroes\' try at saving everyone, until Doom sabotaged them.','doomsday'],
+  ['Which Earth does Doom destroy with its own cannon?','Earth-10005',['Earth-616','Earth-828','Earth-838'],'It was the X-Men\'s world.','doomsday'],
+  ['Who beats Doom and takes off his mask?','Thor',['Steve Rogers','Reed Richards','Sam Wilson'],'He is filled with the Odin Force at the time. Doom then kills him.','doomsday'],
+  ['Whose face is behind the mask?','Tony Stark\'s',['Reed Richards\'s','Steve Rogers\'s','Bruce Banner\'s'],'Robert Downey Jr. plays Victor von Doom.','doomsday'],
+  ['Which two Earths finally collide?','616 and 828',['616 and 10005','828 and 10005','828 and 838'],'Doom builds his new world from what is left of them.','doomsday'],
+  ['What is Doom\'s new world called?','Battleworld',['Latveria','Doomstadt','The Void'],'He rules it, and Steve is forced to fight in its arena.','doomsday']]}
+};
+const qbox=document.getElementById('quizBox');let Q=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+const best=k=>{try{const v=localStorage.getItem('rtd-quiz-'+k);return v===null||isNaN(v)?null:+v}catch(_){return null}};
+const mixD={n:'Full mix',c:'#ff8a3d',d:'Ten questions from every spoiler-free round.'};
+const deckOf=k=>k==='mix'?mixD:decks[k];
+const menu=()=>{Q=null;qbox.innerHTML=`<div class="decks">${['inf','mv','art','mor','mix','dd'].map(k=>{const d=deckOf(k),b=best(k),n=k==='mix'?10:d.q.length;return `<button class="deck" type="button" data-deck="${k}" style="--dc:${d.c}"><b>${d.n}</b><span>${d.d}</span><small>${n} questions${d.sp?' · Contains spoilers':''}${b===null?'':` · Best ${b}%`}</small></button>`}).join('')}</div>`};
+const startQ=k=>{const d=deckOf(k),pool=k==='mix'?shuf(Object.values(decks).filter(x=>!x.sp).flatMap(x=>x.q)).slice(0,10):shuf(d.q);Q={k,d,i:0,m:[],qs:pool.map(([q,a,w,y,s])=>({q,a,y,s,o:shuf([a,...w])}))};ask()};
+const dots=()=>`<div class="qz-dots" aria-hidden="true">${Q.qs.map((_,i)=>`<i class="${i<Q.m.length?(Q.m[i]?'r':'w'):i===Q.i?'now':''}"></i>`).join('')}</div>`;
+const toTop=()=>{const t=qbox.querySelector('h3');t.focus({preventScroll:true});const r=qbox.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:still2?'auto':'smooth'})};
+const still2=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ask(){const x=Q.qs[Q.i];qbox.innerHTML=`<div class="qz" style="--dc:${Q.d.c}"><div class="qz-top"><span>${Q.d.n} · ${Q.i+1} of ${Q.qs.length}</span><button type="button" data-act="menu">All rounds</button></div>${dots()}<h3 tabindex="-1">${x.q}</h3><div class="ans">${x.o.map((o,i)=>`<button type="button" data-o="${i}"><span>${o}</span></button>`).join('')}</div><div class="why-box" aria-live="polite"></div></div>`;toTop()}
+function pick(i){const x=Q.qs[Q.i],ok=x.o[i]===x.a;if(Q.m.length>Q.i)return;Q.m.push(ok);
+ qbox.querySelectorAll('.ans button').forEach((b,k)=>{b.disabled=true;if(x.o[k]===x.a){b.className='ok';b.insertAdjacentHTML('beforeend',`<em>${k===i?'Correct':'Right answer'}</em>`)}else if(k===i){b.className='no';b.insertAdjacentHTML('beforeend','<em>Your pick</em>')}});
+ qbox.querySelector('.qz-dots').outerHTML=dots();
+ qbox.querySelector('.why-box').innerHTML=`<p><b>${ok?'Right.':'Not quite.'}</b> ${x.y}</p><button class="btn hot" type="button" data-act="next">${Q.i+1<Q.qs.length?'Next question':'See your score'}</button>`;
+ const n=qbox.querySelector('[data-act=next]');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:still2?'auto':'smooth'})}
+function done(){const r=Q.m.filter(Boolean).length,t=Q.qs.length,pc=Math.round(r/t*100),lit=Math.floor(r/t*6),old=best(Q.k);
+ if(old===null||pc>old)try{localStorage.setItem('rtd-quiz-'+Q.k,pc)}catch(_){}
+ const say=lit===6?'All six stones. You could run the time heist yourself.':lit>=4?'Strong showing. You would make the team.':lit>=2?'A good start, with a few branches left to explore.':'Thanos wins this round. Reread the timeline and try again.';
+ const gems=stones.map((g,i)=>{const x=40+i*60,y=78-Math.sin((i+.5)/6*Math.PI)*44,on=i<lit;return `<g opacity="${on?1:.25}">${on?`<circle cx="${x}" cy="${y}" r="26" fill="${g[1]}" opacity=".22"/>`:''}<path d="M${x} ${y-17} l14 9 v16 l-14 9 l-14 -9 v-16 Z" fill="${on?g[1]:'none'}" stroke="${on?'#fff':'#8f89ad'}" stroke-width="2"/></g>`}).join('');
+ const miss=Q.qs.filter((_,i)=>!Q.m[i]);
+ qbox.innerHTML=`<div class="qz res" style="--dc:${Q.d.c}"><svg viewBox="0 0 380 110" role="img" aria-label="${lit} of 6 Infinity Stones lit">${gems}</svg><h3 tabindex="-1" class="sc">${r} of ${t}</h3><p>${say}</p>${old!==null&&pc>old?`<p style="color:var(--gold)">New best. Your last one was ${old}%.</p>`:''}<div class="cta"><button class="btn hot" type="button" data-act="again">Play again</button><button class="btn" type="button" data-act="menu">Pick another round</button></div>${miss.length?`<div class="miss">${miss.map(x=>`<div><small>${x.q}</small><strong>${x.a}</strong><a href="#${x.s}">Reread this part</a></div>`).join('')}</div>`:''}</div>`;toTop()}
+qbox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.deck)startQ(b.dataset.deck);else if(b.dataset.o)pick(+b.dataset.o);else if(b.dataset.act==='next'){Q.i++;Q.i<Q.qs.length?ask():done()}else if(b.dataset.act==='again')startQ(Q.k);else if(b.dataset.act==='menu'){menu();qbox.querySelector('.deck').focus({preventScroll:true})}});
+menu();
 
 /* expandable cards */
 document.addEventListener('click',e=>{const b=e.target.closest('.more-btn');if(!b)return;const f=b.closest('.film,.ob');const o=f.classList.toggle('open');b.setAttribute('aria-expanded',o)});
