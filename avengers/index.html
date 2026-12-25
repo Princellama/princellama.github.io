@@ -317,6 +317,41 @@ footer p{max-width:80ch}
  .ln span{font-size:12px}
  .branches div{font-size:18px}
 }
+@media(max-width:600px){
+ section{padding:52px 0}
+ .hero{min-height:auto;padding:48px 0 24px}
+ .hero .wrap{gap:18px}
+ #tree{max-width:420px;margin:0 auto}
+ #tree text{font-size:17px}#tree .yr{font-size:20px}
+ .cta .btn{flex:1 1 auto;justify-content:center}
+ .art{height:120px}.art svg{width:150px;height:150px}.art .y{font-size:42px}
+ .endgame .art{height:150px}.endgame .art svg{width:190px;height:190px}
+ .split{height:80px}
+ .branches{gap:10px}
+ .lane .film{margin-left:40px}
+ #convSvg .orb text{font-size:20px}
+ .earthinfo{min-height:0}
+ .rv{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px}
+ .rv::before{width:34px;height:34px;font-size:16px}
+ .stoneinfo{padding:18px}.stoneinfo h3{font-size:26px}
+ .gem{padding:12px 4px 10px}.gem svg{width:46px;height:46px}
+ .ob .top{grid-template-columns:56px minmax(0,1fr)}.ob .ic{width:56px;height:56px}.ob .ic svg{width:44px;height:44px}
+ .node{font-size:15px;padding:10px 12px}.node.big{font-size:20px}.node.final{font-size:24px}
+ .ln span{left:calc(50% + 10px);max-width:calc(50% - 12px);white-space:normal;line-height:1.25;font-size:12px}
+ .fork{gap:10px}.fork .node{font-size:13.5px;padding:9px 8px}
+ .strands{gap:8px}
+ .inheads{font-size:12.5px}
+ .lv{padding:16px}.lv h4{font-size:20px}
+ .arg{padding:18px}.arg li{padding-left:42px}
+ #trolley text{font-size:19px}
+ .opt b{font-size:17px}.opt em{font-size:14px}
+ .quote{padding:24px 16px}
+ .thor{padding:18px}
+ .vs .side{padding:18px}.vs h3{font-size:28px}
+ .irony{font-size:19px;padding:18px}
+ .key{gap:8px 18px;font-size:13px}
+ nav.top a{padding:8px 10px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#tree .p{stroke-dashoffset:0}.rise{opacity:1;transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

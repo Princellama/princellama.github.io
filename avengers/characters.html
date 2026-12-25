@@ -75,6 +75,20 @@ td.c.hl{background:rgba(246,195,67,.07)}
 .empty{padding:40px;text-align:center;color:var(--ink3)}
 .foot{color:var(--ink3);font-size:14px;margin:18px 0 60px;max-width:80ch}
 .foot a{color:var(--blue)}
+.chips{display:contents}
+#fsel{display:none;min-height:44px;border-radius:99px;border:1px solid var(--line);background:#14112a;color:var(--ink);padding:8px 14px;font-size:16px}
+.mlist{display:none}
+.pc{display:grid;grid-template-columns:6px minmax(0,1fr);gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 14px 14px 12px;margin-bottom:10px}
+.pc .sw{border-radius:3px;background:var(--c)}
+.pc b{display:block;font:600 19px/1.2 var(--h)}
+.pc small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.pc .km{display:block;margin-top:8px;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.pc .km em{font-style:normal;font-weight:600;color:var(--gold)}
+.pc .fl{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pc .fl i{font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink)}
+.pc .fl i.k{border-color:var(--gold);background:rgba(246,195,67,.16);color:var(--gold)}
+.pc .fl i.v{border-style:dashed;color:var(--ink3)}
+.pc .fl i.d{background:rgba(62,224,143,.1)}
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -94,7 +108,7 @@ td.c.hl{background:rgba(246,195,67,.07)}
 .drawer li{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
 .drawer li.k{border-color:var(--gold);color:var(--gold)}
 .drawer li.v{border-style:dashed}
-@media(max-width:700px){.bar{top:61px}.scroll{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}table{min-width:1050px}th.name,td.name,thead th.name{width:150px}td.name button{padding:8px 10px}td.name b{font-size:14px}.drawer{top:auto;width:100%;max-height:82vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}.drawer.on{transform:none}}
+@media(max-width:700px){header{padding:34px 0 10px}.bar{position:static;padding:10px 0}.bar .wrap{gap:10px}#q{flex:1 1 100%;max-width:none}#fsel{display:block;flex:1 1 100%}.chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 100%;scrollbar-width:none;padding-bottom:2px}.chips .chip{flex:none}.scroll{display:none}.mlist{display:block;margin-top:6px}.legend span:nth-child(-n+3),.legend span:last-child{display:none}.stat{padding:8px 12px}.stat b{font-size:22px}.scroll{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}table{min-width:1050px}th.name,td.name,thead th.name{width:150px}td.name button{padding:8px 10px}td.name b{font-size:14px}.drawer{top:auto;width:100%;max-height:82vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}.drawer.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -104,6 +118,7 @@ td.c.hl{background:rgba(246,195,67,.07)}
   <a class="home" href="index.html">Road to Doomsday</a>
   <a href="index.html#infinity">Timeline</a>
   <a href="index.html#map">Cause and effect</a>
+  <a href="index.html#artifacts">Artifacts</a>
   <a href="index.html#dilemma">Moral dilemma</a>
   <a href="characters.html" aria-current="page" style="color:#fff;background:rgba(255,255,255,.08)">Character matrix</a>
   <button id="spBtn" type="button" aria-pressed="false">Show Doomsday spoilers</button>
@@ -121,6 +136,8 @@ td.c.hl{background:rgba(246,195,67,.07)}
 <div class="bar">
  <div class="wrap" id="filters">
   <input id="q" type="search" placeholder="Search a name or hero" aria-label="Search characters">
+  <select id="fsel" aria-label="Show one film's cast"><option value="">Every film</option></select>
+  <div class="chips" id="chips"></div>
  </div>
 </div>
 
@@ -133,6 +150,7 @@ td.c.hl{background:rgba(246,195,67,.07)}
   <span>The film row stays in view as you scroll the table</span>
  </div>
  <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+ <div class="mlist" id="mlist"></div>
  <p class="foot">A fan-made guide by <a href="https://princellama.com">Prince Llama</a>, not affiliated with Marvel Studios or Disney. It covers the 14 productions on the Road to Doomsday timeline only, so appearances in other films and series are left out. Doomsday roles follow post-release recaps from December 2026 and sit behind the spoiler blur. Nothing here goes beyond Avengers: Doomsday.</p>
 </main>
 
@@ -221,19 +239,25 @@ const tb=document.querySelector('#mx tbody'),th=document.querySelector('#mx thea
 let team='all',film='',q='';
 th.innerHTML='<tr><th class="name" scope="col">Character</th>'+films.map(f=>`<th scope="col" class="saga${f[3]}${f[3]==3?' dd':''}"><button type="button" data-f="${f[0]}" aria-pressed="false" title="${f[1]} (${f[2]}): tap to show only its cast"><b>${f[4]}</b><small>${f[2]}</small></button></th>`).join('')+'</tr>';
 const fb=document.getElementById('filters');
-fb.insertAdjacentHTML('beforeend',`<button class="chip on" data-t="all" type="button" style="--c:var(--gold)">Everyone</button>`+Object.entries(teams).map(([k,[n,c]])=>`<button class="chip" data-t="${k}" type="button" style="--c:${c}"><i></i>${n}</button>`).join('')+`<div class="filmnote" id="fnote" hidden></div>`);
+document.getElementById('chips').insertAdjacentHTML('beforeend',`<button class="chip on" data-t="all" type="button" style="--c:var(--gold)">Everyone</button>`+Object.entries(teams).map(([k,[n,c]])=>`<button class="chip" data-t="${k}" type="button" style="--c:${c}"><i></i>${n}</button>`).join('')+``);fb.insertAdjacentHTML('beforeend',`<div class="filmnote" id="fnote" hidden></div>`);
+const fs=document.getElementById('fsel');fs.insertAdjacentHTML('beforeend',films.map(f=>`<option value="${f[0]}">${f[1]} (${f[2]})</option>`).join(''));fs.addEventListener('change',()=>{film=fs.value;render()});
 const sp=(t,s)=>s?`<span class="sp">${t}</span>`:t;
 function render(){
  const rows=P.map((p,i)=>[p,i]).filter(([p])=>(team==='all'||p[2]===team)&&(!film||p[3].includes(film)||p[5].includes(film))&&(!q||(p[0]+' '+p[1]).toLowerCase().includes(q)));
  tb.innerHTML=rows.length?rows.map(([p,i])=>{const c=teams[p[2]][1];return `<tr data-i="${i}"><td class="name"><button type="button" aria-label="Open ${p[0]}"><span class="sw" style="--c:${c}"></span><span><b>${p[0]}</b><small>${p[1]}</small></span></button></td>`+films.map(f=>{const k=f[0];let d='';if(p[3].includes(k))d=`<i class="dot${p[4]===k?' k':''}" style="--c:${p[4]===k?'var(--gold)':c}"></i>`;else if(p[5].includes(k))d=`<i class="dot v" style="--c:${c}"></i>`;return `<td class="c${f[3]==3?' dd':''}${film===k?' hl':''}" title="${p[0]}: ${f[1]}">${d}</td>`}).join('')+'</tr>'}).join(''):`<tr><td class="empty" colspan="${films.length+1}">No characters match. Try another name or team.</td></tr>`;
+ const ml=document.getElementById('mlist');
+ ml.innerHTML=rows.length?rows.map(([p,i])=>{const c=teams[p[2]][1],fl=films.filter(f=>p[3].includes(f[0])||p[5].includes(f[0]));return `<button class="pc" type="button" data-i="${i}" style="--c:${c}"><span class="sw"></span><span class="pb"><b>${p[0]}</b><small>${p[1]} · ${p[3].length} of 14</small><span class="km"><em>Key moment, ${F[p[4]][4].replace('&shy;','')}:</em> ${sp(p[7],p[9])}</span><span class="fl">${fl.map(f=>`<i class="${p[4]===f[0]?'k':''}${p[5].includes(f[0])?' v':''}${f[0]==='d'?' d':''}">${f[4].replace('&shy;','')} '${f[2].slice(2,4)}</i>`).join('')}</span></span></button>`}).join(''):'<p class="empty">No characters match. Try another name or team.</p>';
+ bindSp(ml);
  const fn=document.getElementById('fnote');
  if(film){fn.hidden=false;fn.innerHTML=`Showing ${rows.length} characters in <strong>${F[film][1]} (${F[film][2]})</strong>. <button type="button" id="clrF">Show every film</button>`}else fn.hidden=true;
+ fs.value=film;
  th.querySelectorAll('button').forEach(b=>{const on=b.dataset.f===film;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
 render();
 document.getElementById('stats').innerHTML=[[P.length,'characters'],[films.length,'films and series'],[P.filter(p=>p[3].includes('d')).length,'in Doomsday']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
 fb.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){team=c.dataset.t;fb.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render();return}if(e.target.id==='clrF'){film='';render()}});
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;film=film===b.dataset.f?'':b.dataset.f;render()});
+document.getElementById('mlist').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b||e.target.closest('.sp')&&!document.body.classList.contains('reveal'))return;last=b;open(+b.dataset.i)});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 
 /* drawer */
