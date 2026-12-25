@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Avengers: Road to Doomsday</title>
+<meta name="claude:search" content="An interactive fan timeline of how the Avengers films and key Marvel Cinematic Universe stories lead to Avengers: Doomsday (2026). Visitors scroll a glowing branching timeline, open movie cards, follow a cause-and-effect map, and explore a moral dilemma section that maps Doomsday onto the lever trolley problem and compares how Thanos and Doctor Doom justify destruction. Dark cosmic look with red, gold, purple and electric blue accents, like a multiverse encyclopedia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060d;--bg2:#0f0d1c;--panel:rgba(22,19,40,.78);--line:rgba(255,255,255,.12);--ink:#f2efff;--ink2:#c3bedc;--ink3:#8f89ad;--red:#ef3b3b;--gold:#f6c343;--purple:#9b6bff;--blue:#3cc8ff;--green:#3ee08f;--h:'Oswald','Arial Narrow',Impact,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 40vw at 15% 10%,rgba(155,107,255,.16),transparent 70%),radial-gradient(50vw 40vw at 90% 35%,rgba(60,200,255,.10),transparent 70%),radial-gradient(60vw 50vw at 50% 100%,rgba(239,59,59,.12),transparent 70%)}
+main,header,footer,nav{position:relative;z-index:1}
+h1,h2,h3,h4{font-family:var(--h);font-weight:600;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,52px)}
+p{margin:0 0 .8em}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+.lede{color:var(--ink2);font-size:17px;max-width:68ch;margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid currentColor;margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{min-height:94vh;display:grid;align-items:center;padding:90px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:.95}
+.hero h1 span{display:block;font-size:.42em;color:var(--gold);letter-spacing:.04em;margin-bottom:10px}
+.hero h1 b{font-weight:700;background:linear-gradient(90deg,#fff,#ffd6d6 40%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);text-decoration:none;color:var(--ink);font-weight:600;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.btn.hot{background:linear-gradient(90deg,var(--red),#b3121f);border-color:transparent;box-shadow:0 0 24px rgba(239,59,59,.45)}
+#tree{width:100%;height:auto;overflow:visible}
+#tree .p{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+#tree text{font:600 13px Inter,sans-serif;fill:var(--ink2)}
+#tree .yr{font:600 15px Oswald,sans-serif;fill:#fff}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(7,6,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.top a{flex:none;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+nav.top a:hover,nav.top a.on{color:#fff;background:rgba(255,255,255,.08)}
+nav.top .home{font-family:var(--h);color:var(--gold);font-size:17px;margin-right:6px}
+#spBtn{flex:none;margin-left:auto;border:1px solid rgba(62,224,143,.5);background:rgba(62,224,143,.08);color:var(--green);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+body.reveal #spBtn{color:var(--ink3);border-color:var(--line);background:none}
+
+/* spoilers */
+.sp{filter:blur(7px);user-select:none;cursor:pointer;transition:filter .4s}
+body.reveal .sp{filter:none;user-select:auto;cursor:auto}
+.spnote{font-size:14px;color:var(--green);margin-bottom:10px}
+body.reveal .spnote{display:none}
+
+/* timeline section 1 */
+.spine{position:relative;margin-top:56px}
+.spine::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(var(--blue),var(--purple),var(--red));box-shadow:0 0 18px rgba(155,107,255,.7);border-radius:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:start;margin-bottom:34px}
+.row .dot{grid-column:2;justify-self:center;margin-top:30px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--gold);box-shadow:0 0 16px var(--gold)}
+.row:nth-child(odd) .film{grid-column:1;grid-row:1}
+.row:nth-child(even) .film{grid-column:3;grid-row:1}
+.row .when{grid-row:1;align-self:start;margin-top:22px;font:600 34px var(--h);color:rgba(255,255,255,.14)}
+.row:nth-child(odd) .when{grid-column:3}
+.row:nth-child(even) .when{grid-column:1;text-align:right}
+
+.film{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;backdrop-filter:blur(4px)}
+.film:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 30px var(--glow,rgba(155,107,255,.25))}
+.art{position:relative;height:150px;display:flex;align-items:flex-end;padding:14px 18px;overflow:hidden}
+.art svg{position:absolute;right:-10px;top:-10px;width:190px;height:190px;opacity:.95}
+.art .y{position:relative;font:700 54px/1 var(--h);color:rgba(255,255,255,.92);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.fb{padding:16px 18px 18px}
+.fb h3{font-size:25px}
+.fb .hook{color:var(--ink2);margin:6px 0 12px;font-size:15.5px}
+.more-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.more-btn:hover{background:rgba(255,255,255,.12)}
+.more-btn .chev{transition:transform .25s}
+.film.open .chev{transform:rotate(180deg)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.film.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more .in{padding-top:14px}
+.more h4{font:600 13px Inter,sans-serif;color:var(--ink3);margin:12px 0 6px}
+.more ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.more li{margin-bottom:4px}
+.more .road{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(246,195,67,.08);border:1px solid rgba(246,195,67,.3);font-size:15px}
+.more .road b{color:var(--gold)}
+
+/* endgame */
+.endgame{position:relative;max-width:820px;margin:20px auto 0;z-index:2}
+.endgame .film{border-color:rgba(246,195,67,.55);box-shadow:0 0 60px rgba(246,195,67,.22)}
+.endgame .art{height:200px}
+.endgame .art svg{width:260px;height:260px;right:10px;top:-30px}
+.endgame .label{text-align:center;font:600 15px Inter;color:var(--gold);margin-bottom:12px}
+.split{display:block;width:100%;height:130px;margin-top:-2px}
+.split path{fill:none;stroke-width:4;stroke-linecap:round}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;margin-top:-6px}
+.branches div{font:600 22px var(--h)}
+.branches small{display:block;font:500 14px Inter;color:var(--ink2);margin-top:4px}
+
+/* lanes */
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.lane{position:relative;padding-top:52px}
+.lane::before{content:"";position:absolute;left:24px;top:52px;bottom:0;width:3px;background:var(--lc);box-shadow:0 0 14px var(--lc);opacity:.75;border-radius:3px}
+.lane>h3{position:absolute;top:0;left:0;right:0;font-size:21px;color:var(--lc)}
+.lane>h3 small{display:block;font:500 13px Inter;color:var(--ink3);margin-top:3px}
+.lane .film{margin:0 0 22px 46px;position:relative}
+.lane .film::before{content:"";position:absolute;left:-30px;top:40px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--lc);box-shadow:0 0 10px var(--lc)}
+.lane .film::after{content:"";position:absolute;left:-16px;top:46px;width:16px;height:2px;background:var(--lc)}
+.lane .art{height:120px}
+.lane .art svg{width:150px;height:150px}
+.lane .art .y{font-size:40px}
+
+/* doomsday */
+#doomsday{background:radial-gradient(70vw 50vw at 50% 40%,rgba(62,224,143,.10),transparent 70%)}
+.conv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:30px}
+#convSvg{width:100%;height:auto}
+.orb{cursor:pointer;transition:filter .2s}
+.orb:hover,.orb.on{filter:brightness(1.35) drop-shadow(0 0 14px #fff)}
+.orb text{font:600 14px Inter;fill:#fff;pointer-events:none}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
+.spin{transform-origin:300px 280px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.earthinfo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:240px}
+.earthinfo h3{font-size:30px}
+.earthinfo .sub{color:var(--ink3);font-size:14px;margin:4px 0 12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.fact{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font:600 22px var(--h);color:#fff}
+.fact span{font-size:14px;color:var(--ink2)}
+.reveals{margin-top:40px;display:grid;gap:14px;counter-reset:r}
+.rv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.rv::before{counter-increment:r;content:counter(r);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(62,224,143,.12);border:1px solid rgba(62,224,143,.5);color:var(--green);font:600 18px var(--h)}
+.rv h4{font-size:20px;margin-bottom:4px}
+.rv p{margin:0;color:var(--ink2);font-size:15.5px}
+.badge{display:inline-block;font:600 12px Inter;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.b-rep{background:rgba(62,224,143,.14);color:var(--green)}
+.b-diff{background:rgba(246,195,67,.14);color:var(--gold)}
+.b-th{background:rgba(155,107,255,.16);color:#c6adff}
+.b-conf{background:rgba(60,200,255,.14);color:var(--blue)}
+
+/* flowchart */
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 10px;font-size:14px;color:var(--ink2)}
+.key span{display:flex;align-items:center;gap:10px}
+.key i{display:inline-block;width:46px;height:0;border-top:3px solid}
+.flow{max-width:900px;margin:30px auto 0;display:flex;flex-direction:column;align-items:center}
+.node{width:min(100%,460px);text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:600;transition:.2s;position:relative}
+.node:hover{border-color:var(--gold);box-shadow:0 0 22px rgba(246,195,67,.25)}
+.node small{display:block;font-weight:500;color:var(--ink3);font-size:13px;margin-top:2px}
+.node.big{border-color:rgba(246,195,67,.6);box-shadow:0 0 30px rgba(246,195,67,.2);font-family:var(--h);font-size:24px;font-weight:600}
+.node.final{border-color:rgba(62,224,143,.7);box-shadow:0 0 40px rgba(62,224,143,.3);font-family:var(--h);font-size:30px;padding:18px}
+.ln{position:relative;height:56px;width:100%;display:flex;justify-content:center}
+.ln::before{content:"";position:absolute;top:0;bottom:8px;left:50%;border-left:3px solid var(--c)}
+.ln::after{content:"";position:absolute;bottom:0;left:50%;margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--c);border-bottom:0}
+.ln span{position:absolute;left:calc(50% + 14px);top:50%;transform:translateY(-55%);font-size:13px;color:var(--ink3);white-space:nowrap}
+.direct{--c:var(--gold)}.direct::before{filter:drop-shadow(0 0 5px var(--gold))}
+.theme{--c:var(--purple)}.theme::before{border-left-style:dashed}
+.theory{--c:#8fa3c0}.theory::before{border-left-style:dotted;border-left-width:4px}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.fork>div{display:flex;flex-direction:column;align-items:center}
+.fork h4{font-size:19px;margin:6px 0 10px}
+.svgj{width:100%;height:70px;display:block}
+.svgj path{fill:none;stroke-width:3}
+.strands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;margin-top:10px}
+.strand{display:flex;flex-direction:column;align-items:center}
+.strand .node{font-size:14px;padding:10px}
+.strand .ln span{display:none}
+.inheads{font:600 13px Inter;color:var(--ink3);text-align:center;margin:26px 0 4px}
+
+/* philosophy */
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.q{border-radius:18px;padding:20px;background:var(--panel);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.q::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--qc)}
+.q:hover{transform:translateY(-3px);box-shadow:0 0 30px color-mix(in srgb,var(--qc) 35%,transparent)}
+.q small{color:var(--ink3);font-weight:600;font-size:13px}
+.q p{font:500 22px/1.2 var(--h);margin:8px 0 0;color:#fff}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.vs .side{padding:22px}
+.vs .t{background:linear-gradient(160deg,rgba(155,107,255,.22),rgba(155,107,255,.04))}
+.vs .d{background:linear-gradient(200deg,rgba(62,224,143,.18),rgba(62,224,143,.03))}
+.vs h3{font-size:34px;display:flex;align-items:center;gap:14px}
+.vs dl{margin:16px 0 0}
+.vs dt{font:600 13px Inter;color:var(--ink3);margin-top:14px}
+.vs dd{margin:3px 0 0;color:var(--ink)}
+.irony{margin-top:26px;padding:24px;border-radius:18px;background:linear-gradient(90deg,rgba(239,59,59,.16),rgba(155,107,255,.12));border:1px solid rgba(239,59,59,.35);font:500 22px/1.3 var(--h)}
+
+/* dilemma */
+.map6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.lv{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.lv::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--lc)}
+.lv .k{font:600 13px Inter;color:var(--ink3)}
+.lv h4{font-size:22px;color:var(--lc);margin:4px 0 8px}
+.lv .arrow{font:600 14px Inter;color:#fff;margin-bottom:6px}
+.lv p{margin:0;color:var(--ink2);font-size:15px}
+.args{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.arg{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:18px;padding:20px 22px}
+.arg h4{font-size:26px;color:var(--ac)}
+.arg h4 small{display:block;font:500 13px Inter;color:var(--ink3);margin-top:4px}
+.arg ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:a}
+.arg li{counter-increment:a;position:relative;padding:0 0 16px 46px}
+.arg li::before{content:counter(a);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ac);color:var(--ac);font:600 15px var(--h)}
+.arg li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:2px dashed var(--ac);opacity:.5}
+.arg li:last-child::after{display:none}
+.arg li b{display:block;font:600 13px Inter;color:var(--ink3)}
+.arg .verdict{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:rgba(239,59,59,.1);border:1px solid rgba(239,59,59,.35);font-size:15px}
+.arg .verdict b{color:var(--red)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp th,.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.cmp th{font:600 14px Inter;color:var(--ink3)}
+.cmp td:first-child{font-weight:600;color:#fff;width:22%}
+.cmp td:nth-child(2){color:#d9c9ff}.cmp td:nth-child(3){color:#c4f5dc}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--ink3);font-weight:600;font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}}
+
+/* trolley */
+.tro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:30px}
+#trolley{width:100%;height:auto;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:20px}
+#trolley .e{transition:transform 1.2s ease,opacity 1s}
+#trolley .alt{transition:opacity .8s;opacity:.25}
+#trolley.s-none .eA{transform:translateX(120px)}#trolley.s-none .eB{transform:translateX(-120px)}
+#trolley.s-none .boom{opacity:1}
+#trolley.s-other .eB{opacity:.08}
+#trolley.s-self .eA{opacity:.08}
+#trolley.s-alt .alt{opacity:1}#trolley.s-alt .eA{transform:translate(-30px,-60px)}#trolley.s-alt .eB{transform:translate(30px,-60px)}
+#trolley .boom{opacity:0;transition:opacity .8s .8s}
+#trolley text{font:600 14px Inter;fill:#fff}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-height:44px;transition:.2s}
+.opt:hover{border-color:rgba(255,255,255,.3)}
+.opt.on{border-color:var(--gold);box-shadow:0 0 22px rgba(246,195,67,.25)}
+.opt b{font:600 19px var(--h)}
+.opt em{font-style:normal;font:600 16px var(--h);color:var(--gold);text-align:right}
+.opt span{grid-column:1/-1;color:var(--ink2);font-size:14.5px}
+.quote{margin:48px auto 0;max-width:980px;text-align:center;font:500 clamp(24px,3.6vw,38px)/1.25 var(--h);color:#fff;padding:34px clamp(16px,4vw,44px);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(246,195,67,.18),transparent 70%);border:1px solid rgba(246,195,67,.35);text-shadow:0 0 30px rgba(246,195,67,.25)}
+.ethics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.eth{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.eth h4{font-size:21px;color:var(--ec);margin-bottom:6px}
+.eth p{font-size:15px;color:var(--ink2);margin:0}
+.eth .pick{margin-top:10px;font-size:14px;color:#fff}
+.thor{margin-top:40px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;padding:24px;border-radius:20px;background:linear-gradient(120deg,rgba(60,200,255,.14),rgba(60,200,255,.02));border:1px solid rgba(60,200,255,.35)}
+.thor h3{font-size:28px;margin-bottom:8px}
+.thor p{color:var(--ink2);margin:0 0 8px}
+
+/* finale */
+.finale{text-align:center;padding:clamp(90px,14vw,170px) 0}
+.finale p{font:600 clamp(30px,5.6vw,64px)/1.1 var(--h);max-width:1000px;margin:0 auto}
+.finale p .a{color:var(--purple);text-shadow:0 0 30px rgba(155,107,255,.6)}
+.finale p .b{color:var(--green);text-shadow:0 0 30px rgba(62,224,143,.6)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--ink3);font-size:14px}
+footer p{max-width:80ch}
+
+/* reveal on scroll */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rise.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ .map6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .args{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.conv,.tro{grid-template-columns:minmax(0,1fr)}
+ .lanes{grid-template-columns:minmax(0,1fr)}
+ .qs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ethics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .spine::before{left:14px}
+ .row{grid-template-columns:36px minmax(0,1fr)}
+ .row .dot{grid-column:1!important;justify-self:start;margin-left:3px}
+ .row .film{grid-column:2!important}
+ .row .when{display:none}
+ .vs{grid-template-columns:minmax(0,1fr)}
+ .strands{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qs,.ethics,.map6{grid-template-columns:minmax(0,1fr)}
+ .thor{grid-template-columns:minmax(0,1fr)}
+ .thor svg{width:80px}
+ .ln span{font-size:12px}
+ .branches div{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#tree .p{stroke-dashoffset:0}.rise{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1><span>An interactive multiverse timeline</span><b>The Avengers</b><br>Road to Doomsday</h1>
+   <p class="lede">Fourteen years of stories, two branches out of Endgame, three Earths on a collision course. Follow how every Avengers turning point leads to <strong>Avengers: Doomsday (2026)</strong>, and the moral question waiting at the end.</p>
+   <div class="cta"><a class="btn hot" href="#infinity">Start the timeline</a><a class="btn" href="#dilemma">Jump to the moral dilemma</a></div>
+  </div>
+  <svg id="tree" viewBox="0 0 600 520" role="img" aria-label="The timeline as a glowing branch: one line from 2012 to 2019, splitting into two branches at Endgame, then converging at Doomsday in 2026">
+   <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c343"/><stop offset="1" stop-color="#3cc8ff"/></linearGradient>
+    <linearGradient id="gB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c343"/><stop offset="1" stop-color="#ef3b3b"/></linearGradient>
+    <radialGradient id="gD"><stop offset="0" stop-color="#bfffe0"/><stop offset=".35" stop-color="#3ee08f"/><stop offset="1" stop-color="#3ee08f" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g filter="url(#glow)">
+    <path class="p" stroke="#9b6bff" d="M300 10 L300 200"/>
+    <path class="p" stroke="url(#gA)" style="animation-delay:.9s" d="M300 200 C300 250 140 250 140 320 L140 380 C140 430 300 430 300 470"/>
+    <path class="p" stroke="url(#gB)" style="animation-delay:.9s" d="M300 200 C300 250 460 250 460 320 L460 380 C460 430 300 430 300 470"/>
+    <path class="p" stroke="#9b6bff" stroke-width="2" stroke-dasharray="6 8" style="animation-delay:1.6s;opacity:.7" d="M20 330 C120 360 220 420 300 470 M580 330 C480 360 380 420 300 470"/>
+   </g>
+   <g>
+    <circle cx="300" cy="20" r="7" fill="#fff"/><text class="yr" x="316" y="25">2012</text>
+    <circle cx="300" cy="80" r="6" fill="#fff"/><text class="yr" x="316" y="85">2015</text>
+    <circle cx="300" cy="130" r="6" fill="#fff"/><text class="yr" x="316" y="135">2016 · 2018</text>
+    <circle cx="300" cy="200" r="12" fill="#f6c343" class="pulse"/><text class="yr" x="320" y="205" fill="#f6c343" style="fill:#f6c343">2019 Endgame</text>
+    <circle cx="140" cy="340" r="7" fill="#3cc8ff"/><text x="40" y="300">Branch A · Loki</text>
+    <circle cx="460" cy="340" r="7" fill="#ef3b3b"/><text x="440" y="300">Branch B · Steve</text>
+    <circle cx="300" cy="470" r="44" fill="url(#gD)" class="pulse"/>
+    <circle cx="300" cy="470" r="13" fill="#0b2a1c" stroke="#3ee08f" stroke-width="3"/>
+    <text class="yr" x="300" y="515" text-anchor="middle" style="fill:#3ee08f">2026 Doomsday</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+ <div class="wrap">
+  <a class="home" href="#">Road to Doomsday</a>
+  <a href="#infinity">Infinity Saga</a>
+  <a href="#multiverse">Multiverse Saga</a>
+  <a href="#doomsday">Doomsday</a>
+  <a href="#map">Cause and effect</a>
+  <a href="#philosophy">Philosophy</a>
+  <a href="#dilemma">Moral dilemma</a>
+  <button id="spBtn" type="button" aria-pressed="false">Show Doomsday spoilers</button>
+ </div>
+</nav>
+
+<main>
+ <section id="infinity">
+  <div class="wrap">
+   <span class="tag" style="color:var(--purple)">Section 1</span>
+   <h2>The Infinity Saga</h2>
+   <p class="lede">Five team-ups, one villain behind them all. Open any card for the plot, the key events and how it feeds Doomsday.</p>
+   <div class="spine" id="saga1"></div>
+   <div class="endgame rise">
+    <div class="label">The turning point of the whole timeline</div>
+    <div id="endgameCard"></div>
+    <svg class="split" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true">
+     <defs><filter id="g2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+     <g filter="url(#g2)"><path d="M400 0 C400 70 200 60 200 130" stroke="#3cc8ff"/><path d="M400 0 C400 70 600 60 600 130" stroke="#ef3b3b"/></g>
+    </svg>
+    <div class="branches"><div style="color:var(--blue)">Branch A: Loki's journey<small>A 2012 Loki escapes with the Tesseract</small></div><div style="color:var(--red)">Branch B: Steve Rogers' journey<small>Steve goes back to live with Peggy</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="multiverse">
+  <div class="wrap">
+   <span class="tag" style="color:var(--blue)">Section 2</span>
+   <h2>The Multiverse Saga</h2>
+   <p class="lede">After Endgame the story stops being one line. Loki's branch opens the multiverse, other heroes crack the walls between worlds, and Steve's branch passes his legacy on and points toward Earth-828.</p>
+   <div class="lanes" id="lanes"></div>
+  </div>
+ </section>
+
+ <section id="doomsday">
+  <div class="wrap">
+   <span class="tag" style="color:var(--green)">Section 3 · The culmination</span>
+   <h2>Avengers: Doomsday <span style="color:var(--ink3)">(2026)</span></h2>
+   <p class="lede">Three realities are left, and they are falling into each other. Tap an Earth to see who stands on it. Victor von Doom waits at the center.</p>
+   <div class="conv">
+    <svg id="convSvg" viewBox="0 0 600 560" role="img" aria-label="Three Earths, 616, 828 and 10005, drifting toward a glowing green center marked Doom">
+     <defs>
+      <radialGradient id="e616" cx="35%" cy="35%"><stop offset="0" stop-color="#9fe2ff"/><stop offset=".55" stop-color="#1f6fd1"/><stop offset="1" stop-color="#0a1f4d"/></radialGradient>
+      <radialGradient id="e828" cx="35%" cy="35%"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#e09a2b"/><stop offset="1" stop-color="#5a2a06"/></radialGradient>
+      <radialGradient id="e105" cx="35%" cy="35%"><stop offset="0" stop-color="#e5d2ff"/><stop offset=".55" stop-color="#7a3fe0"/><stop offset="1" stop-color="#26094f"/></radialGradient>
+      <radialGradient id="core"><stop offset="0" stop-color="#eafff4"/><stop offset=".25" stop-color="#3ee08f"/><stop offset=".6" stop-color="#0f6b3f" stop-opacity=".5"/><stop offset="1" stop-color="#3ee08f" stop-opacity="0"/></radialGradient>
+      <filter id="g3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     </defs>
+     <g class="spin" opacity=".5"><circle cx="300" cy="280" r="200" fill="none" stroke="#3ee08f" stroke-dasharray="2 10"/><circle cx="300" cy="280" r="150" fill="none" stroke="#9b6bff" stroke-dasharray="1 14"/></g>
+     <g filter="url(#g3)" opacity=".85">
+      <path d="M300 280 L300 75" stroke="#3cc8ff" stroke-width="2" stroke-dasharray="8 8" class="pulse"/>
+      <path d="M300 280 L118 410" stroke="#f6c343" stroke-width="2" stroke-dasharray="8 8" class="pulse"/>
+      <path d="M300 280 L482 410" stroke="#9b6bff" stroke-width="2" stroke-dasharray="8 8" class="pulse"/>
+     </g>
+     <circle cx="300" cy="280" r="110" fill="url(#core)" class="pulse"/>
+     <g filter="url(#g3)">
+      <circle cx="300" cy="280" r="34" fill="#071b11" stroke="#3ee08f" stroke-width="4"/>
+      <path d="M300 256 L321 268 L321 292 L300 304 L279 292 L279 268 Z" fill="none" stroke="#3ee08f" stroke-width="3"/>
+     </g>
+     <text x="300" y="345" text-anchor="middle" style="font:600 18px Oswald;fill:#3ee08f">VICTOR VON DOOM</text>
+     <g class="orb drift" data-e="616" tabindex="0" role="button" aria-label="Earth-616" style="--dx:0px;--dy:22px"><circle cx="300" cy="80" r="62" fill="url(#e616)" stroke="#3cc8ff" stroke-width="2"/><text x="300" y="85" text-anchor="middle">Earth-616</text></g>
+     <g class="orb drift" data-e="828" tabindex="0" role="button" aria-label="Earth-828" style="--dx:18px;--dy:-14px;animation-delay:-3s"><circle cx="112" cy="420" r="62" fill="url(#e828)" stroke="#f6c343" stroke-width="2"/><text x="112" y="425" text-anchor="middle">Earth-828</text></g>
+     <g class="orb drift" data-e="10005" tabindex="0" role="button" aria-label="Earth-10005" style="--dx:-18px;--dy:-14px;animation-delay:-6s"><circle cx="488" cy="420" r="62" fill="url(#e105)" stroke="#9b6bff" stroke-width="2"/><text x="488" y="425" text-anchor="middle">Earth-10005</text></g>
+    </svg>
+    <div class="earthinfo" id="earthInfo" aria-live="polite"></div>
+   </div>
+
+   <div class="facts">
+    <div class="fact"><b>December 18, 2026</b><span>US release, directed by Anthony and Joe Russo</span></div>
+    <div class="fact"><b>Robert Downey Jr.</b><span>plays Victor von Doom (casting announced in July 2024)</span></div>
+    <div class="fact"><b>Three Earths</b><span>the Avengers, the Fantastic Four and the X-Men realities converge</span></div>
+   </div>
+
+   <h3 style="font-size:30px;margin-top:54px">How it all connects</h3>
+   <p class="lede" style="margin-bottom:0">Steve's choice, Loki's sacrifice, Doom's grief and the incursions, as post-release recaps describe the film. <span class="badge b-rep">Reported</span> means recaps agree; <span class="badge b-diff">Recaps differ</span> means the details vary between them.</p>
+   <p class="spnote">These six points spoil the film. Tap any of them, or the green button above, to reveal.</p>
+   <div class="reveals" id="reveals"></div>
+  </div>
+ </section>
+
+ <section id="map">
+  <div class="wrap">
+   <span class="tag" style="color:var(--gold)">Section 4</span>
+   <h2>The cause-and-effect map</h2>
+   <p class="lede">Every arrow is drawn by how sure we are of it.</p>
+   <div class="key">
+    <span><i style="border-color:var(--gold);box-shadow:0 0 6px var(--gold)"></i>Direct cause, shown on screen</span>
+    <span><i style="border-color:var(--purple);border-top-style:dashed"></i>Thematic link</span>
+    <span><i style="border-color:#8fa3c0;border-top-style:dotted;border-top-width:4px"></i>Unconfirmed theory</span>
+   </div>
+   <div class="flow" id="flow"></div>
+  </div>
+ </section>
+
+ <section id="philosophy">
+  <div class="wrap">
+   <span class="tag" style="color:var(--red)">Section 5</span>
+   <h2>The philosophy behind the Avengers</h2>
+   <p class="lede">Each team-up asks a harder moral question than the one before it.</p>
+   <div class="qs" id="qs"></div>
+
+  </div>
+ </section>
+
+ <section id="dilemma">
+  <div class="wrap">
+   <span class="tag" style="color:var(--gold)">Section 6 · The moral dilemma</span>
+   <h2>Doomsday is a lever trolley problem</h2>
+   <p class="lede">The trolley problem asks whether you would pull a lever to send a runaway trolley toward one person instead of five. Doomsday builds that exact machine out of worlds. Here is how each piece of the classic puzzle shows up in the film.</p>
+   <div class="map6" id="lever"></div>
+   <p class="spnote">The film-side details spoil Doomsday. Tap any of them, or the green button at the top, to reveal.</p>
+
+   <h3 style="font-size:34px;margin-top:70px">Two villains, two justifications</h3>
+   <p class="lede">Thanos and Doom both destroy on a cosmic scale, and both believe they are saving something. Follow each argument from its first premise to the act, then see where it breaks.</p>
+   <div class="args">
+    <div class="arg" style="--ac:var(--purple)"><h4>Thanos's argument<small>Infinity War, shown on screen</small></h4><ol id="argT"></ol><p class="verdict" id="verT"></p></div>
+    <div class="arg" style="--ac:var(--green)"><h4>Doom's argument<small>Doomsday, per post-release recaps</small></h4><ol id="argD"></ol><p class="verdict" id="verD"></p></div>
+   </div>
+   <div class="scroll" style="margin-top:26px"><table class="cmp stack" id="cmp"><thead><tr><th>The question</th><th>Thanos</th><th>Doctor Doom</th></tr></thead><tbody></tbody></table></div>
+   <h3 style="font-size:34px;margin-top:70px">Thanos vs. Doctor Doom: who they are</h3>
+   <div class="vs">
+    <div class="side t">
+     <h3><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#c6adff" stroke-width="3"><path d="M8 34 Q22 4 36 34"/></g><g fill="#c6adff"><circle cx="11" cy="28" r="3"/><circle cx="15" cy="19" r="3"/><circle cx="22" cy="14" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="33" cy="28" r="3"/><circle cx="22" cy="24" r="3"/></g></svg>Thanos</h3>
+     <dl id="thanos"></dl>
+    </div>
+    <div class="side d">
+     <h3><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L38 13 L38 31 L22 40 L6 31 L6 13 Z" fill="none" stroke="#3ee08f" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="#3ee08f"/></svg>Doctor Doom</h3>
+     <dl id="doom"></dl>
+    </div>
+   </div>
+   <div class="irony">The irony: the Avengers fought Thanos for killing innocents in the name of survival. In Doomsday, survival puts that same choice in their own hands.</div>
+
+   <div id="trolley-problem" style="scroll-margin-top:72px">
+   <h3 style="font-size:34px;margin-top:70px">Your turn at the lever: two Earths, sixteen billion lives</h3>
+   <p class="lede">Now strip the puzzle down. Two worlds are colliding, and each holds eight billion people. Pick an option.</p>
+   </div>
+   <div class="tro">
+    <svg id="trolley" viewBox="0 0 640 400" role="img" aria-label="Two Earths on converging tracks heading for a collision point, each with its own lever, and a faint third track curving away">
+     <defs>
+      <radialGradient id="tA" cx="35%" cy="35%"><stop offset="0" stop-color="#9fe2ff"/><stop offset=".6" stop-color="#1f6fd1"/><stop offset="1" stop-color="#0a1f4d"/></radialGradient>
+      <radialGradient id="tB" cx="35%" cy="35%"><stop offset="0" stop-color="#e5d2ff"/><stop offset=".6" stop-color="#7a3fe0"/><stop offset="1" stop-color="#26094f"/></radialGradient>
+      <radialGradient id="tX"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffb347"/><stop offset="1" stop-color="#ef3b3b" stop-opacity="0"/></radialGradient>
+     </defs>
+     <g stroke="#6b6590" stroke-width="3" fill="none">
+      <path d="M30 300 L320 300 L610 300"/><path d="M30 312 L320 312 L610 312"/>
+     </g>
+     <g stroke="#3a3556" stroke-width="3">
+      <path d="M50 296 v20 M90 296 v20 M130 296 v20 M170 296 v20 M210 296 v20 M250 296 v20 M290 296 v20 M350 296 v20 M390 296 v20 M430 296 v20 M470 296 v20 M510 296 v20 M550 296 v20 M590 296 v20"/>
+     </g>
+     <g class="alt"><path d="M200 300 C240 140 400 140 440 300" fill="none" stroke="#3ee08f" stroke-width="3" stroke-dasharray="8 8"/><text x="320" y="128" text-anchor="middle" style="fill:#3ee08f">Find another way?</text></g>
+     <circle class="boom" cx="320" cy="270" r="90" fill="url(#tX)"/>
+     <g class="e eA"><circle cx="150" cy="250" r="44" fill="url(#tA)"/><text x="150" y="214" text-anchor="middle" dy="-20">Your Earth</text><text x="150" y="256" text-anchor="middle">8 billion</text></g>
+     <g class="e eB"><circle cx="490" cy="250" r="44" fill="url(#tB)"/><text x="490" y="214" text-anchor="middle" dy="-20">Their Earth</text><text x="490" y="256" text-anchor="middle">8 billion</text></g>
+     <g stroke="#f6c343" stroke-width="5" stroke-linecap="round"><path d="M90 360 L110 330"/><path d="M550 360 L530 330"/></g>
+     <g fill="#f6c343"><circle cx="110" cy="330" r="7"/><circle cx="530" cy="330" r="7"/><rect x="76" y="358" width="30" height="8" rx="3"/><rect x="534" y="358" width="30" height="8" rx="3"/></g>
+     <text x="92" y="388" text-anchor="middle" style="fill:#f6c343;font-size:13px">Your lever</text>
+     <text x="548" y="388" text-anchor="middle" style="fill:#f6c343;font-size:13px">Their lever</text>
+     <text x="320" y="345" text-anchor="middle" style="fill:#ef3b3b;font-size:13px">Collision point</text>
+    </svg>
+    <div class="opts" id="opts"></div>
+   </div>
+
+   <div class="quote">“You are not an impartial observer standing beside the lever. You and everyone you love are tied to one of the tracks. And both sides have access to the lever.”</div>
+
+   <div class="ethics" id="ethics"></div>
+
+   <div class="thor rise">
+    <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><defs><filter id="g4"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#g4)" fill="none" stroke="#3cc8ff" stroke-width="4" stroke-linejoin="round"><path d="M62 6 L38 54 L56 54 L42 104 L76 44 L58 44 L72 6 Z"/></g></svg>
+    <div>
+     <h3>Why Thor's stance breaks the dilemma</h3>
+     <p>The trolley problem only works if you accept its rules: the options on the card are the only options. Thor refuses that premise. In the film he urges every team to stop fighting each other and save all the worlds together <span class="badge b-rep">Reported</span>. Recaps don't describe a scene where he rejects a specific sacrifice in those words, so treat the word “refusal” as our reading of his stance <span class="badge b-th">Interpretation</span>.</p>
+     <p>Refusing the premise is its own moral position. It says a hero's job is to look for the fourth track, even when the math says it isn't there. Reed Richards' plan to push the worlds apart with giant cannons is the heroes' version of that fourth track <span class="badge b-rep">Reported</span>.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="finale">
+  <div class="wrap">
+   <p><span class="a">Thanos presented the moral dilemma.</span><br><span class="b">Doom forces the heroes to live it.</span></p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>A fan-made explainer by <a href="https://princellama.com">Prince Llama</a>. Not affiliated with or endorsed by Marvel Studios or Disney. Film and series titles belong to their owners. All artwork on this page is original.</p>
+  <p>Doomsday plot points follow post-release recaps from Game Rant, ComicBookMovie, Screen Rant, Slashfilm and Digital Trends (December 17 to 20, 2026). Nothing here goes beyond Avengers: Doomsday.</p>
+ </div>
+</footer>
+
+<script>
+{
+const C={red:'#ef3b3b',gold:'#f6c343',purple:'#9b6bff',blue:'#3cc8ff',green:'#3ee08f'};
+
+/* original motif art for each card */
+const M={
+ cube:c=>`<g fill="none" stroke="${c}" stroke-width="3"><path d="M95 30 L150 60 L150 120 L95 150 L40 120 L40 60 Z"/><path d="M40 60 L95 90 L150 60 M95 90 V150"/></g><circle cx="95" cy="90" r="22" fill="${c}" opacity=".35"/>`,
+ ring:c=>`<g fill="none" stroke="${c}" stroke-width="3"><circle cx="95" cy="95" r="60"/><circle cx="95" cy="95" r="38" stroke-dasharray="10 6"/><path d="M95 20 v30 M95 140 v30 M20 95 h30 M140 95 h30"/></g><circle cx="95" cy="95" r="12" fill="${c}"/>`,
+ split:c=>`<g fill="none" stroke-width="4"><path d="M90 30 A65 65 0 0 0 90 160" stroke="${c}"/><path d="M100 30 A65 65 0 0 1 100 160" stroke="#fff" opacity=".6"/><path d="M90 60 A35 35 0 0 0 90 130" stroke="${c}"/><path d="M100 60 A35 35 0 0 1 100 130" stroke="#fff" opacity=".6"/></g>`,
+ stones:c=>`<path d="M30 140 Q95 0 160 140" fill="none" stroke="${c}" stroke-width="3"/>`+['#3cc8ff','#ef3b3b','#9b6bff','#f6c343','#3ee08f','#ff8a3d'].map((s,i)=>{const a=Math.PI*(0.15+i*0.14);return `<circle cx="${95-75*Math.cos(a)}" cy="${150-110*Math.sin(a)}" r="10" fill="${s}"/>`}).join(''),
+ loop:c=>`<g fill="none" stroke="${c}" stroke-width="3"><path d="M40 60 L150 60 L40 140 L150 140 Z"/><ellipse cx="95" cy="100" rx="78" ry="78" stroke-dasharray="4 8"/></g><circle cx="95" cy="100" r="9" fill="${c}"/>`,
+ tree:c=>`<g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M95 170 V100 M95 100 C95 70 50 70 45 30 M95 100 C95 60 140 70 150 25 M95 120 C80 100 30 110 20 80 M95 120 C110 100 160 110 172 82 M95 80 V20"/></g><circle cx="95" cy="100" r="8" fill="${c}"/>`,
+ web:c=>`<g fill="none" stroke="${c}" stroke-width="2.2">${[25,45,65].map(r=>`<circle cx="95" cy="95" r="${r}" stroke-dasharray="${r/3} 4"/>`).join('')}<path d="M95 20 V170 M20 95 H170 M42 42 L148 148 M148 42 L42 148"/></g>`,
+ eye:c=>`<g fill="none" stroke="${c}" stroke-width="3"><path d="M20 95 Q95 25 170 95 Q95 165 20 95 Z"/><circle cx="95" cy="95" r="30"/></g><circle cx="95" cy="95" r="12" fill="${c}"/><g stroke="#fff" opacity=".5"><circle cx="95" cy="95" r="70" fill="none" stroke-dasharray="2 9" stroke-width="3"/></g>`,
+ star:c=>`<g fill="none" stroke="${c}" stroke-width="3"><path d="M95 25 L111 75 L165 75 L121 106 L137 158 L95 126 L53 158 L69 106 L25 75 L79 75 Z"/></g><circle cx="95" cy="95" r="70" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/>`,
+ claws:c=>`<g stroke="${c}" stroke-width="7" stroke-linecap="round"><path d="M55 160 L95 30 M80 165 L120 35 M105 170 L145 40"/></g><circle cx="140" cy="140" r="30" fill="#ef3b3b" opacity=".4"/>`,
+ wings:c=>`<g fill="none" stroke="${c}" stroke-width="3"><circle cx="95" cy="95" r="26"/><path d="M95 95 m-26 0 C60 60 30 70 15 55 C40 95 55 105 69 105 M121 95 C130 60 160 70 175 55 C150 95 135 105 121 105"/></g><circle cx="95" cy="95" r="10" fill="${c}"/>`,
+ aster:c=>`<g stroke="${c}" stroke-width="10" stroke-linecap="round"><path d="M95 40 V150 M47 67 L143 123 M143 67 L47 123"/></g>`,
+ four:c=>`<g fill="none" stroke="${c}" stroke-width="2.5"><ellipse cx="95" cy="95" rx="72" ry="28"/><ellipse cx="95" cy="95" rx="72" ry="28" transform="rotate(60 95 95)"/><ellipse cx="95" cy="95" rx="72" ry="28" transform="rotate(120 95 95)"/></g>`+[[23,95],[167,95],[59,33],[131,157]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`).join('')+`<circle cx="95" cy="95" r="12" fill="#fff"/>`
+};
+const art=(m,c,bg)=>`<div class="art" style="background:${bg}"><svg viewBox="0 0 190 190" aria-hidden="true">${M[m](c)}</svg>`;
+
+const films1=[
+ {t:'The Avengers',y:'2012',m:'cube',c:C.blue,bg:'linear-gradient(135deg,#0d2a55,#081226 70%)',hook:'Loki invades Earth with the Tesseract, and six heroes become a team.',
+  sum:'Loki comes through the Tesseract with a scepter and an alien army supplied by Thanos. Nick Fury pulls together Iron Man, Captain America, Thor, Hulk, Black Widow and Hawkeye. They break the invasion in the Battle of New York, and a final scene reveals Thanos was behind it.',
+  ev:['Thanos supplies Loki with an army and a powerful scepter.','Loki invades Earth using the Tesseract.','The original six Avengers unite.','The Infinity Stones are introduced, and Thanos is set up as the major threat.'],
+  road:'The Tesseract and this 2012 Loki return in Endgame. When that Loki escapes, Branch A begins.'},
+ {t:'Avengers: Age of Ultron',y:'2015',m:'ring',c:C.red,bg:'linear-gradient(135deg,#4a0d12,#16070a 70%)',hook:'Tony builds a protector, and it decides humanity is the threat.',
+  sum:'Haunted by New York, Tony Stark and Bruce Banner use the scepter\'s gem to build Ultron, a peacekeeping intelligence. Ultron concludes that humanity itself is the danger. The Avengers stop him, but only after the city of Sokovia is lifted into the sky and destroyed.',
+  ev:['Tony Stark creates Ultron to protect humanity.','Ultron decides that humanity itself is the threat.','Vision is created with the Mind Stone.','Wanda Maximoff joins the Avengers.','Sokovia\'s destruction starts the split in the team.'],
+  road:'Ultron\'s logic, saving people by controlling them, is the same shape as Doom\'s plan to remake reality his way.'},
+ {t:'Captain America: Civil War',y:'2016',m:'split',c:C.blue,bg:'linear-gradient(135deg,#102a4a,#2a0c10 80%)',hook:'Oversight or freedom? The Avengers fight each other.',
+  sum:'After Sokovia, the world demands control through the Sokovia Accords. Tony signs; Steve refuses. Baron Zemo turns the disagreement into a personal war, and the team breaks apart with Steve\'s side on the run.',
+  ev:['Tony Stark and Steve Rogers disagree over government oversight.','The Avengers become divided.','The divided team is left exposed when Thanos arrives.'],
+  road:'Doomsday opens with rival teams again: Avengers, New Avengers, Fantastic Four and X-Men must decide whether to trust each other.'},
+ {t:'Avengers: Infinity War',y:'2018',m:'stones',c:C.purple,bg:'linear-gradient(135deg,#2a1150,#0c0718 70%)',hook:'Thanos collects all six stones and snaps half of life away.',
+  sum:'Thanos hunts the six Infinity Stones across the galaxy. He believes a universe with too many people will destroy itself, so he sees killing half of all life as mercy. The scattered Avengers can\'t stop him, and he snaps.',
+  ev:['Thanos collects all six Infinity Stones.','He wipes out half of all life, believing it will save civilization.','His victory forces the Avengers toward time travel.'],
+  road:'Thanos treats survival as a numbers problem. Doomsday hands the heroes that same math.'}
+];
+const endgame={t:'Avengers: Endgame',y:'2019',m:'loop',c:C.gold,bg:'radial-gradient(circle at 75% 30%,#5a3c05,#140d02 70%)',hook:'A time heist, a final sacrifice, and two journeys that split the timeline.',
+ sum:'Five years after the snap, the survivors travel through the Quantum Realm to borrow the stones from the past. They bring everyone back, and Tony Stark gives his life to defeat Thanos. Two loose ends from that heist shape everything after it.',
+ ev:['The Avengers use the Quantum Realm to travel through time.','Tony Stark sacrifices himself to defeat Thanos.','A variant of Loki from 2012 escapes with the Tesseract.','Steve Rogers returns to the past to live with Peggy Carter, then passes the shield to Sam Wilson.'],
+ road:'This is where the timeline forks. Loki\'s escape opens Branch A. Steve\'s choice opens Branch B, and Doomsday reveals what that choice cost.'};
+
+const lanes=[
+ {h:'Branch A · Loki and the TVA',s:'Variants, branches and the guardian of the multiverse',c:C.blue,f:[
+  {t:'Loki, Seasons 1 and 2',y:'2021–23',m:'tree',c:C.blue,bg:'linear-gradient(135deg,#0b3a3a,#071618 70%)',hook:'The escaped Loki learns the truth about time and becomes its keeper.',
+   sum:'The Time Variance Authority arrests the escaped Loki for breaking the Sacred Timeline, the one approved path of history. He meets Sylvie, another Loki, and they reach He Who Remains at the end of time. After Sylvie kills him, time branches out of control. In Season 2 Loki gives up everything to hold the branches together himself.',
+   ev:['Introduces the TVA, variants and branching timelines.','Explains the Sacred Timeline.','Loki becomes the living guardian who sustains the multiverse.'],
+   road:'<span class="sp">Recaps report that Loki is found dead and the power he was holding is taken. Losing him is what lets the multiverse collapse.</span>'},
+  {t:'Deadpool & Wolverine',y:'2024',m:'claws',c:C.gold,bg:'linear-gradient(135deg,#4a1010,#2a1f05 80%)',hook:'The TVA tries to erase the X-Men\'s world. Two misfits save it.',
+   sum:'A TVA agent plans to speed up the death of Deadpool\'s universe, Earth-10005, the world of the earlier X-Men films. Deadpool recruits a Wolverine variant, they survive the Void where erased things go, and they save their world.',
+   ev:['Connects the X-Men universe to the TVA.','Shows how alternate timelines become unstable and are destroyed.'],
+   road:'Earth-10005 survives, and it becomes one of Doomsday\'s three Earths.'}
+ ]},
+ {h:'The breaches',s:'The walls between worlds start to crack',c:C.purple,f:[
+  {t:'Spider-Man: No Way Home',y:'2021',m:'web',c:C.red,bg:'linear-gradient(135deg,#4a0d1a,#0d1a3a 80%)',hook:'One spell lets other universes leak in.',
+   sum:'Peter Parker asks Doctor Strange to make the world forget he is Spider-Man. The spell goes wrong and pulls in villains and two other Spider-Men from other realities. Fixing it costs Peter everyone\'s memory of him.',
+   ev:['Doctor Strange\'s spell breaches the boundaries between universes.','Alternate versions of Spider-Man enter the MCU.','Shows the dangers of multiversal interference.'],
+   road:'Proof that the walls between worlds can break, and that patching them has a price.'},
+  {t:'Doctor Strange in the Multiverse of Madness',y:'2022',m:'eye',c:C.purple,bg:'linear-gradient(135deg,#2a0b4a,#0a0614 70%)',hook:'The word “incursion” enters the story.',
+   sum:'Strange protects America Chavez, who can travel between universes, from a grieving Wanda wielding the Darkhold. On another Earth he learns about incursions: when two universes collide, one or both are destroyed. He also sees what chaos magic can do.',
+   ev:['Introduces incursions.','Explains how interference between universes can destroy them.','Shows the power of chaos magic.'],
+   road:'Doomsday is built on incursions. This film defines them.'},
+  {t:'The Marvels',y:'2023',m:'star',c:C.gold,bg:'linear-gradient(135deg,#3a2a05,#1a0d33 80%)',hook:'Monica Rambeau closes a rift and wakes up in another universe.',
+   sum:'Carol Danvers, Monica Rambeau and Kamala Khan keep swapping places when they use their powers. To seal a tear in space, Monica stays behind and ends up in an alternate reality, where she meets an X-Men character.',
+   ev:['Monica Rambeau becomes stranded in an alternate universe.','Sets up a connection to the X-Men.'],
+   road:'The first bridge from the main heroes toward an X-Men world.'}
+ ]},
+ {h:'Branch B · Legacy and Earth-828',s:'Steve\'s shield passes on, and new worlds appear',c:C.red,f:[
+  {t:'Captain America: Brave New World',y:'2025',m:'wings',c:C.red,bg:'linear-gradient(135deg,#3a0d0d,#0d1a3a 80%)',hook:'Sam Wilson carries the shield Steve gave him.',
+   sum:'Sam Wilson, now Captain America, is caught in a plot around President Thaddeus Ross and a new metal discovered on Celestial Island. He proves himself as Cap and decides the world needs the Avengers again.',
+   ev:['Sam Wilson carries on Captain America\'s legacy.','Sets up the next generation of heroes.'],
+   road:'Steve\'s Branch B choice left a successor. Sam leads the heroes into the crisis.'},
+  {t:'Thunderbolts*',y:'2025',m:'aster',c:C.gold,bg:'linear-gradient(135deg,#2a2a2a,#0a0a0a 70%)',hook:'A team of misfits ends up called the New Avengers.',
+   sum:'Yelena Belova, Bucky Barnes, Red Guardian, Ghost and John Walker are set up to die, and instead save New York from Bob, a man with terrifying power. Valentina de Fontaine presents them to the world as the New Avengers.',
+   ev:['Introduces the New Avengers.','Sets up competing superhero teams and leadership.'],
+   road:'Two teams now claim the Avengers name. <span class="sp">Recaps report that Bob losing control is part of the final collision.</span>'},
+  {t:'The Fantastic Four: First Steps',y:'2025',m:'four',c:C.blue,bg:'linear-gradient(135deg,#0d2a4a,#3a2a05 90%)',hook:'A retro-future world, Earth-828, and its first family.',
+   sum:'On Earth-828, a 1960s-style world of the future, Reed Richards, Sue Storm, Johnny Storm and Ben Grimm face Galactus, who wants to devour their planet and their newborn son. A final scene hints at Doom.',
+   ev:['Introduces Earth-828, the Fantastic Four\'s universe.','Establishes Reed Richards and his scientific genius.','Adds another major civilization at risk from multiversal events.'],
+   road:'Earth-828 is the second of Doomsday\'s three Earths. <span class="sp">Recaps report it is also where Steve and Peggy ended up.</span>'}
+ ]}
+];
+
+const card=(f,i)=>`<article class="film" style="--glow:${f.c}55">${art(f.m,f.c,f.bg)}<span class="y">${f.y}</span></div><div class="fb"><h3>${f.t}</h3><p class="hook">${f.hook}</p><button class="more-btn" type="button" aria-expanded="false">Plot, events and links <svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5 L7 10 L12 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="more"><div><div class="in"><h4>Plot</h4><p style="color:var(--ink2);font-size:15px;margin:0">${f.sum}</p><h4>Key events</h4><ul>${f.ev.map(e=>`<li>${e}</li>`).join('')}</ul><div class="road"><b>Road to Doomsday:</b> ${f.road}</div></div></div></div></div></article>`;
+
+document.getElementById('saga1').innerHTML=films1.map(f=>`<div class="row rise"><span class="dot" style="border-color:${f.c};box-shadow:0 0 16px ${f.c}"></span>${card(f)}<div class="when">${f.y}</div></div>`).join('');
+document.getElementById('endgameCard').innerHTML=card(endgame);
+document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane" style="--lc:${l.c}"><h3>${l.h}<small>${l.s}</small></h3>${l.f.map(f=>`<div class="rise">${card(f)}</div>`).join('')}</div>`).join('');
+
+/* Earth info */
+const earths={
+ '616':{n:'Earth-616',s:'The Avengers · the main MCU reality',c:C.blue,p:'Home of every film in this timeline. Sam Wilson\'s Avengers, the New Avengers, Thor and the surviving heroes stand here.',x:'<span class="sp">Recaps report it is destroyed in the final collision with Earth-828.</span>'},
+ '828':{n:'Earth-828',s:'The Fantastic Four · from First Steps',c:C.gold,p:'A retro-future world of science and hope. Reed Richards brings the plan to save all three worlds.',x:'<span class="sp">Recaps report that Steve Rogers and Peggy Carter were living here, and that Doom comes from here too.</span>'},
+ '10005':{n:'Earth-10005',s:'The X-Men · from Deadpool & Wolverine',c:C.purple,p:'The world of the earlier X-Men films, saved from erasure by the TVA. Professor X, Magneto and the X-Men are already scarred by an incursion.',x:'<span class="sp">Recaps report that Doom turns a planetary cannon on it and destroys it.</span>'}
+};
+const info=document.getElementById('earthInfo');
+const showEarth=k=>{const e=earths[k];info.innerHTML=`<h3 style="color:${e.c}">${e.n}</h3><p class="sub">${e.s}</p><p>${e.p}</p><p style="color:var(--ink2)">${e.x}</p>`;document.querySelectorAll('.orb').forEach(o=>o.classList.toggle('on',o.dataset.e===k));bindSp(info)};
+document.querySelectorAll('.orb').forEach(o=>{o.addEventListener('click',()=>showEarth(o.dataset.e));o.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showEarth(o.dataset.e)}})});
+showEarth('616');
+
+/* Doomsday reveals */
+const rev=[
+ {h:'The multiverse is dying',b:'b-rep',p:'Incursions have destroyed most realities. Earth-616, Earth-828 and Earth-10005 are left, and they are pulling toward each other.'},
+ {h:'Steve\'s choice had a victim',b:'b-diff',p:'Steve and Peggy were living on Earth-828. The energy of their arrival overwhelmed an experiment of Victor\'s and killed his wife and son. Recaps differ on whether Steve chose that world or was hidden there from the TVA.'},
+ {h:'Grief makes Victor into Doom',b:'b-rep',p:'Doom causes the incursions on purpose. He wants to end the broken multiverse and build one world in his own image.'},
+ {h:'Loki is gone',b:'b-rep',p:'Thor and Steve find that Loki, the guardian holding the branches together, has been killed and his power taken. Doom uses that power to forge his new world.'},
+ {h:'Reed\'s cannons fail',b:'b-rep',p:'The heroes build planetary cannons to push the worlds apart. Doom sabotages them and turns Earth-10005\'s cannon on its own planet. Ant-Man and most of the X-Men die.'},
+ {h:'The face behind the mask',b:'b-rep',p:'Thor, filled with the Odin Force, beats Doom and unmasks him: he has Tony Stark\'s face. Doom kills Thor. Earth-616 and Earth-828 collide, and Doom rules the patchwork Battleworld he forges from them, with Steve forced to fight in its arena.'}
+];
+const rb={'b-rep':'Reported','b-diff':'Recaps differ'};
+document.getElementById('reveals').innerHTML=rev.map(r=>`<div class="rv rise"><div><h4>${r.h}<span class="badge ${r.b}">${rb[r.b]}</span></h4><p class="sp">${r.p}</p></div></div>`).join('');
+
+/* flowchart */
+const ln=(k,t)=>`<div class="ln ${k}" aria-label="${k} link"><span>${t||''}</span></div>`;
+const nd=(t,s,cls)=>`<div class="node ${cls||''}">${t}${s?`<small>${s}</small>`:''}</div>`;
+const j=(paths)=>`<svg class="svgj" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
+document.getElementById('flow').innerHTML=
+ nd('Thanos invades Earth through Loki','The Avengers, 2012')+ln('direct','Loki\'s army forces the team together')+
+ nd('The Avengers assemble')+ln('direct','Tony\'s fear after New York')+
+ nd('Ultron and Sokovia','Age of Ultron, 2015')+ln('direct','The Sokovia Accords')+
+ nd('The Avengers become divided','Civil War, 2016')+ln('theme','Would a united team have won?')+
+ nd('Thanos wins','Infinity War, 2018')+ln('direct','Five years later')+
+ nd('The Avengers use time travel')+ln('direct')+
+ nd('Endgame creates two branches','2019','big')+
+ j(`<path d="M50 0 C50 40 25 30 25 70" stroke="${C.blue}" vector-effect="non-scaling-stroke"/><path d="M50 0 C50 40 75 30 75 70" stroke="${C.red}" vector-effect="non-scaling-stroke"/>`)+
+ `<div class="fork"><div><h4 style="color:${C.blue}">Branch A</h4>${nd('Loki escapes')+ln('direct')+nd('The TVA')+ln('direct')+nd('Branching timelines')+ln('direct')+nd('Loki sustains the multiverse')+ln('direct','<span class="sp">His death unravels it</span>')}</div>
+  <div><h4 style="color:${C.red}">Branch B</h4>${nd('Steve returns to the past')+ln('direct')+nd('Life with Peggy')+ln('direct','<span class="sp">Revealed in Doomsday</span>')+nd('Connection to Doom\'s story','<span class="sp">His arrival killed Doom\'s family</span>')+ln('direct')}</div></div>`+
+ `<div class="inheads">Other multiverse storylines feed in</div>`+
+ `<div class="strands">${[
+   ['Doctor Strange and incursions','theme'],
+   ['The X-Men universe','direct'],
+   ['The Fantastic Four universe','direct'],
+   ['The New Avengers','direct']
+  ].map(([t,k])=>`<div class="strand">${nd(t)}${ln(k)}</div>`).join('')}</div>`+
+ `<div class="inheads">Unconfirmed: did Strange's own incursion, teased after Multiverse of Madness, help start the collapse?</div>`+ln('theory','Theory, not confirmed')+
+ nd('Avengers: Doomsday','All branches converge · 2026','final');
+
+/* philosophy */
+const qs=[['The Avengers','Is freedom worth fighting for?',C.blue],['Age of Ultron','Can protecting humanity justify controlling it?',C.red],['Civil War','Who has the authority to decide what is right?',C.blue],['Infinity War','Can mass sacrifice be justified for the greater good?',C.purple],['Endgame','How far should we go to undo a tragedy?',C.gold],['Doomsday','Does our right to exist justify destroying others?',C.green]];
+document.getElementById('qs').innerHTML=qs.map(([m,q,c])=>`<div class="q rise" style="--qc:${c}"><small>${m}</small><p>${q}</p></div>`).join('');
+const vs=(rows)=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+document.getElementById('thanos').innerHTML=vs([
+ ['Motivation','He watched his home world die from overpopulation and swore no other world would.'],
+ ['Philosophy','Balance through sacrifice. Kill half, at random, so the rest can thrive.'],
+ ['Power','A Titan\'s strength, then all six Infinity Stones in one gauntlet.'],
+ ['What he wants afterward','To rest and watch the sun rise on a grateful universe.']]);
+document.getElementById('doom').innerHTML=vs([
+ ['Motivation','<span class="sp">Grief. An accident tied to Steve\'s arrival on Earth-828 killed his wife and son.</span>'],
+ ['Philosophy','<span class="sp">The multiverse is broken. End it and build one world where he decides who lives and how.</span>'],
+ ['Power','<span class="sp">Genius, sorcery, an army of Sentinels, and the power taken from Loki.</span>'],
+ ['What he wants afterward','<span class="sp">To rule Battleworld as its god-emperor.</span>']]);
+
+/* lever mapping */
+const lever=[
+ ['The runaway trolley','The incursions',C.red,'Worlds collide, and everyone on both dies if nobody acts.','Doctor Strange learns about incursions in Multiverse of Madness. In Doomsday most of the multiverse is already gone.',0],
+ ['The tracks','Three Earths',C.blue,'Earth-616, Earth-828 and Earth-10005, each full of people who did nothing wrong.','Each Earth is someone\'s home, and someone\'s whole world of people they love.',0],
+ ['The lever','Reed\'s planetary cannons',C.gold,'A machine built to save the worlds can also be aimed at one of them.','Reed builds cannons to push the Earths apart. Doom turns Earth-10005\'s cannon on its own planet.',1],
+ ['Someone already pulled it','The X-Men\'s choice',C.purple,'Before the film\'s main story, the dilemma has already been answered once.','The X-Men destroyed an approaching Earth to save their own, and Magneto grieves for the lives lost.',1],
+ ['The fourth track','Push the worlds apart',C.green,'Refuse the forced choice and look for an option that saves everyone.','Reed\'s plan and Thor\'s call for every team to work together are the heroes\' attempt at it. Doom sabotages it.',1],
+ ['The twist','The man at the lever started the trolley',C.green,'In the classic puzzle nobody chose the danger. Here someone did.','Doom caused the incursions on purpose, then offers himself as the one who decides who survives them.',1]
+];
+document.getElementById('lever').innerHTML=lever.map(([k,h,c,a,f,sp])=>`<div class="lv rise" style="--lc:${c}"><div class="k">In the puzzle: ${k}</div><h4>${h}</h4><p class="arrow">${a}</p><p${sp?' class="sp"':''}>${f}</p></div>`).join('');
+
+/* justifications */
+const step=(b,t,sp)=>`<li><b>${b}</b>${sp?`<span class="sp">${t}</span>`:t}</li>`;
+document.getElementById('argT').innerHTML=[
+ step('Premise','Every world has limited resources, and he watched Titan collapse from too many people.'),
+ step('Conclusion','Kill half of all life, and the surviving half will thrive.'),
+ step('Why he calls it fair','The choice is random, so rich and poor, good and bad, all face the same odds.'),
+ step('The price he pays','He sacrifices Gamora for the Soul Stone and calls it what greatness costs.'),
+ step('The act','He snaps, and half of all life turns to dust.')].join('');
+document.getElementById('verT').innerHTML='<b>Where it breaks:</b> nobody consented, and critics point out that with all six stones he could have made more resources instead of fewer people.';
+document.getElementById('argD').innerHTML=[
+ step('Premise','The multiverse is broken. An accident tied to Steve\'s arrival on Earth-828 killed his wife and son.',1),
+ step('Conclusion','End the colliding worlds and forge one world that he controls, where nothing like that can happen again.',1),
+ step('Why he calls it saving','He chooses which heroes are worth keeping and gives them new lives and memories.',1),
+ step('The price he pays','None of his own. Recaps report he sacrifices Steve\'s son James to complete the collision, though they differ on the details.',1),
+ step('The act','Earth-616 and Earth-828 collide, and Doom rules the Battleworld he builds from them.',1)].join('');
+document.getElementById('verD').innerHTML='<b>Where it breaks:</b> <span class="sp">he caused the incursions he claims to solve, and he decides personally who deserves to live.</span>';
+const cmp=[
+ ['Who decides who lives?','Chance. He insists on a random half.','<span class="sp">Doom himself, by hand-picking who to keep.</span>'],
+ ['What ethic does he use?','Utilitarian math made impartial by randomness.','<span class="sp">Partiality dressed as rescue: the ends justify the means, as long as he holds the lever.</span>'],
+ ['Did he create the crisis?','No. He is answering a danger he believes is real.','<span class="sp">Yes. Recaps report he triggered the incursions on purpose.</span>'],
+ ['Who pays the price?','Half of everyone, and his adopted daughter Gamora.','<span class="sp">Whole worlds, and someone else\'s child.</span>'],
+ ['Was there another way?','Critics argue the stones could have created more resources.','<span class="sp">Reed\'s cannons could have pushed the worlds apart, until Doom sabotaged them.</span>'],
+ ['How does he see himself?','A reluctant savior who rests afterward.','<span class="sp">A god-emperor who rules the world he made.</span>']
+];
+document.querySelector('#cmp tbody').innerHTML=cmp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* trolley */
+const opts=[
+ {k:'none',t:'Do nothing',n:'16 billion perish',d:'Both Earths collide. Nobody pulled a lever, and everyone dies.'},
+ {k:'other',t:'Destroy the other Earth',n:'8 billion survive',d:'Your world lives because you ended theirs. They could have done the same to you.'},
+ {k:'self',t:'Sacrifice your own Earth',n:'8 billion survive',d:'Same number saved, but this time the people you love are the price.'},
+ {k:'alt',t:'Find an alternative',n:'Both might survive',d:'Push the worlds apart, rewrite the rules. It might fail, and while you try, the other side\'s hand is on its lever.'}
+];
+const ob=document.getElementById('opts'),tr=document.getElementById('trolley');
+ob.innerHTML=opts.map(o=>`<button class="opt" type="button" data-k="${o.k}" aria-pressed="false"><b>${o.t}</b><em>${o.n}</em><span>${o.d}</span></button>`).join('');
+ob.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;tr.setAttribute('class','');void tr.getBoundingClientRect();tr.setAttribute('class','s-'+b.dataset.k);ob.querySelectorAll('.opt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})});
+const eth=[
+ ['Utilitarianism',C.gold,'The right choice saves the most lives. Count the outcomes and act.','Picks a sacrifice: 8 billion beats 0. It doesn\'t care which Earth goes.'],
+ ['Deontological ethics',C.blue,'Some acts are wrong whatever the results. Killing a world on purpose treats its people as a means.','May refuse to pull the lever at all, even if everyone dies.'],
+ ['Self-preservation',C.red,'Protect yourself and your own people first. It\'s the most human instinct here.','Destroys the other Earth. But the other side reasons the same way.'],
+ ['Moral impartiality',C.purple,'No life counts more because it\'s yours or someone you love.','Must treat sacrificing your own Earth as just as acceptable as theirs.']
+];
+document.getElementById('ethics').innerHTML=eth.map(([h,c,p,k])=>`<div class="eth rise" style="--ec:${c}"><h4>${h}</h4><p>${p}</p><p class="pick">${k}</p></div>`).join('');
+
+/* expandable cards */
+document.addEventListener('click',e=>{const b=e.target.closest('.more-btn');if(!b)return;const f=b.closest('.film');const o=f.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+/* spoilers */
+const sb=document.getElementById('spBtn');
+const setSp=on=>{document.body.classList.toggle('reveal',on);sb.textContent=on?'Hide Doomsday spoilers':'Show Doomsday spoilers';sb.setAttribute('aria-pressed',on);try{localStorage.setItem('rtd-spoilers',on?'1':'0')}catch(_){}};
+sb.addEventListener('click',()=>setSp(!document.body.classList.contains('reveal')));
+function bindSp(root){root.querySelectorAll('.sp').forEach(s=>{if(s.dataset.b)return;s.dataset.b=1;s.title='Doomsday spoiler: tap to reveal';s.addEventListener('click',ev=>{if(!document.body.classList.contains('reveal')){ev.preventDefault();ev.stopPropagation();setSp(true)}})})}
+bindSp(document);
+try{if(localStorage.getItem('rtd-spoilers')==='1')setSp(true)}catch(_){}
+
+/* scroll reveal + nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav.top a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+const sio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>sio.observe(s));
+
+/* starfield */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let stars=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.3+.3)*d,p:Math.random()*6.28,s:Math.random()*.02+.005,c:Math.random()<.12?['#9b6bff','#3cc8ff','#f6c343'][Math.floor(Math.random()*3)]:'#ffffff'}))};
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const s of stars){s.p+=s.s;cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}if(!still)requestAnimationFrame(tick)};
+addEventListener('resize',()=>{size();if(still)tick()});size();tick();
+}
+</script>
+</body>
+</html>
