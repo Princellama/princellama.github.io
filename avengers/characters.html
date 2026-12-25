@@ -47,17 +47,17 @@ header h1 span{display:block;font-size:.36em;color:var(--gold);letter-spacing:.0
 .filmnote button{border:0;background:none;color:var(--gold);font-weight:600;text-decoration:underline;padding:4px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink2);margin:18px 0 10px}
 .legend span{display:flex;align-items:center;gap:8px}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:rgba(15,13,28,.7)}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px}
+.scroll{overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);border:1px solid var(--line);border-radius:18px;background:rgba(15,13,28,.7);overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1100px;table-layout:fixed}
 th,td{padding:0;border-bottom:1px solid var(--line);text-align:center}
-thead th{position:sticky;top:0;background:#0f0d1c;z-index:3;padding:10px 4px;vertical-align:bottom}
-thead th button{border:0;background:none;padding:6px 4px;border-radius:10px;width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px}
+thead th{position:sticky;top:0;background:#120f22;z-index:3;padding:8px 3px;vertical-align:bottom;width:64px;box-shadow:0 1px 0 var(--line),0 8px 14px -8px rgba(0,0,0,.7)}
+thead th button{border:0;background:none;padding:6px 2px;border-radius:10px;width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
 thead th button:hover,thead th button.on{background:rgba(246,195,67,.14)}
-thead th b{font:600 13px/1.15 Inter;color:#fff}
-thead th small{font:600 12px Oswald;color:var(--ink3)}
+thead th b{font:600 12.5px/1.2 Inter;color:#fff;min-height:2.4em;display:flex;align-items:flex-end;justify-content:center;text-align:center;hyphens:manual}
+thead th small{font:600 12px Oswald;color:var(--ink3);white-space:nowrap}
 thead th.saga1 small{color:#c6adff}thead th.saga2 small{color:#8fdcff}thead th.dd small{color:var(--green)}
-th.name,td.name{position:sticky;left:0;z-index:2;background:#0f0d1c;text-align:left;width:230px;min-width:200px}
-thead th.name{z-index:4;font:600 13px Inter;color:var(--ink3);padding-left:16px}
+th.name,td.name{position:sticky;left:0;z-index:2;background:#0f0d1c;text-align:left;width:210px}
+thead th.name{z-index:5;font:600 13px Inter;color:var(--ink3);padding-left:16px;background:#120f22;width:210px}
 td.name button{border:0;background:none;text-align:left;width:100%;padding:10px 14px;min-height:52px;display:flex;align-items:center;gap:10px}
 td.name .sw{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--c)}
 td.name b{display:block;font-weight:600;font-size:15px;line-height:1.2}
@@ -65,7 +65,7 @@ td.name small{display:block;color:var(--ink3);font-size:13px;line-height:1.2}
 tbody tr{transition:background .15s}
 tbody tr:hover td,tbody tr.sel td{background:rgba(155,107,255,.10)}
 tbody tr:hover td.name,tbody tr.sel td.name{background:#1b1631}
-td.c{width:58px}
+td.c{width:64px}
 td.dd{background:rgba(62,224,143,.04)}
 .dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .dot.v{background:none;border:2px solid var(--c);box-shadow:none}
@@ -94,7 +94,7 @@ td.c.hl{background:rgba(246,195,67,.07)}
 .drawer li{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
 .drawer li.k{border-color:var(--gold);color:var(--gold)}
 .drawer li.v{border-style:dashed}
-@media(max-width:700px){.bar{top:61px}th.name,td.name{width:150px;min-width:150px}td.name button{padding:8px 10px}td.name b{font-size:14px}.drawer{top:auto;width:100%;max-height:82vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}.drawer.on{transform:none}}
+@media(max-width:700px){.bar{top:61px}.scroll{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}table{min-width:1050px}th.name,td.name,thead th.name{width:150px}td.name button{padding:8px 10px}td.name b{font-size:14px}.drawer{top:auto;width:100%;max-height:82vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}.drawer.on{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -130,6 +130,7 @@ td.c.hl{background:rgba(246,195,67,.07)}
   <span><i class="dot k" style="--c:var(--gold)"></i>Their most important moment</span>
   <span><i class="dot v" style="--c:#c3bedc"></i>A variant from another universe</span>
   <span style="color:var(--green)">Doomsday column follows the announced cast and post-release recaps</span>
+  <span>The film row stays in view as you scroll the table</span>
  </div>
  <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
  <p class="foot">A fan-made guide by <a href="https://princellama.com">Prince Llama</a>, not affiliated with Marvel Studios or Disney. It covers the 14 productions on the Road to Doomsday timeline only, so appearances in other films and series are left out. Doomsday roles follow post-release recaps from December 2026 and sit behind the spoiler blur. Nothing here goes beyond Avengers: Doomsday.</p>
@@ -144,9 +145,9 @@ td.c.hl{background:rgba(246,195,67,.07)}
 <script>
 {
 const films=[
- ['a','The Avengers','2012',1],['u','Age of Ultron','2015',1],['c','Civil War','2016',1],['i','Infinity War','2018',1],['e','Endgame','2019',1],
- ['l','Loki S1–2','2021–23',2],['n','No Way Home','2021',2],['m','Multiverse of Madness','2022',2],['v','The Marvels','2023',2],['w','Deadpool & Wolverine','2024',2],
- ['b','Brave New World','2025',2],['t','Thunderbolts*','2025',2],['f','First Steps','2025',2],['d','Doomsday','2026',3]
+ ['a','The Avengers','2012',1,'Avengers'],['u','Age of Ultron','2015',1,'Ultron'],['c','Civil War','2016',1,'Civil War'],['i','Infinity War','2018',1,'Infinity War'],['e','Endgame','2019',1,'Endgame'],
+ ['l','Loki S1–2','2021–23',2,'Loki'],['n','No Way Home','2021',2,'No Way Home'],['m','Multiverse of Madness','2022',2,'Multiverse'],['v','The Marvels','2023',2,'Marvels'],['w','Deadpool & Wolverine','2024',2,'Deadpool'],
+ ['b','Brave New World','2025',2,'Brave New World'],['t','Thunderbolts*','2025',2,'Thunder&shy;bolts*'],['f','First Steps','2025',2,'First Steps'],['d','Doomsday','2026',3,'Doomsday']
 ];
 const F=Object.fromEntries(films.map(f=>[f[0],f]));
 const teams={
@@ -218,7 +219,7 @@ const P=[
 ];
 const tb=document.querySelector('#mx tbody'),th=document.querySelector('#mx thead');
 let team='all',film='',q='';
-th.innerHTML='<tr><th class="name" scope="col">Character</th>'+films.map(f=>`<th scope="col" class="saga${f[3]}${f[3]==3?' dd':''}"><button type="button" data-f="${f[0]}" aria-pressed="false" title="Show only ${f[1]}'s cast"><b>${f[1]}</b><small>${f[2]}</small></button></th>`).join('')+'</tr>';
+th.innerHTML='<tr><th class="name" scope="col">Character</th>'+films.map(f=>`<th scope="col" class="saga${f[3]}${f[3]==3?' dd':''}"><button type="button" data-f="${f[0]}" aria-pressed="false" title="${f[1]} (${f[2]}): tap to show only its cast"><b>${f[4]}</b><small>${f[2]}</small></button></th>`).join('')+'</tr>';
 const fb=document.getElementById('filters');
 fb.insertAdjacentHTML('beforeend',`<button class="chip on" data-t="all" type="button" style="--c:var(--gold)">Everyone</button>`+Object.entries(teams).map(([k,[n,c]])=>`<button class="chip" data-t="${k}" type="button" style="--c:${c}"><i></i>${n}</button>`).join('')+`<div class="filmnote" id="fnote" hidden></div>`);
 const sp=(t,s)=>s?`<span class="sp">${t}</span>`:t;
