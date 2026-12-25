@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character matrix: Road to Doomsday</title>
+<meta name="claude:search" content="A character matrix for the Avengers Road to Doomsday timeline: a grid of about fifty Marvel Cinematic Universe characters against fourteen films and series, from The Avengers (2012) to Avengers: Doomsday (2026). Visitors filter by team, search by name, tap a film column to see its cast, and open any character to read their role and the most important thing they do. Dark cosmic look with glowing dots, like a multiverse encyclopedia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060d;--panel:rgba(22,19,40,.85);--line:rgba(255,255,255,.12);--ink:#f2efff;--ink2:#c3bedc;--ink3:#8f89ad;--red:#ef3b3b;--gold:#f6c343;--purple:#9b6bff;--blue:#3cc8ff;--green:#3ee08f;--h:'Oswald','Arial Narrow',Impact,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(60vw 40vw at 10% 0,rgba(155,107,255,.16),transparent 70%),radial-gradient(50vw 40vw at 95% 30%,rgba(60,200,255,.10),transparent 70%),radial-gradient(60vw 50vw at 50% 100%,rgba(62,224,143,.10),transparent 70%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(7,6,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+nav.top a{flex:none;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+nav.top a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.top .home{font-family:var(--h);color:var(--gold);font-size:17px}
+#spBtn{flex:none;margin-left:auto;border:1px solid rgba(62,224,143,.5);background:rgba(62,224,143,.08);color:var(--green);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+body.reveal #spBtn{color:var(--ink3);border-color:var(--line);background:none}
+.sp{filter:blur(6px);user-select:none;cursor:pointer;transition:filter .4s}
+body.reveal .sp{filter:none;user-select:auto;cursor:auto}
+header{padding:56px 0 18px}
+header h1{font-size:clamp(40px,6.5vw,76px)}
+header h1 span{display:block;font-size:.36em;color:var(--gold);letter-spacing:.04em;margin-bottom:10px}
+.lede{color:var(--ink2);font-size:17px;max-width:70ch;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{font:600 26px var(--h);display:block}
+.stat span{font-size:13px;color:var(--ink3)}
+.bar{position:sticky;top:61px;z-index:10;background:rgba(7,6,13,.9);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 220px;max-width:320px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:8px 16px;font-size:16px}
+#q::placeholder{color:var(--ink3)}
+.chip{min-height:40px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:6px 14px;font-weight:600;font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip.on{color:#fff;border-color:var(--c,var(--gold));background:color-mix(in srgb,var(--c,var(--gold)) 18%,transparent)}
+.filmnote{width:100%;font-size:14px;color:var(--ink2)}
+.filmnote button{border:0;background:none;color:var(--gold);font-weight:600;text-decoration:underline;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink2);margin:18px 0 10px}
+.legend span{display:flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:rgba(15,13,28,.7)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px}
+th,td{padding:0;border-bottom:1px solid var(--line);text-align:center}
+thead th{position:sticky;top:0;background:#0f0d1c;z-index:3;padding:10px 4px;vertical-align:bottom}
+thead th button{border:0;background:none;padding:6px 4px;border-radius:10px;width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px}
+thead th button:hover,thead th button.on{background:rgba(246,195,67,.14)}
+thead th b{font:600 13px/1.15 Inter;color:#fff}
+thead th small{font:600 12px Oswald;color:var(--ink3)}
+thead th.saga1 small{color:#c6adff}thead th.saga2 small{color:#8fdcff}thead th.dd small{color:var(--green)}
+th.name,td.name{position:sticky;left:0;z-index:2;background:#0f0d1c;text-align:left;width:230px;min-width:200px}
+thead th.name{z-index:4;font:600 13px Inter;color:var(--ink3);padding-left:16px}
+td.name button{border:0;background:none;text-align:left;width:100%;padding:10px 14px;min-height:52px;display:flex;align-items:center;gap:10px}
+td.name .sw{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--c)}
+td.name b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+td.name small{display:block;color:var(--ink3);font-size:13px;line-height:1.2}
+tbody tr{transition:background .15s}
+tbody tr:hover td,tbody tr.sel td{background:rgba(155,107,255,.10)}
+tbody tr:hover td.name,tbody tr.sel td.name{background:#1b1631}
+td.c{width:58px}
+td.dd{background:rgba(62,224,143,.04)}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.dot.v{background:none;border:2px solid var(--c);box-shadow:none}
+.dot.k{width:22px;height:22px;display:inline-grid;place-items:center;box-shadow:0 0 14px var(--c)}
+.dot.k::after{content:"";width:8px;height:8px;border-radius:50%;background:#07060d}
+td.c.hl{background:rgba(246,195,67,.07)}
+.empty{padding:40px;text-align:center;color:var(--ink3)}
+.foot{color:var(--ink3);font-size:14px;margin:18px 0 60px;max-width:80ch}
+.foot a{color:var(--blue)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:41;background:#100d1f;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:22px 24px 40px;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+.drawer.on{transform:none}
+.drawer .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:22px;line-height:1}
+.drawer .team{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter;color:var(--c);margin-bottom:10px}
+.drawer .team i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.drawer h2{font-size:38px;padding-right:44px}
+.drawer .alias{color:var(--ink3);margin:4px 0 16px}
+.drawer h3{font:600 13px Inter;color:var(--ink3);margin:18px 0 6px}
+.drawer .key{padding:14px 16px;border-radius:14px;background:rgba(246,195,67,.08);border:1px solid rgba(246,195,67,.35)}
+.drawer .key b{display:block;font:600 13px Inter;color:var(--gold);margin-bottom:4px}
+.drawer .ddn{padding:14px 16px;border-radius:14px;background:rgba(62,224,143,.07);border:1px solid rgba(62,224,143,.35);margin-top:12px}
+.drawer .ddn b{display:block;font:600 13px Inter;color:var(--green);margin-bottom:4px}
+.drawer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.drawer li{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
+.drawer li.k{border-color:var(--gold);color:var(--gold)}
+.drawer li.v{border-style:dashed}
+@media(max-width:700px){.bar{top:61px}th.name,td.name{width:150px;min-width:150px}td.name button{padding:8px 10px}td.name b{font-size:14px}.drawer{top:auto;width:100%;max-height:82vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}.drawer.on{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages">
+ <div class="wrap">
+  <a class="home" href="index.html">Road to Doomsday</a>
+  <a href="index.html#infinity">Timeline</a>
+  <a href="index.html#map">Cause and effect</a>
+  <a href="index.html#dilemma">Moral dilemma</a>
+  <a href="characters.html" aria-current="page" style="color:#fff;background:rgba(255,255,255,.08)">Character matrix</a>
+  <button id="spBtn" type="button" aria-pressed="false">Show Doomsday spoilers</button>
+ </div>
+</nav>
+
+<header>
+ <div class="wrap">
+  <h1><span>Road to Doomsday</span>The character matrix</h1>
+  <p class="lede">Who shows up where, and what they did that mattered most. Tap a character for their role in the story, or tap a film to see only its cast.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="wrap" id="filters">
+  <input id="q" type="search" placeholder="Search a name or hero" aria-label="Search characters">
+ </div>
+</div>
+
+<main class="wrap">
+ <div class="legend">
+  <span><i class="dot" style="--c:#c3bedc"></i>Appears</span>
+  <span><i class="dot k" style="--c:var(--gold)"></i>Their most important moment</span>
+  <span><i class="dot v" style="--c:#c3bedc"></i>A variant from another universe</span>
+  <span style="color:var(--green)">Doomsday column follows the announced cast and post-release recaps</span>
+ </div>
+ <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+ <p class="foot">A fan-made guide by <a href="https://princellama.com">Prince Llama</a>, not affiliated with Marvel Studios or Disney. It covers the 14 productions on the Road to Doomsday timeline only, so appearances in other films and series are left out. Doomsday roles follow post-release recaps from December 2026 and sit behind the spoiler blur. Nothing here goes beyond Avengers: Doomsday.</p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1">
+ <button class="x" id="dClose" type="button" aria-label="Close">×</button>
+ <div id="dBody"></div>
+</aside>
+
+<script>
+{
+const films=[
+ ['a','The Avengers','2012',1],['u','Age of Ultron','2015',1],['c','Civil War','2016',1],['i','Infinity War','2018',1],['e','Endgame','2019',1],
+ ['l','Loki S1–2','2021–23',2],['n','No Way Home','2021',2],['m','Multiverse of Madness','2022',2],['v','The Marvels','2023',2],['w','Deadpool & Wolverine','2024',2],
+ ['b','Brave New World','2025',2],['t','Thunderbolts*','2025',2],['f','First Steps','2025',2],['d','Doomsday','2026',3]
+];
+const F=Object.fromEntries(films.map(f=>[f[0],f]));
+const teams={
+ orig:['Original Avengers','#ef3b3b'],next:['Next generation','#3cc8ff'],vill:['Villains','#9b6bff'],
+ mv:['Multiverse and the TVA','#ff8a3d'],new:['New Avengers','#f6c343'],ff:['Fantastic Four · Earth-828','#5ab0ff'],xm:['X-Men · Earth-10005','#c6adff']
+};
+/* [name, alias, team, appears, key film, variant films, role, key action, doomsday note, key action is a spoiler] */
+const P=[
+ ['Tony Stark','Iron Man','orig','aucie','e','','The genius who builds Ultron, signs the Sokovia Accords and carries the guilt of both.','Snaps Thanos and his army out of existence, and gives his life to do it.',''],
+ ['Steve Rogers','Captain America','orig','aucied','e','','The team\'s moral center, who refuses oversight and finally lets himself have a life.','Goes back in time to live with Peggy Carter, which opens Branch B of the timeline.','He and Peggy were living on Earth-828. Recaps report their arrival is tied to the accident that killed Doom\'s family, and he ends up forced to fight in Doom\'s arena.'],
+ ['Thor','God of Thunder','orig','auied','i','','Asgard\'s king who loses nearly everything to Thanos and keeps fighting.','Lands Stormbreaker in Thanos\'s chest but not his head, and Thanos snaps anyway.','Filled with the Odin Force, he beats Doom and unmasks him, then Doom kills him.'],
+ ['Bruce Banner','Hulk','orig','auie','e','','Ultron\'s co-creator, who finally merges his mind with the Hulk\'s strength.','Wears the new gauntlet and snaps everyone back.',''],
+ ['Natasha Romanoff','Black Widow','orig','aucie','e','','The spy who holds the team together through the five years after the snap.','Gives her life on Vormir so the team can take the Soul Stone.',''],
+ ['Clint Barton','Hawkeye','orig','auce','e','','The family man of the team, who loses his family to the snap.','Becomes the first person sent back in time, then goes to Vormir with Natasha.',''],
+ ['Nick Fury','Director of S.H.I.E.L.D.','orig','auiev','a','','The recruiter who starts it all and keeps watching from the edges.','Pulls six heroes together to stop Loki\'s invasion.',''],
+ ['Peggy Carter','Steve\'s great love','orig','ed','e','m','The life Steve chooses when the fighting is done. Multiverse of Madness shows a variant, Captain Carter of Earth-838.','Shares the dance with Steve that ends Endgame.','Living with Steve on Earth-828 when the worlds begin to collide.'],
+
+ ['Wanda Maximoff','Scarlet Witch','next','uciemd','m','','Joins the team after Sokovia and becomes the most powerful user of chaos magic.','Hunts America Chavez across universes with the Darkhold, then brings down Mount Wundagore to destroy it.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Vision','Born from the Mind Stone','next','uci','i','','An artificial being who carries the Mind Stone in his forehead.','Asks Wanda to destroy the stone, and Thanos turns back time to take it.',''],
+ ['Sam Wilson','Captain America','next','uciebd','b','','Steve\'s chosen successor, who earns the shield.','Proves himself as Captain America and calls for the Avengers to come back.','Joins the heroes trying to save the three Earths.'],
+ ['Bucky Barnes','Winter Soldier','next','cietd','c','','Steve\'s oldest friend, later a member of the New Avengers.','The truth about his past as the Winter Soldier, including killing Tony\'s parents, breaks Tony and Steve apart.',''],
+ ['Peter Parker','Spider-Man','next','ciend','n','','The young hero Tony mentors, who ends up alone.','Asks Doctor Strange to make the world forget him, and the spell lets other universes in.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Stephen Strange','Doctor Strange','next','ienmd','i','','The Sorcerer Supreme who sees fourteen million futures and later cracks the multiverse.','Gives Thanos the Time Stone after seeing the one future where the heroes win.','One recap lists him among the heroes Doom collects.'],
+ ['Carol Danvers','Captain Marvel','next','evd','v','','The most powerful Avenger, who arrives in time for the final battle.','Helps seal a tear in space, which leaves Monica stranded in another universe.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Monica Rambeau','Photon','next','vd','v','','Carol\'s old family friend, now a hero who can see energy.','Stays behind to close the rift and wakes up in another universe, where she meets an X-Men character.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Kamala Khan','Ms. Marvel','next','v','v','','A teenage fan of Carol\'s who becomes her teammate.','Swaps places with Carol and Monica, then starts recruiting young heroes of her own.',''],
+ ['Scott Lang','Ant-Man','next','ced','e','','The ex-con hero who gets stuck in the Quantum Realm for five years.','Escapes the Quantum Realm and gives the team the idea for the time heist.','Dies destroying the cannon on Earth-828.'],
+ ['T\'Challa','Black Panther','next','cie','i','','The king of Wakanda.','Turns Wakanda into the battlefield where the heroes make their stand against Thanos\'s army.',''],
+ ['Shuri','Wakanda\'s scientist','next','ied','i','','T\'Challa\'s sister and Wakanda\'s top scientist.','Works to remove the Mind Stone from Vision without killing him.','Part of the announced cast.'],
+ ['Joaquin Torres','Falcon','next','bd','b','','Sam\'s partner, who takes up the Falcon wings.','Flies as the new Falcon at Sam\'s side.','Part of the announced cast.'],
+
+ ['Thanos','The Mad Titan','vill','auie','i','','The villain behind the whole Infinity Saga.','Collects all six Infinity Stones and wipes out half of all life.',''],
+ ['Loki','God of Mischief','vill','aield','l','','The first villain, who becomes the multiverse\'s protector.','Takes the throne at the end of time and holds every branch of time together.','Found dead with his power taken, which lets the multiverse collapse.'],
+ ['Ultron','The machine that turned','vill','u','u','','A peacekeeping program that decides humanity is the threat.','Lifts the city of Sokovia into the sky to wipe out humanity.',''],
+ ['Gamora','Thanos\'s adopted daughter','vill','ie','i','','The daughter Thanos claims to love.','Becomes the price Thanos pays for the Soul Stone on Vormir.',''],
+ ['Helmut Zemo','Baron Zemo','vill','c','c','','A Sokovian who lost his family in the Battle of Sokovia.','Turns the Accords dispute into a war by revealing the truth about Tony\'s parents.',''],
+ ['Thaddeus Ross','Red Hulk','vill','cieb','c','','The general turned secretary of state turned president.','Brings the Sokovia Accords to the Avengers, the start of their split.',''],
+ ['Victor von Doom','Doctor Doom','vill','fd','d','','A brilliant scientist and sorcerer, seen only in a final scene of First Steps before Doomsday.','Causes the incursions on purpose and forges Battleworld out of the last two Earths.','Recaps report his face is Tony Stark\'s, and that grief over his wife and son drives him.',1],
+ ['Galactus','Devourer of worlds','vill','f','f','','A cosmic being who feeds on planets.','Comes to devour Earth-828 and demands Sue and Reed\'s son.',''],
+
+ ['Sylvie','A Loki variant','mv','l','l','','A Loki who has spent her life running from the TVA.','Kills He Who Remains, which lets the timeline branch without limits.',''],
+ ['Mobius','TVA agent','mv','l','l','','The agent who befriends Loki.','Helps Loki uncover the truth about the TVA.',''],
+ ['He Who Remains','Keeper of the Sacred Timeline','mv','l','l','','The man at the end of time who keeps one timeline in order.','Warns that his death will unleash his variants on the multiverse.',''],
+ ['America Chavez','Universe traveler','mv','m','m','','A teenager who can punch holes between universes.','Her power is what Wanda wants, and it carries Strange across the multiverse.',''],
+ ['Peter Parker (Tobey Maguire)','Spider-Man of another world','mv','nd','n','','A veteran Spider-Man pulled into the MCU by the spell.','Helps the other Peters cure the villains instead of fighting them.','His world collides with the X-Men\'s at the start of the film and is destroyed.'],
+ ['Peter Parker (Andrew Garfield)','Spider-Man of another world','mv','n','n','','A Spider-Man still carrying the loss of Gwen Stacy.','Catches MJ when she falls, the save he once couldn\'t make.',''],
+ ['Deadpool','Wade Wilson','mv','wd','w','','A mercenary who wants his life to matter.','Fights the TVA to save his universe, Earth-10005.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Wolverine','A Logan variant','mv','wd','w','','The worst Wolverine of all, by his own account.','Becomes the hero his world needs and helps save Earth-10005.','One of the heroes Doom chooses to keep in his new world.'],
+ ['Paradox','TVA agent','mv','w','w','','A TVA manager who decides which worlds end early.','Plans to speed up the death of Earth-10005.',''],
+ ['Cassandra Nova','Ruler of the Void','mv','w','w','','Charles Xavier\'s twin, exiled to the Void.','Tries to use the TVA\'s weapon to destroy Deadpool\'s universe and more.',''],
+
+ ['Yelena Belova','Black Widow','new','td','t','','Natasha\'s sister, who leads a team of misfits.','Reaches Bob inside the Void and pulls him back.','Fights alongside the other heroes on Earth-10005.'],
+ ['Bob Reynolds','Sentry and the Void','new','td','t','','A man whose power can save the world or erase it.','His darkness becomes the Void, until Yelena reaches him.','Loses control of his power, part of what lets the final two Earths collide.'],
+ ['Red Guardian, John Walker and Ghost','Thunderbolts','new','td','t','','The rest of the team that ends up called the New Avengers.','Save New York together instead of dying as Valentina planned.','Part of the announced cast.'],
+ ['Valentina Allegra de Fontaine','CIA director','new','t','t','','The power broker who tried to bury the team.','Presents the team to the world as the New Avengers.',''],
+
+ ['Reed Richards','Mister Fantastic','ff','fd','d','m','The genius of Earth-828. Multiverse of Madness shows a variant on Earth-838\'s Illuminati.','Designs planetary cannons to push the three Earths apart.','Doom sabotages the cannons, and Reed\'s plan fails.',1],
+ ['Sue Storm','Invisible Woman','ff','fd','f','','The team\'s strongest member and a new mother.','Holds back Galactus and sends him away from Earth-828.','Recaps report Doom takes her and transforms her.'],
+ ['Johnny Storm','Human Torch','ff','fd','f','','Sue\'s brother, the team\'s hothead.','Decodes the Silver Surfer\'s signal and learns what Galactus is.','Part of the announced cast.'],
+ ['Ben Grimm','The Thing','ff','fd','f','','The team\'s heart and muscle.','Stands guard over Earth-828\'s people against Galactus.','Part of the announced cast.'],
+
+ ['Charles Xavier','Professor X','xm','d','d','m','The X-Men\'s leader. Multiverse of Madness shows a variant on Earth-838\'s Illuminati.','Killed by one of Doom\'s witches, which helps set off the final collision.','',1],
+ ['Magneto','Erik Lehnsherr','xm','d','d','','The X-Men\'s old rival, now fighting for his world.','Saves Earth-10005 at the start of the film, then guards the collision point.','He grieves for the trillions who died when the X-Men saved their world.',1],
+ ['Beast','Hank McCoy','xm','vd','v','','An X-Men scientist.','Meets Monica in her new universe, the first bridge to the X-Men.','Part of the announced cast.'],
+ ['Gambit','Remy LeBeau','xm','wd','w','','A forgotten hero left in the Void.','Fights beside Deadpool and Wolverine in the Void.','One recap lists him in the final stand.'],
+ ['Cyclops, Nightcrawler and Mystique','X-Men of Earth-10005','xm','d','d','','Core X-Men from the earlier X-Men films.','Die when Doom destroys Earth-10005.','',1],
+ ['Namor','King of Talokan','xm','d','d','','An undersea king who joins the fight.','Helps Sue sink one of the cannons, then guards the collision point.','',1],
+ ['Shang-Chi','Master of the Ten Rings','next','d','d','','A martial artist with the Ten Rings.','Guards the collision point with Magneto and Namor.','',1]
+];
+const tb=document.querySelector('#mx tbody'),th=document.querySelector('#mx thead');
+let team='all',film='',q='';
+th.innerHTML='<tr><th class="name" scope="col">Character</th>'+films.map(f=>`<th scope="col" class="saga${f[3]}${f[3]==3?' dd':''}"><button type="button" data-f="${f[0]}" aria-pressed="false" title="Show only ${f[1]}'s cast"><b>${f[1]}</b><small>${f[2]}</small></button></th>`).join('')+'</tr>';
+const fb=document.getElementById('filters');
+fb.insertAdjacentHTML('beforeend',`<button class="chip on" data-t="all" type="button" style="--c:var(--gold)">Everyone</button>`+Object.entries(teams).map(([k,[n,c]])=>`<button class="chip" data-t="${k}" type="button" style="--c:${c}"><i></i>${n}</button>`).join('')+`<div class="filmnote" id="fnote" hidden></div>`);
+const sp=(t,s)=>s?`<span class="sp">${t}</span>`:t;
+function render(){
+ const rows=P.map((p,i)=>[p,i]).filter(([p])=>(team==='all'||p[2]===team)&&(!film||p[3].includes(film)||p[5].includes(film))&&(!q||(p[0]+' '+p[1]).toLowerCase().includes(q)));
+ tb.innerHTML=rows.length?rows.map(([p,i])=>{const c=teams[p[2]][1];return `<tr data-i="${i}"><td class="name"><button type="button" aria-label="Open ${p[0]}"><span class="sw" style="--c:${c}"></span><span><b>${p[0]}</b><small>${p[1]}</small></span></button></td>`+films.map(f=>{const k=f[0];let d='';if(p[3].includes(k))d=`<i class="dot${p[4]===k?' k':''}" style="--c:${p[4]===k?'var(--gold)':c}"></i>`;else if(p[5].includes(k))d=`<i class="dot v" style="--c:${c}"></i>`;return `<td class="c${f[3]==3?' dd':''}${film===k?' hl':''}" title="${p[0]}: ${f[1]}">${d}</td>`}).join('')+'</tr>'}).join(''):`<tr><td class="empty" colspan="${films.length+1}">No characters match. Try another name or team.</td></tr>`;
+ const fn=document.getElementById('fnote');
+ if(film){fn.hidden=false;fn.innerHTML=`Showing ${rows.length} characters in <strong>${F[film][1]} (${F[film][2]})</strong>. <button type="button" id="clrF">Show every film</button>`}else fn.hidden=true;
+ th.querySelectorAll('button').forEach(b=>{const on=b.dataset.f===film;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+render();
+document.getElementById('stats').innerHTML=[[P.length,'characters'],[films.length,'films and series'],[P.filter(p=>p[3].includes('d')).length,'in Doomsday']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+fb.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){team=c.dataset.t;fb.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render();return}if(e.target.id==='clrF'){film='';render()}});
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;film=film===b.dataset.f?'':b.dataset.f;render()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+
+/* drawer */
+const dr=document.getElementById('drawer'),sc=document.getElementById('scrim'),db=document.getElementById('dBody');let last=null;
+function open(i){const p=P[i],[tn,c]=teams[p[2]];
+ db.innerHTML=`<div class="team" style="--c:${c}"><i></i>${tn}</div><h2 id="dName">${p[0]}</h2><p class="alias">${p[1]}</p><p>${p[6]}</p><div class="key"><b>Most important moment · ${F[p[4]][1]} (${F[p[4]][2]})</b>${sp(p[7],p[9])}</div>${p[8]?`<div class="ddn"><b>In Doomsday</b><span class="sp">${p[8]}</span></div>`:''}<h3>Appears in</h3><ul>${films.filter(f=>p[3].includes(f[0])||p[5].includes(f[0])).map(f=>`<li class="${p[4]===f[0]?'k':''}${p[5].includes(f[0])?' v':''}">${f[1]}${p[5].includes(f[0])?' (variant)':''}</li>`).join('')}</ul>`;
+ bindSp(db);dr.classList.add('on');sc.classList.add('on');tb.querySelectorAll('tr').forEach(r=>r.classList.toggle('sel',r.dataset.i==i));dr.focus()}
+function close(){dr.classList.remove('on');sc.classList.remove('on');tb.querySelectorAll('tr.sel').forEach(r=>r.classList.remove('sel'));last?.focus()}
+tb.addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;last=tr.querySelector('button');open(+tr.dataset.i)});
+document.getElementById('dClose').addEventListener('click',close);sc.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))close()});
+
+/* spoilers, shared with the timeline page */
+const sb=document.getElementById('spBtn');
+const setSp=on=>{document.body.classList.toggle('reveal',on);sb.textContent=on?'Hide Doomsday spoilers':'Show Doomsday spoilers';sb.setAttribute('aria-pressed',on);try{localStorage.setItem('rtd-spoilers',on?'1':'0')}catch(_){}};
+sb.addEventListener('click',()=>setSp(!document.body.classList.contains('reveal')));
+function bindSp(root){root.querySelectorAll('.sp').forEach(s=>{if(s.dataset.b)return;s.dataset.b=1;s.title='Doomsday spoiler: tap to reveal';s.addEventListener('click',ev=>{if(!document.body.classList.contains('reveal')){ev.preventDefault();ev.stopPropagation();setSp(true)}})})}
+try{if(localStorage.getItem('rtd-spoilers')==='1')setSp(true)}catch(_){}
+}
+</script>
+</body>
+</html>
