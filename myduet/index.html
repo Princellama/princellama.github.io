@@ -29,6 +29,16 @@ header .sub{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4v
 .key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}
 .key li{display:flex;align-items:center;gap:9px}
 
+/* Meow, the cat robot (meow.js) */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:20px 56px;align-items:center}
+#meow canvas{display:block;width:100%;aspect-ratio:720/500;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);padding:16px 18px}
+.say{margin:0;font-size:19px;line-height:1.35;min-height:2.7em;display:flex;align-items:center}
+.talk .acts{grid-column:1/-1}.talk .btn{min-height:44px;padding:0 15px}
+.talk [hidden]{display:none}.talk .go{background:var(--c);border-color:var(--c);color:var(--on)}
+@media(max-width:1020px){.hero{grid-template-columns:minmax(0,1fr)}#meow{max-width:680px}}
+@media(max-width:520px){.talk{grid-template-columns:minmax(0,1fr)}.say{min-height:4.05em}}
+
 /* diagrams: real HTML boxes, lines drawn behind them */
 .flow{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
 .flow>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -153,11 +163,15 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 </head>
 <body>
 <nav aria-label="Main"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#c6f24e" stroke-width="1.5"/><path d="M9 20V9h6a3.5 3.5 0 0 1 0 7H9" fill="none" stroke="#eceae4" stroke-width="1.8" stroke-linecap="round"/></svg>Princellama</a><div class="links" id="links"></div></nav>
-<header><div class="wrap">
+<header><div class="wrap hero"><div>
   <h1>MyDuet</h1>
   <p class="sub">how I work with Claude</p>
   <p class="lede">I give each part of my life its own channel. In every channel Claude does the busywork, and anything that needs my judgment, my signature or my voice stops and waits for me.</p>
   <ul class="key"><li><svg width="24" height="24" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 4h20l16 16v20L40 56H20L4 40V20z" fill="#ff6b5e"/></svg>Stops for a person</li><li><svg width="24" height="24" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#5fd38d"/><path d="M19 31l8 8 15-17" fill="none" stroke="#0f1013" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs to the end by itself</li></ul>
+</div>
+  <div id="meow"><canvas width="720" height="500" role="img" aria-label="Meow, a cat robot, stacking five blocks named after the channels"></canvas>
+    <div class="talk"><p class="say" aria-live="polite">I'm Meow. I stack Eric's work so it doesn't pile up on him. Drag a block, or pet me.</p><a class="btn go" hidden></a>
+    <div class="acts"><button type="button" class="btn" data-m="hi">Say hi</button><button type="button" class="btn" data-m="knock">Knock it over</button><button type="button" class="btn" data-m="sound">Sound on</button><button type="button" class="btn" data-m="pause">Pause</button></div></div></div>
 </div></header>
 <section class="wrap" aria-label="How the channels connect" style="padding-bottom:90px"><div class="flow" id="over"></div>
   <div class="mapcard"><button type="button" class="thumb" data-map aria-label="Open the full map"><img src="myduet-map.png" alt="" loading="lazy"></button><div><h2>The whole map on one page</h2><p>Every channel and every job in a single picture, to look over or keep.</p><div class="acts"><button type="button" class="btn p" data-map>View the map</button><a class="btn" href="myduet-map.png" download="MyDuet-map.png">Download PNG</a></div></div></div>
@@ -166,6 +180,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 <main id="chans"></main>
 <footer><div class="wrap"><span>© 2026 Princellama · Eric Barayuga</span><span>An independent project, not affiliated with Anthropic. Claude is a trademark of Anthropic.</span></div></footer>
 
+<script src="meow.js"></script>
 <script>
 {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -275,6 +290,9 @@ function line(root, a, b){
 const box = (x, k = "box", pic = "") => `<div class="${k}">${pic}<div><b>${esc(x[0])}</b>${x[1] ? `<small>${esc(x[1])}</small>` : ""}</div></div>`;
 document.getElementById("links").innerHTML = C.map(c => `<a href="#${c.id}">${esc(c.name.split(" ")[0])}</a>`).join("") + `<a class="home" href="/">All projects</a>`;
 
+// ---------- Meow ----------
+const meow = startMeow(C.map(c => { const n = c.jobs.length, k = c.jobs.filter(j => j.stop).length; return {id:c.id, name:c.name, short:c.name.split(" ")[0], c:c.c, on:c.on, line:`${c.name}: ${n} jobs. ${k} stop for a person, ${n - k} finish on their own.`}; }));
+
 // ---------- overview ----------
 const over = document.getElementById("over");
 over.innerHTML = `<svg aria-hidden="true"></svg><div class="cols"><div class="col"><p class="lab">What comes in</p>${box(["Mail and messages"], "box in", ico("mail"))}${box(["Voice notes"], "box in", ico("mic"))}${box(["A quick ask","typed or spoken"], "box in", ico("chat"))}</div><div class="col"><a class="box hub" href="#main"><b>Main chat</b><small>Claude reads it and sends it to the right channel</small></a></div><div class="col">${C.slice(1).map(c => `<a class="box to" href="#${c.id}" style="--c:${c.c}">${ico({cpa:"stmt",medicare:"steth",apps:"laptop",personal:"flower"}[c.id])}<div><b>${esc(c.name)}</b><small>${c.jobs.length} jobs, ${c.jobs.filter(j => j.stop).length} stop for a person</small></div></a>`).join("")}</div></div>`;
@@ -346,7 +364,7 @@ mz.onclick = () => zoom(!mv.classList.contains("big"));
 document.getElementById("mclose").onclick = () => map.close();
 map.addEventListener("click", e => { if (e.target === map) map.close(); });
 map.addEventListener("close", () => document.documentElement.style.overflow = "");
-if (location.search.includes("test")) window.__players = players;
+if (location.search.includes("test")) { window.__players = players; window.__meow = meow; }
 }
 </script>
 </body>
