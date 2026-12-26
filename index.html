@@ -123,6 +123,7 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
 .small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .sm{background:var(--bg);padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;transition:background .25s}
 .sm:hover{background:var(--bg2)}
+@media(min-width:561px){.sm.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:28px}.sm.wide .smshot{grid-row:1/-1;margin:0}.sm.wide .par{align-self:end}.sm.wide a{justify-self:start;align-self:start}}
 .sm .par{font:12px var(--mono);color:var(--mute)}
 .smshot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:10px;margin-bottom:10px}
 .smshot.ph{display:grid;place-items:center}
@@ -138,8 +139,6 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
   <div class="wrap">
     <div class="mono reveal" style="color:var(--mute);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Major projects</span><span>↗ opens the live app</span></div>
     <ol class="ix" id="ix"></ol>
-    <div class="mono reveal" style="color:var(--mute);margin:64px 0 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Smaller projects</span><span>features and Claude skills inside the big ones</span></div>
-    <div class="small" id="small"></div>
   </div>
   <div id="float" aria-hidden="true"></div>
 </section>
@@ -207,6 +206,13 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr);gap:30px}.side{position:static}.chap{padding:64px 0}}
 </style>
 <div id="chapters"></div>
+
+<section id="smaller" aria-label="Smaller projects" style="border-top:1px solid var(--line);padding:90px 0">
+  <div class="wrap">
+    <div class="mono reveal" style="color:var(--mute);margin:0 0 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Smaller projects</span><span>side builds, plus features and Claude skills inside the big ones</span></div>
+    <div class="small" id="small"></div>
+  </div>
+</section>
 
 <style>
 #connect{border-top:1px solid var(--line);padding:90px 0}
@@ -319,6 +325,11 @@ const P = [
   stack:["Railway","Postgres","Node"],
   schema:{in:[["Owner","routine · guides"],["House sitter","PIN sign-in"],["Photos","pets · how-tos"]],core:["Dolce","house-sitting app"],store:["Postgres","stays · tasks"],out:[["Today list","what's due now"],["House guides","step by step"],["Owner report","end of day"]]},
   flow:[["Set up","The owner adds pets, plants, routines and who to call."],["Sign in","The sitter taps the home and enters its PIN."],["Check off","Today shows only what's due, with a how-to one tap away."],["Report","At check-out, the owner gets a summary of the day with notes and photos."]]},
+ {id:"chalk-iron", name:"Chalk & Iron", tag:"Live", tc:"live", app:"https://chalk-iron-production.up.railway.app/", addr:"chalk-iron-production.up.railway.app", shot:"shots/chalk-iron.jpg", vid:"shots/chalk-iron.mp4",
+  line:"A training coach that maps what I actually do in the gym and picks the next workout, with a reason.",
+  stack:["Web app","No account","On-device storage","Railway"],
+  schema:{in:[["Finished workouts","sets · time"],["My goal","build · lean · move"],["My equipment","floor to full gym"]],core:["Training compass","scores every exercise"],store:["This browser","nothing uploaded"],out:[["Next workout","with the reason"],["Interval timer","10-second lead-in"],["Pull-up program","adapts each session"],["Share card","after a session"]]},
+  flow:[["Set","Pick a goal and the equipment on hand."],["Train","Timers and checklists run the session."],["Map","Each workout moves a dot on a four-way compass: iron, furnace, power, mobility."],["Next","The app picks the workout that closes the gap."]]},
  {id:"automations", name:"Practice automations", tag:"In daily use", tc:"live", app:null, addr:"Claude · skills", shot:"shots/automations.jpg", vid:"shots/automations.mp4",
   line:"Claude skills that run the busywork of a CPA and Medicare practice.",
   stack:["Claude skills","Gmail","Notion","CRM","Browser"],
@@ -384,6 +395,7 @@ document.getElementById("ix").innerHTML = P.map((p, i) => `
 
 // ---------- smaller projects ----------
 const S = [
+  {name:"Avengers timeline", wide:true, shot:"shots/s-avengers.jpg", par:"fan project", line:"An interactive timeline of how every Avengers turning point leads to Doomsday, with a cause-and-effect map, a character matrix and a six-round quiz.", url:"/avengers/"},
   {name:"Libri", shot:"shots/s-libri.jpg", par:"in Oggi", line:"Chapter summaries, takeaways and quizzes from the books I'm reading.", url:"https://oggi.princellama.com/libri"},
   {name:"Coin", shot:"shots/s-coin.jpg", par:"in Oggi", line:"A Monopoly board for credit card perks: which card to play on each square, credits to collect, points down the railroads.", url:"https://oggi.princellama.com/coin/strategy"},
   {name:"Imposter", shot:"shots/s-imposter.jpg", par:"in JIRO", line:"A party game where one player doesn't know the secret word and has to bluff.", url:"https://jiro.princellama.com/imposter"},
@@ -394,7 +406,7 @@ const S = [
   {name:"Cinemagraphs", par:"Claude skill", line:"Turns a still travel photo into a looping cinemagraph: drifting clouds, shimmering water."},
   {name:"Call scripts", par:"Claude skill", line:"Writes a personal call script and voicemail for each person on the day's Medicare call list."}
 ];
-document.getElementById("small").innerHTML = S.map(s => `<div class="sm reveal">${s.shot ? `<img class="smshot" src="${s.shot}" alt="${esc(s.name)} screenshot" loading="lazy">` : `<div class="smshot ph" aria-hidden="true"><b>${esc(s.name)}</b></div>`}<span class="par">${esc(s.par)}</span><h3>${esc(s.name)}</h3><p>${esc(s.line)}</p>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)}">Open ↗</a>` : ""}</div>`).join("");
+document.getElementById("small").innerHTML = S.map(s => `<div class="sm reveal${s.wide ? " wide" : ""}">${s.shot ? `<img class="smshot" src="${s.shot}" alt="${esc(s.name)} screenshot" loading="lazy">` : `<div class="smshot ph" aria-hidden="true"><b>${esc(s.name)}</b></div>`}<span class="par">${esc(s.par)}</span><h3>${esc(s.name)}</h3><p>${esc(s.line)}</p>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)}">Open ↗</a>` : ""}</div>`).join("");
 
 // floating preview that follows the cursor over the index
 const fl = document.getElementById("float");
