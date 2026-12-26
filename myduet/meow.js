@@ -278,6 +278,8 @@ function startMeow(CH) {
     if (e.button || (!b && !onBody(p))) return;
     grab = { b, x: p.x, y: p.y, moved: false, dx: b ? b.x - p.x : 0, dy: b ? b.y - p.y : 0 }; cv.setPointerCapture(e.pointerId);
   });
+  // On a phone, touching a block or Meow plays with him; touching the empty floor still scrolls the page.
+  cv.addEventListener("touchstart", e => { const p = at(e.touches[0]); if (blockAt(p) || onBody(p)) e.preventDefault(); }, { passive: false });
   cv.addEventListener("pointermove", e => {
     const p = at(e), o = ptr || p; ptr = p; hover = blockAt(p) || null;
     cv.style.cursor = grab?.b ? "grabbing" : hover ? "grab" : onBody(p) ? "pointer" : "";
