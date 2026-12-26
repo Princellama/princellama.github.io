@@ -1,0 +1,746 @@
+{
+ "section": "Curious Conversations",
+ "source": "",
+ "entries": [
+  {
+   "key": "the-riemann-hypothesis",
+   "title": "The Riemann Hypothesis",
+   "date": "2026-12-21",
+   "parts": [
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "The zeta function is defined as an endless sum: ζ(s) = 1 + 1/2^s + 1/3^s + 1/4^s + …. Euler showed it can also be written as a product with one factor for every prime. The primes are ingredients baked into the function's recipe, not its inputs. You feed it complex numbers s (points on the plane), not primes. A zero is a point s where the output is exactly 0. The first non-trivial one is near ½ + 14.13i. The zeros are a completely separate list from the primes; what makes them remarkable is that they control the primes."
+      }
+     ]
+    },
+    {
+     "label": "Eric's framing",
+     "body": [
+      {
+       "t": "The primes are the sound you hear. The zeros are the individual notes that make up the chord. If you know every note, you can rebuild the exact sound — the exact count of primes. The hypothesis says every one of those notes sits exactly on the ½ line, which keeps the primes as close to perfectly balanced as they can be."
+      }
+     ]
+    },
+    {
+     "label": "The musical analogy",
+     "body": [
+      {
+       "t": "Primes = the sound / chord you hear. Zeros = the individual notes. Knowing all the notes lets you reconstruct the exact prime count. Each zero adds a wave to the prime-counting formula. How far right a zero sits sets how big its wave can grow. Zeros come in mirror pairs across the ½ line; moving off the line in either direction creates a twin further right, whose wave is larger. ½ is the sweet spot — the only position where neither twin pushes the waves above the smallest possible size. When every zero is on the line, the primes look random up close but never drift far from the predicted average. Off the line, they stray further: more crowded in some stretches, more sparse in others."
+      }
+     ]
+    },
+    {
+     "label": "Historical note",
+     "body": [
+      {
+       "t": "Mathematicians proved in 1896 that no zero sits on the edges of the strip (real part 0 or 1). That alone was enough to prove the Prime Number Theorem. The Riemann Hypothesis is the much stronger claim that the zeros sit exactly in the middle."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "Explore the Langlands program connection, the AI-generated Lean proof efforts, and how the musical-chord picture could be turned into a clearer short."
+      }
+     ]
+    }
+   ],
+   "quotes": [
+    "The randomness is following some sort of law in nature or law in mathematics.",
+    "There's order in the chaos."
+   ],
+   "big": "The primes are the chord you hear; the zeros are the notes that make it up.",
+   "hook": "The Secret Song That Controls Every Prime Number",
+   "pictures": [
+    "primes"
+   ],
+   "picture": "primes",
+   "quiz": [
+    {
+     "q": "In your chord picture, what are the zeros?",
+     "options": [
+      "The individual notes",
+      "The sound you hear",
+      "The silence between notes",
+      "The instrument itself"
+     ],
+     "answer": 0,
+     "why": "The primes are the sound. Each zero is one note inside it."
+    },
+    {
+     "q": "What do you feed into the zeta function?",
+     "options": [
+      "Complex numbers, points on the plane",
+      "Prime numbers, one after another",
+      "Only the zeros it already has",
+      "Only whole numbers above one"
+     ],
+     "answer": 0,
+     "why": "The primes are baked into the recipe. The input is a complex number s."
+    },
+    {
+     "q": "What does the Riemann Hypothesis claim?",
+     "options": [
+      "Every non-trivial zero has real part ½",
+      "Every prime number sits on the ½ line",
+      "There are infinitely many prime numbers",
+      "The zeros and the primes are the same list"
+     ],
+     "answer": 0,
+     "why": "It is a claim about where the zeros sit, and that placement controls how the primes spread out."
+    },
+    {
+     "q": "If a zero sat off the ½ line, what would happen to the primes?",
+     "options": [
+      "They would stray further from the average",
+      "They would run out at some large number",
+      "They would become perfectly evenly spaced",
+      "They would stop depending on the zeros"
+     ],
+     "answer": 0,
+     "why": "Zeros come in mirror pairs, so one twin lands further right, and its wave grows larger."
+    },
+    {
+     "q": "What was proved in 1896?",
+     "options": [
+      "No zero sits on the edge of the strip",
+      "Every zero sits exactly in the middle",
+      "The first zero is near ½ + 14.13i",
+      "Euler's product equals the endless sum"
+     ],
+     "answer": 0,
+     "why": "That was enough to prove the Prime Number Theorem. The middle-of-the-strip claim is still open."
+    },
+    {
+     "q": "What did Euler show about the zeta function?",
+     "options": [
+      "It can be written as a product over the primes",
+      "It is never zero anywhere on the plane",
+      "It only accepts prime numbers as its input",
+      "It draws a perfect circle around the primes"
+     ],
+     "answer": 0,
+     "why": "One factor for every prime: the link between the sum and the primes."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The tea break that linked primes to atoms",
+     "hook": "In 1972 Hugh Montgomery told physicist Freeman Dyson, over tea in Princeton, how the zeta zeros seem to be spaced. Dyson knew the formula: it also describes energy levels in the nuclei of heavy atoms. Nobody fully knows why.",
+     "try": "Tap your desk at random, then with an even beat. The zeros sit in between: they seem to push each other apart."
+    },
+    {
+     "title": "A doodle that found a pattern",
+     "hook": "In 1963 Stanislaw Ulam got bored in a talk and wrote the whole numbers in a spiral. When he circled the primes, many fell along diagonal lines.",
+     "try": "On graph paper, spiral 1 to 100 outward from the center and circle the primes. Look for the diagonals."
+    },
+    {
+     "title": "The insects that wait a prime number of years",
+     "hook": "Some cicadas come out of the ground every 13 years, others every 17. One leading idea is that prime cycles rarely line up with other cycles, so different broods seldom meet and mix.",
+     "try": "When do a 13-year and a 17-year brood come out together? Multiply: once every 221 years. Now try 12 and 18."
+    },
+    {
+     "title": "The dictionary between two kinds of math",
+     "hook": "The Langlands program, from your open thread, says number theory and the math of waves are secretly describing the same things. Andrew Wiles proved one piece of that link, and Fermat's 350-year-old Last Theorem fell with it.",
+     "try": "Your chord picture is already a small version: primes on one side, waves on the other. Say what each side can see that the other can't."
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/where-the-zeros-live.png",
+     "caption": "Where the zeros live",
+     "gif": false
+    },
+    {
+     "src": "media/each-zero-adds-a-wave.gif",
+     "caption": "Each zero adds a wave",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "quantum-physics-and-mechanics",
+   "title": "Quantum Physics & Mechanics",
+   "date": "2026-12-23",
+   "parts": [
+    {
+     "label": "The core model",
+     "body": [
+      {
+       "t": "P (protons) and N (neutrons) live inside the nucleus. E (electrons) form a cloud outside.",
+       "li": true
+      },
+      {
+       "t": "Protons: positive charge, define the atom's identity (atomic number). Like franchise owners who never leave the office.",
+       "li": true
+      },
+      {
+       "t": "Neutrons: no charge, add mass, buffer protons so the nucleus doesn't fly apart from electrical repulsion. Like bench players with no jersey number.",
+       "li": true
+      },
+      {
+       "t": "Electrons: negative charge, orbit in a probability cloud, do all the chemical work. Like players sprinting the perimeter.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "The electron cloud",
+     "body": [
+      {
+       "t": "Not a substance, not a path. A map of where an electron is likely to be found.",
+       "li": true
+      },
+      {
+       "t": "Dense near the nucleus (more likely), thinning with distance like fog.",
+       "li": true
+      },
+      {
+       "t": "The electron itself is a point particle with no size; between measurements it has no definite location.",
+       "li": true
+      },
+      {
+       "t": "Electrons are never still, even at absolute zero (zero-point motion). The uncertainty principle forbids knowing exact position and speed at once.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "How quantum physics began",
+     "body": [
+      {
+       "t": "Max Planck: hot objects glow specific colors only if energy comes in packets.",
+       "li": true
+      },
+      {
+       "t": "Einstein: light itself arrives in packets (photons). Photoelectric effect — energy per photon matters, not brightness.",
+       "li": true
+      },
+      {
+       "t": "Bohr: electrons jump between fixed energy levels, explaining hydrogen's color lines.",
+       "li": true
+      },
+      {
+       "t": "Heisenberg, Schrödinger, Dirac built the full framework over ~30 years.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Key ideas",
+     "body": [
+      {
+       "t": "Massless particles (photons) always travel at light speed; anything with mass is capped below it.",
+       "li": true
+      },
+      {
+       "t": "A photon is weightless but carries momentum and energy.",
+       "li": true
+      },
+      {
+       "t": "Quarks: smallest building blocks of protons (2 up + 1 down) and neutrons (1 up + 2 down).",
+       "li": true
+      },
+      {
+       "t": "Bosons carry forces: photons (electromagnetism), gluons (strong force), W and Z (weak force), Higgs (gives mass via a field filling space).",
+       "li": true
+      },
+      {
+       "t": "Most of an atom is empty space; if the nucleus were a marble, the electron cloud would be stadium-sized.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Analogies used",
+     "body": [
+      {
+       "t": "Solar system: sun = proton (identity + gravity), planets = electrons (doing visible work), dark matter in the sun = neutrons (invisible but essential).",
+       "li": true
+      },
+      {
+       "t": "Song playing in the house: you know it's playing, not which room (probability, not certainty).",
+       "li": true
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "An electron is a map of where you might find it, until you look.",
+   "hook": "Your Electron Has No Address Until You Look",
+   "pictures": [
+    "atom",
+    "tunnel"
+   ],
+   "picture": "atom",
+   "quiz": [
+    {
+     "q": "Which particle decides what element an atom is?",
+     "options": [
+      "The proton",
+      "The neutron",
+      "The electron",
+      "The photon"
+     ],
+     "answer": 0,
+     "why": "The number of protons is the atomic number: the franchise owner who never leaves the office."
+    },
+    {
+     "q": "What is the electron cloud?",
+     "options": [
+      "A map of where the electron is likely to be",
+      "A thin gas that surrounds the nucleus",
+      "The path the electron takes each second",
+      "A shell made of many smaller electrons"
+     ],
+     "answer": 0,
+     "why": "It is probability, not a substance and not a path."
+    },
+    {
+     "q": "In the photoelectric effect, what frees an electron?",
+     "options": [
+      "Enough energy in each single photon",
+      "Enough brightness in the whole beam",
+      "Enough time for the metal to warm up",
+      "Enough neutrons inside the nucleus"
+     ],
+     "answer": 0,
+     "why": "Einstein's point: more dim packets don't add up. Each packet has to carry enough."
+    },
+    {
+     "q": "What does the song playing in the house stand for?",
+     "options": [
+      "Knowing it's there, but not exactly where",
+      "Hearing two songs that cancel each other",
+      "Turning the song off by looking for it",
+      "Knowing the exact room but not the song"
+     ],
+     "answer": 0,
+     "why": "You know it's playing, but not which room. That is probability rather than certainty."
+    },
+    {
+     "q": "What is a proton made of?",
+     "options": [
+      "Two up quarks and one down quark",
+      "One up quark and two down quarks",
+      "Three electrons bound together",
+      "One quark and one W boson"
+     ],
+     "answer": 0,
+     "why": "One up and two down makes a neutron instead."
+    },
+    {
+     "q": "Which particle carries the strong force?",
+     "options": [
+      "The gluon",
+      "The photon",
+      "The Higgs boson",
+      "The Z boson"
+     ],
+     "answer": 0,
+     "why": "Photons carry electromagnetism, W and Z carry the weak force, and gluons hold quarks together."
+    },
+    {
+     "q": "What happens to an electron at absolute zero?",
+     "options": [
+      "It still has motion left",
+      "It stops completely still",
+      "It falls into the nucleus",
+      "It turns into a photon"
+     ],
+     "answer": 0,
+     "why": "Zero-point motion. Perfect stillness would mean knowing position and speed at once."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The Sun shines on a quantum cheat",
+     "hook": "Protons in the Sun's core repel each other, and most don't have the energy to touch. They fuse anyway because their fuzzy position sometimes lands them on the other side of the barrier. That is tunneling.",
+     "try": "Use your song in the house: what if the music were sometimes found in the locked room? Explain sunlight that way."
+    },
+    {
+     "title": "The element found in the Sun first",
+     "hook": "In 1868 astronomers saw a yellow line in sunlight that matched nothing they knew. They named it helium, after the Greek word for Sun. It took until 1895 to find it on Earth.",
+     "try": "Catch a lamp's reflection on the back of a CD. An old bulb gives a smooth rainbow; a fluorescent one shows separate bright bands."
+    },
+    {
+     "title": "If atoms are mostly empty, why is the table solid?",
+     "hook": "Your hand doesn't pass through because electrons can't share the same state, and squeezing them together costs energy. Most of the solidity you feel is a quantum rule.",
+     "try": "Press your palm on the table and explain what is pushing back without using the word solid."
+    },
+    {
+     "title": "The pattern built one electron at a time",
+     "hook": "Send electrons at two slits one by one. Each leaves a single dot, but thousands of dots add up to stripes, as if each one went as a wave.",
+     "try": "Tape a hair across a laser pointer and aim it at a far wall in a dark room. You'll see light's version of the stripes. Never point it at eyes or anything shiny."
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/whats-inside-an-atom.png",
+     "caption": "Whats inside an atom",
+     "gif": false
+    },
+    {
+     "src": "media/why-color-beats-brightness.gif",
+     "caption": "Why color beats brightness",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "entanglement-and-many-worlds",
+   "title": "Entanglement & Many-Worlds",
+   "date": "2026-12-23",
+   "parts": [
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "Two particles that interact become linked in a single shared quantum state. When separated, neither has a definite property (like polarization) until measured. Measuring one instantly fixes the other's outcome to the opposite, no matter the distance. It's not faster-than-light messaging because you can't control the result."
+      }
+     ]
+    },
+    {
+     "label": "Eric's framing",
+     "body": [
+      {
+       "t": "The idler and signal photons from a split are both up and down at once, a blend. When you measure one and it comes out down, the other is forced to the opposite."
+      }
+     ]
+    },
+    {
+     "label": "The analogy",
+     "body": [
+      {
+       "t": "A laser photon hits a nonlinear crystal and splits into two entangled photons, the signal and the idler. They start at the same spot and are separated afterward through fiber or open air to distant detectors. Conservation of energy and momentum forces the correlation."
+      }
+     ]
+    },
+    {
+     "label": "Corrections",
+     "body": [
+      {
+       "t": "Photons, not protons, are the particles of light. Protons are made of quarks and don't contain electrons. Virtual photons carry the electromagnetic force between electrons; real photons are what you see."
+      }
+     ]
+    },
+    {
+     "label": "The measurement problem",
+     "body": [
+      {
+       "t": "Does the observer do anything? Some say any interaction leaving a record counts. Others (mostly rejected) say consciousness is required. Many-worlds says nothing collapses."
+      }
+     ]
+    },
+    {
+     "label": "Many-worlds (Hugh Everett, 1950s)",
+     "body": [
+      {
+       "t": "Every quantum event with multiple outcomes branches into separate universes. A radioactive atom decaying, a photon hitting a screen, molecules jostling. Branches never reconnect. From inside your branch you only see your own timeline. An intergalactic observer seeing all branches would see countless versions of you, one per decision and quantum event. The number grows without bound, effectively infinite but not literally."
+      }
+     ]
+    },
+    {
+     "label": "Rival interpretations",
+     "body": [
+      {
+       "t": "Copenhagen (Bohr, Heisenberg) says collapse happens at measurement, period, and won't discuss the other outcomes. Pilot wave / de Broglie-Bohm says particles always have definite positions guided by a hidden wave. Objective collapse (GRW) says the wave function collapses on its own after a short time. QBism treats the wave function as a summary of observer belief, not a physical thing."
+      }
+     ]
+    },
+    {
+     "label": "Pop culture link",
+     "body": [
+      {
+       "t": "Spider-Verse draws directly on parallel universes bleeding together. Marvel's multiverse is explicitly named after it. Ant-Man's quantum realm is a fictional mashup."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "Dig into QBism versus pilot wave, whether virtual photons in entanglement differ from the crystal-splitting process, and how the many-worlds branching picture handles the uncertainty principle."
+      }
+     ]
+    }
+   ],
+   "quotes": [
+    "The wave or the blend collapses.",
+    "Something unmeasured is in a superposition in the quantum state, but when you measure it, it becomes a classical state."
+   ],
+   "big": "Two particles can share one state, so looking at one tells you about the other.",
+   "hook": "Two Particles, One Fate, and Endless Copies of You",
+   "pictures": [
+    "entangle",
+    "bell"
+   ],
+   "picture": "entangle",
+   "quiz": [
+    {
+     "q": "Why can't entanglement send a message faster than light?",
+     "options": [
+      "You can't choose which result you get",
+      "The photons slow down when they separate",
+      "The link breaks after a short distance",
+      "The second photon always answers late"
+     ],
+     "answer": 0,
+     "why": "Each side sees random results. The pattern only shows when the two lists are compared."
+    },
+    {
+     "q": "How is the entangled pair made in your example?",
+     "options": [
+      "A laser photon splits inside a crystal",
+      "Two lasers are aimed at one another",
+      "A proton is broken into two photons",
+      "Two detectors are switched on together"
+     ],
+     "answer": 0,
+     "why": "One photon goes into a nonlinear crystal and two come out: the signal and the idler."
+    },
+    {
+     "q": "What does many-worlds say about collapse?",
+     "options": [
+      "It never happens; every outcome occurs",
+      "It happens only when a person looks",
+      "It happens by itself after a while",
+      "It happens to one photon but not both"
+     ],
+     "answer": 0,
+     "why": "Everett's idea: nothing collapses. The outcomes carry on in separate branches."
+    },
+    {
+     "q": "Which view says a hidden wave guides particles that always have definite positions?",
+     "options": [
+      "Pilot wave",
+      "Copenhagen",
+      "QBism",
+      "Many-worlds"
+     ],
+     "answer": 0,
+     "why": "That is de Broglie-Bohm. The particle is always somewhere; the wave steers it."
+    },
+    {
+     "q": "How does QBism treat the wave function?",
+     "options": [
+      "As a summary of an observer's beliefs",
+      "As a physical wave filling all of space",
+      "As a list of universes that have split",
+      "As a signal passed between particles"
+     ],
+     "answer": 0,
+     "why": "It describes what an observer expects, rather than a thing out in the world."
+    },
+    {
+     "q": "In your words, something unmeasured is in what kind of state?",
+     "options": [
+      "A superposition",
+      "A classical state",
+      "A collapsed state",
+      "A branched state"
+     ],
+     "answer": 0,
+     "why": "You put it this way: measure it, and it becomes a classical state."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The game you win more often with entanglement",
+     "hook": "Two partners in separate rooms each get a coin flip and answer yes or no. They win by matching, unless both flips are heads; then they must differ. The best ordinary plan wins 75% of the time. Entangled partners can reach about 85%.",
+     "try": "Play 20 rounds with someone, no talking. Try to beat 15 wins on average. That gap is what a Bell test measures."
+    },
+    {
+     "title": "Entangled from space",
+     "hook": "In 2017 a Chinese satellite called Micius sent pairs of entangled photons to two ground stations about 1,200 km apart. The pairs were still linked when they landed.",
+     "try": "The main Hawaiian islands stretch roughly 600 km end to end. Picture twice that between two photons that share one state."
+    },
+    {
+     "title": "The man behind many-worlds, and his rock star son",
+     "hook": "Hugh Everett published the idea in 1957, got little support and spent his career in defense work instead. His son Mark leads the band Eels, and made a film about finally understanding his father.",
+     "try": "Watch Parallel Worlds, Parallel Lives, then explain many-worlds the way Mark might."
+    },
+    {
+     "title": "Oil drops that ride their own waves",
+     "hook": "A droplet bouncing on vibrating oil can walk across it, steered by the ripples it makes. It looks like pilot wave theory you can film. An early claim that it copies the two-slit pattern failed when other labs tried it.",
+     "try": "Search for walking droplets and watch one. Then decide: what does it get right about pilot waves, and where does it stop?"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/five-ways-to-read-a-measurement.png",
+     "caption": "Five ways to read a measurement",
+     "gif": false
+    },
+    {
+     "src": "media/one-photon-in-two-out.gif",
+     "caption": "One photon in two out",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "ai-s-impact-on-the-job-market-and-economy",
+   "title": "AI's Impact on the Job Market and Economy",
+   "date": "2026-12-24",
+   "parts": [
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "AI is reshaping work at both the macroeconomic and individual level. Anthropic's December 2026 report found productivity in the most AI-exposed US industries up more than 20% since ChatGPT launched, versus 3% in less exposed ones, adding roughly 0.3 to 1 percentage point per year to US productivity growth. Yet unemployment and wages show no visible effect yet, while labor's share of output hit its lowest since 1947. McKinsey projects about $12 trillion at stake by 2035, with workers needing to switch occupational groups at 3.6 times the historical rate."
+      }
+     ]
+    },
+    {
+     "label": "Eric's framing",
+     "body": [
+      {
+       "t": "The entry-level rung of the career ladder is disappearing. The traditional path was learn the routine stuff, prove yourself, get handed harder problems — but if the routine stuff is automated, that first rung is gone and climbing becomes harder to start. It's not just shrinking the bottom; it's raising it, because employers now expect new hires to review AI-generated work and orchestrate projects like mid-level staff used to."
+      }
+     ]
+    },
+    {
+     "label": "The analogy",
+     "body": [
+      {
+       "t": "The career ladder as a physical ladder — when the bottom rung vanishes, you can't step on. Or: AI eats the learning tasks that used to be the apprenticeship, so juniors never get the reps that turned them into seniors."
+      }
+     ]
+    },
+    {
+     "label": "Corrections",
+     "body": [
+      {
+       "t": "None yet — this is the first pass."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "Track how the AI economy conversation branches — bioweapon misuse, the intelligence explosion and singularity, black hole physics parallels, and whatever subtopics emerge next. This page will collect them under AI."
+      }
+     ]
+    }
+   ],
+   "quotes": [
+    "The entry level is just something that anyone, any AI can do. So it makes it hard for people entering into the market."
+   ],
+   "big": "When AI does the routine work, the first rung of the career ladder goes missing.",
+   "hook": "AI Just Sawed Off the Bottom Rung of the Career Ladder",
+   "pictures": [],
+   "picture": "",
+   "quiz": [
+    {
+     "q": "In your ladder picture, what is the bottom rung?",
+     "options": [
+      "The routine work beginners learn on",
+      "The judgment calls senior people make",
+      "The degree you need before applying",
+      "The lowest salary a company will pay"
+     ],
+     "answer": 0,
+     "why": "Learn the routine work, prove yourself, get harder problems. AI can now do much of that first step."
+    },
+    {
+     "q": "Why do you say the bottom is being raised, not just shrunk?",
+     "options": [
+      "New hires are expected to review AI's work",
+      "New hires are paid more than they used to be",
+      "New hires now need twice as many degrees",
+      "New hires are promoted after their first year"
+     ],
+     "answer": 0,
+     "why": "Checking AI's output and running projects used to be mid-level work. Now it can be asked for on day one."
+    },
+    {
+     "q": "What do juniors lose when AI does the learning tasks?",
+     "options": [
+      "The practice that turns them into seniors",
+      "The right to use AI tools in their work",
+      "The chance to work in more than one field",
+      "The pay raise that comes with experience"
+     ],
+     "answer": 0,
+     "why": "Those tasks were the apprenticeship. Without the reps, it is harder to build judgment."
+    },
+    {
+     "q": "Since late 2022, how has output per hour changed in US industries using AI most?",
+     "options": [
+      "Up more than 20%, against 3% in the others",
+      "Up about 3%, against 20% in the others",
+      "Up about 20%, the same as in the others",
+      "Down about 3%, while the others held steady"
+     ],
+     "answer": 0,
+     "why": "That is from Anthropic's December 2026 report, which adds that AI may not be the only cause."
+    },
+    {
+     "q": "What did that report find about unemployment and wages?",
+     "options": [
+      "No visible effect from AI so far",
+      "A sharp rise in unemployment since 2022",
+      "Higher wages in the jobs using AI most",
+      "Lower wages in nearly every industry"
+     ],
+     "answer": 0,
+     "why": "Productivity has moved, but jobs and pay haven't visibly followed. The missing rung is a concern to watch, not a settled result."
+    },
+    {
+     "q": "What does McKinsey's 3.6 times figure describe?",
+     "options": [
+      "How much faster workers may need to change fields",
+      "How much more work AI does than a new employee",
+      "How many new jobs appear for each one that is lost",
+      "How much pay grows for workers who learn to use AI"
+     ],
+     "answer": 0,
+     "why": "It compares the yearly pace needed through 2035 with the historical average. It is a projection, not something that has happened."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The surgeons who stopped getting reps",
+     "hook": "Matt Beane spent two years watching surgeons train. With robots, one senior surgeon can do nearly everything, so trainees got 10 to 20 times less practice. The few who got good found ways around the rules. It is your missing rung, in an operating room.",
+     "try": "Name one task in your office a beginner used to learn on. Who does it now, and where do they get the reps?"
+    },
+    {
+     "title": "What the spreadsheet did to accountants",
+     "hook": "VisiCalc arrived in 1979 and did a day of recalculating in seconds. Bookkeeping clerk jobs shrank by the hundreds of thousands, while the number of accountants grew, because clients started asking what if.",
+     "try": "You live on this one. List three questions clients ask you now that nobody would have paid for on paper."
+    },
+    {
+     "title": "When output rose and pay didn't",
+     "hook": "In Britain's early Industrial Revolution, output per worker climbed for decades while wages barely moved. Economists call it Engels' pause. Pay did catch up later.",
+     "try": "Set it beside your numbers: productivity up, labor's share at a record low. What ended the pause then, and what could now?"
+    },
+    {
+     "title": "The last invention",
+     "hook": "In 1965 I. J. Good, who had broken codes with Alan Turing, argued that a machine better than us at designing machines would design a better one, and so on. He called the first one the last invention we need ever make. That is the intelligence explosion in your open thread.",
+     "try": "Argue the other side: name something that would slow the loop down, such as power, chips, or tests that take real time."
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/ai-and-work-so-far.png",
+     "caption": "Ai and work so far",
+     "gif": false
+    },
+    {
+     "src": "media/the-missing-first-rung.gif",
+     "caption": "The missing first rung",
+     "gif": true
+    }
+   ]
+  }
+ ]
+}
