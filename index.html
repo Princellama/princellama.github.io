@@ -289,6 +289,11 @@ const P = [
   stack:["Claude","Claude skills","Scheduled tasks","Notion"],
   schema:{in:[["Mail and messages","all day"],["Voice notes","on the go"],["A quick ask","typed or spoken"]],core:["Main chat","sorts and sends"],store:["Notion + Oggi","shared notes"],out:[["CPA practice","returns · payroll"],["Medicare agency","quotes · forms"],["Apps and AI","builds · fixes"],["Personal","books · trips"]]},
   flow:[["Ask","A message, a voice note or a schedule starts the job."],["Route","Main chat sends it to the right channel."],["Work","Claude gathers, fills in and drafts."],["Stop","Anything that needs judgment or a signature waits for a person."]]},
+ {id:"heygrok", name:"HeyGrok", tag:"New", tc:"warm", app:"/heygrok/", appLabel:"Open HeyGrok", addr:"princellama.com/heygrok", shot:"shots/heygrok.jpg", vid:"shots/heygrok.mp4", galleryCap:"MORE CLIPS", gallery:[["shots/heygrok-tunnel.mp4","shots/heygrok-tunnel.jpg","Fire electrons through a wall"],["shots/heygrok-bell.mp4","shots/heygrok-bell.jpg","Bell's test with two dials"]],
+  line:"My drive-time talks with Grok, turned by Claude into lessons I can read, play with and quiz myself on.",
+  stack:["Grok voice","Notion","Claude","Canvas labs","GitHub Pages"],
+  schema:{chain:true, in:[["Me, in the car","talking in traffic"],["Grok","voice conversation"],["Notion","Curious Conversations"]],core:["Claude","builds each lesson"],store:["Study notes","hooks · pictures · quizzes"],out:[["Readable talks","catchy headlines · dates"],["Hands-on labs","sliders · dials"],["Quiz + read-aloud","the car talks"]]},
+  flow:[["Talk","Stuck in traffic, I ask Grok whatever I'm curious about, out loud."],["Save","The conversation lands in Notion, under Curious Conversations."],["Build","Claude turns each talk into a lesson: a catchy headline, pictures, hands-on labs and a quiz."],["Learn","The car's light bar reads it aloud, and each card shows when I last dug deeper."]]},
  {id:"oggi", name:"Oggi", tag:"Private", app:"https://oggi.princellama.com", addr:"oggi.princellama.com/italian", shot:"shots/oggi-dark.jpg", vid:"shots/oggi-dark.mp4", light:["shots/oggi.mp4","shots/oggi.jpg"], dark:["shots/oggi-dark.mp4","shots/oggi-dark.jpg"],
   line:"My daily command center: briefs, follow-ups, calls, Italian practice and spending.",
   stack:["Railway","Notion","Claude skills","Gmail"],
@@ -334,9 +339,12 @@ function schemaWide(s, label){
   const W = 1100, nh = 66, n = Math.max(s.in.length, s.out.length), H = Math.max(410, 50 + n * 88), iw = 250, cx = 440, cw = 220, cy = H/2 - 30;
   const ys = n => { const gap = n > 3 ? 84 : 112; return Array.from({length:n}, (_, i) => H/2 + 14 - (n - 1) * gap/2 + i * gap - nh/2); };
   let paths = "", dots = "", nodes = "", k = 1;
-  ys(s.in.length).forEach((y, i) => {
-    const d = `M${10 + iw} ${y + nh/2} C 350 ${y + nh/2}, 350 ${cy}, ${cx} ${cy}`;
-    paths += `<path d="${d}"/>`; nodes += node(10, y, iw, nh, s.in[i][0], s.in[i][1], "n", k++); dots += pulse(d, "#c6f24e", 2.4 + i * .4, .2 + i * .45);
+  const iy = ys(s.in.length);
+  iy.forEach((y, i) => {
+    // chain: each input hands on to the next, and only the last one feeds the engine
+    const last = i === iy.length - 1, d = s.chain && !last ? `M${10 + iw/2} ${y + nh} L ${10 + iw/2} ${iy[i + 1]}` : `M${10 + iw} ${y + nh/2} C 350 ${y + nh/2}, 350 ${cy}, ${cx} ${cy}`;
+    { paths += `<path d="${d}"/>`; dots += pulse(d, "#c6f24e", s.chain && !last ? 1.4 : 2.4 + i * .4, .2 + i * .45); }
+    nodes += node(10, y, iw, nh, s.in[i][0], s.in[i][1], "n", k++);
   });
   nodes += node(cx, cy - 46, cw, 92, s.core[0], s.core[1], "n core", k++);
   const sy = cy + 100;
@@ -350,16 +358,16 @@ function schemaWide(s, label){
 }
 // Phones: the same diagram stacked top to bottom, so the text stays full size
 function schemaTall(s, label){
-  const x = 34, w = 272, nh = 62, gap = 74; let y = 32, paths = "", dots = "", nodes = "", k = 1;
+  const x = 34, w = 272, nh = 62, gap = s.chain ? 92 : 74; let y = 32, paths = "", dots = "", nodes = "", k = 1;
   const iy = s.in.map(() => (y += gap) - gap); y += 30; const cy = y, sy = cy + 112; y = sy + nh + 60; const oy = s.out.map(() => (y += gap) - gap);
-  iy.forEach((v, i) => { const d = `M${x} ${v + nh/2} H14 V${cy + 40} H${x}`; paths += `<path d="${d}"/>`; nodes += node(x, v, w, nh, s.in[i][0], s.in[i][1], "n", k++); dots += pulse(d, "#c6f24e", 2.6 + i * .4, .3 + i * .5); });
+  iy.forEach((v, i) => { const d = s.chain ? `M${x + w/2} ${v + nh} V${i === iy.length - 1 ? cy : iy[i + 1]}` : `M${x} ${v + nh/2} H14 V${cy + 40} H${x}`; paths += `<path d="${d}"/>`; nodes += node(x, v, w, nh, s.in[i][0], s.in[i][1], "n", k++); dots += pulse(d, "#c6f24e", 2.6 + i * .4, .3 + i * .5); });
   nodes += node(x, cy, w, 82, s.core[0], s.core[1], "n core", k++);
   paths += `<path class="dash" d="M${x + w/2} ${cy + 82} V${sy}"/>`; nodes += node(x, sy, w, nh, s.store[0], s.store[1], "n store", k++);
   oy.forEach((v, i) => { const d = `M${x + w} ${cy + 40} H326 V${v + nh/2} H${x + w}`; paths += `<path d="${d}"/>`; nodes += node(x, v, w, nh, s.out[i][0], s.out[i][1], "n", k++); dots += pulse(d, "#ff9a5a", 2.6 + i * .4, .8 + i * .5); });
   return `<svg class="schema tall" viewBox="0 0 340 ${y}" role="img" aria-label="${label}"><text class="col" x="${x}" y="20">INPUTS</text><text class="col" x="${x}" y="${cy - 10}">ENGINE</text><text class="col" x="${x}" y="${oy[0] - 12}">OUTPUTS</text>${paths}${dots}${nodes}</svg>`;
 }
 function schema(s){
-  const label = `${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out`;
+  const label = s.chain ? `${esc(s.in.map(x => x[0]).concat(s.core[0]).join(" to "))}; ${esc(s.out.map(x => x[0]).join(", "))} come out` : `${esc(s.core[0])}: ${esc(s.in.map(x => x[0]).join(", "))} flow in; ${esc(s.out.map(x => x[0]).join(", "))} come out`;
   return schemaWide(s, label) + schemaTall(s, label);
 }
 const frame = (p, still = false) => `<div class="browser" data-p="${p.id}"><div class="bbar"><i></i><i></i><i></i><span>${esc(p.addr)}</span>${p.dark && !still ? `<div class="mode" role="radiogroup" aria-label="${esc(p.name)} theme"><button type="button" role="radio" aria-checked="false" data-m="light">Light</button><button type="button" role="radio" aria-checked="true" data-m="dark">Dark</button></div>` : ""}</div>${p.vid && !still ? `<video class="shot" src="${esc(p.vid)}" poster="${esc(p.shot)}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} in action"></video>` : p.shot ? `<img class="shot" src="${esc(p.shot)}" alt="${esc(p.name)} screenshot" loading="lazy">` : `<div class="ph"><div><b>${esc(p.name)}</b>Screenshot coming soon</div></div>`}</div>`;
@@ -411,7 +419,7 @@ document.getElementById("chapters").innerHTML = P.map((p, i) => `
     <div class="main">
       <div class="reveal">${frame(p)}</div>
       ${p.term ? `<div><p class="cap">IN ACTION · SAMPLE</p><pre class="term" data-term="${p.id}"></pre></div>` : ""}
-      ${p.gallery ? `<div><p class="cap">MORE CLIPS · CONCEPT</p><div class="gal">${p.gallery.map(g => `<figure>${g[0] ? `<video class="shot" src="${esc(g[0])}" poster="${esc(g[1])}" muted loop playsinline preload="metadata" aria-label="${esc(g[2])}"></video>` : `<a href="${esc(g[1])}" target="_blank" rel="noopener"><img src="${esc(g[1])}" alt="${esc(g[2])}" loading="lazy"></a>`}<figcaption>${esc(g[2])}</figcaption></figure>`).join("")}</div></div>` : ""}
+      ${p.gallery ? `<div><p class="cap">${p.galleryCap || "MORE CLIPS · CONCEPT"}</p><div class="gal">${p.gallery.map(g => `<figure>${g[0] ? `<video class="shot" src="${esc(g[0])}" poster="${esc(g[1])}" muted loop playsinline preload="metadata" aria-label="${esc(g[2])}"></video>` : `<a href="${esc(g[1])}" target="_blank" rel="noopener"><img src="${esc(g[1])}" alt="${esc(g[2])}" loading="lazy"></a>`}<figcaption>${esc(g[2])}</figcaption></figure>`).join("")}</div></div>` : ""}
       ${p.ba ? `<div><p class="cap">BEFORE / AFTER · SAMPLE</p><div class="ba"><div class="pane raw">hey eric!! quick q — my wife's bone shot (prolia?) copay, same next yr or no?? should she order now or wait. also new email, use that one pls</div><div class="pane out"><dl><dt>Type</dt><dd>Plan cost question</dd><dt>Drug</dt><dd>Prolia · every 6 months</dd><dt>Asks</dt><dd>2026 vs 2027 · order now?</dd><dt>Also</dt><dd>Update email</dd><dt>Status</dt><dd style="color:var(--acc)">✓ Draft ready for review</dd></dl></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the raw message with what Claude files"><div class="handle" aria-hidden="true"></div></div></div>` : ""}
     </div>
   </div>
