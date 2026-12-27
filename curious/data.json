@@ -112,7 +112,7 @@
       "Euler's product equals the endless sum"
      ],
      "answer": 0,
-     "why": "That was enough to prove the Prime Number Theorem. The middle-of-the-strip claim is still open."
+     "why": "It was enough to prove the Prime Number Theorem. A proof of the middle-of-the-strip claim, written with AI, was announced in November 2026 and is still being studied."
     },
     {
      "q": "What did Euler show about the zeta function?",
@@ -738,6 +738,249 @@
     {
      "src": "media/the-missing-first-rung.gif",
      "caption": "The missing first rung",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "hubble-vs-james-webb-space-telescope",
+   "title": "Hubble vs James Webb Space Telescope",
+   "date": "2026-12-26",
+   "parts": [
+    {
+     "label": "",
+     "body": [
+      {
+       "t": "The Singularity question kicked things off — whether machine intelligence surpassing human intelligence is decades away or already unfolding in slow motion."
+      }
+     ]
+    },
+    {
+     "label": "Webb's top three discoveries",
+     "body": [
+      {
+       "t": "MoM-z14 — the most distant galaxy confirmed so far, just 280 million years after the Big Bang, its light travelling over 13.5 billion years to reach us.",
+       "li": true
+      },
+      {
+       "t": "The Little Red Dots — a mysterious population of compact crimson objects from the early universe, likely young supermassive black holes wrapped in gas and dust, appearing around 600 million years after the Big Bang and then mostly vanishing. Found in deep infrared surveys like CEERS in Boötes and JADES in Fornax.",
+       "li": true
+      },
+      {
+       "t": "Possible first exomoons — three newborn moons that may be circling a Jupiter-sized world in the Orion Nebula, detected by watching for tiny dips in the planet's light. Not yet confirmed, but a genuine first if it holds up.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Bonus discovery",
+     "body": [
+      {
+       "t": "an early supermassive black hole, best estimate 38 million times the mass of the Sun, seen just 500 million years after the Big Bang. It is hard to explain how it grew that big that fast."
+      }
+     ]
+    },
+    {
+     "label": "How Webb works",
+     "body": [
+      {
+       "t": "Sits at L2, about 1.5 million km from Earth, opposite the Sun — a gravitational sweet spot where Earth, Sun, and Moon stay behind its sunshield.",
+       "li": true
+      },
+      {
+       "t": "The sunshield is about the size of a tennis court, blocking heat and light so instruments chill to around minus 233 Celsius.",
+       "li": true
+      },
+      {
+       "t": "Can only access about 40% of the sky at any moment, because it has to keep its back to the Sun, but over a year the window sweeps around to cover the whole sky.",
+       "li": true
+      },
+      {
+       "t": "Core mechanics are like a Newtonian telescope — light bounces off a big curved mirror to detectors — but the primary mirror is 18 hexagonal segments of gold-coated beryllium that unfold like a puzzle, feeding four scientific instruments instead of an eyepiece.",
+       "li": true
+      },
+      {
+       "t": "To capture 13-billion-year-old light, it can stare at the same tiny patch for days, stacking many hours of exposure like a long-exposure photo. Eric's analogy: a camera on a tripod in a pitch-black room pointed at a candle on the far side of a dark field, shutter open for an hour — then shrink the candle to a firefly, move it a hundred times farther, and leave the shutter open for a week.",
+       "li": true
+      },
+      {
+       "t": "The \"straw on a football field\" analogy: even in dense star fields, the gap between stars is enormous, and Webb looks at one tiny patch at a time. Nearby stars still show up as bright points with spikes. The distant galaxies sit in the dark gaps between them, and infrared filters pick out their stretched light.",
+       "li": true
+      },
+      {
+       "t": "Five layers of thin polymer film stretched by cables and pulleys. It had to unfold layer by layer after launch with no repair crew available.",
+       "li": true
+      },
+      {
+       "t": "What if something breaks: if the shield failed badly, heat would leak through, the instruments would warm up, and they'd go blind in the infrared. Nobody has built a way to repair a telescope that far out.",
+       "li": true
+      },
+      {
+       "t": "Launched in December 2021, so it just turned five. It cleared all 344 single points of failure on the way. The main trouble since has been tiny meteoroid strikes, including one in May 2022 that left a permanent dent in one mirror segment. The team adjusted around it, and Webb now avoids pointing into the direction it's travelling. The launch was so precise that it saved fuel for roughly 20 years instead of the planned 10.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Communicating with Webb",
+     "body": [
+      {
+       "t": "Radio waves travel at the speed of light, so even at 1.5 million km the signal takes about 5 seconds each way.",
+       "li": true
+      },
+      {
+       "t": "NASA's Deep Space Network has dishes in California, Spain, and Australia, some up to 70 meters wide.",
+       "li": true
+      },
+      {
+       "t": "Webb has its own dish about two feet across, steered to stay on Earth while the telescope points elsewhere. It sends its data at about 26 gigahertz, up to 28 megabits a second.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Hubble comparison",
+     "body": [
+      {
+       "t": "Hubble mostly sees visible and ultraviolet light with a 2.4 meter mirror; Webb goes after infrared with a 6.5 meter gold-coated mirror.",
+       "li": true
+      },
+      {
+       "t": "Hubble orbits about 480 km above Earth, dealing with Earth's glow and slipping in and out of its shadow. Webb sits about 3,000 times farther away, always shaded by its own shield.",
+       "li": true
+      },
+      {
+       "t": "Hubble has run since 1990 and still does ultraviolet work that Webb can't. The two complement each other: Hubble gives the visible-light half of the picture for the same targets.",
+       "li": true
+      },
+      {
+       "t": "Hubble's orbit is slowly sinking. In October 2026 NASA asked companies how they might push it back up.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "Should we logically conclude moons exist around other planets? Our solar system has hundreds of known moons, so it would be strange if other planets had none. We still can't take a picture of an exomoon; we're watching for patterns that suggest one is there."
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "Look far enough away and you look back in time, to when black holes were already giants.",
+   "hook": "The Telescope That Caught Black Holes Growing Up Too Fast",
+   "pictures": [
+    "stretch",
+    "exposure"
+   ],
+   "picture": "stretch",
+   "quiz": [
+    {
+     "q": "Why can Webb see galaxies that Hubble can't?",
+     "options": [
+      "Their light has stretched into the infrared",
+      "They sit much closer to Webb than to Earth",
+      "They give off no light, only radio waves",
+      "They move too fast for Hubble to follow"
+     ],
+     "answer": 0,
+     "why": "Space stretched their light on the way here. Past a point it leaves Hubble's range, and only Webb catches it."
+    },
+    {
+     "q": "What are the little red dots most likely to be?",
+     "options": [
+      "Young black holes wrapped in gas",
+      "Old red stars in our own galaxy",
+      "Planets glowing near dead stars",
+      "Dust left on Webb's gold mirror"
+     ],
+     "answer": 0,
+     "why": "The gas around them soaks up the blue light, so mostly red gets out. It's the leading idea, not a settled one."
+    },
+    {
+     "q": "Why is that 38-million-Sun black hole a puzzle?",
+     "options": [
+      "It grew huge very early in the universe",
+      "It is shrinking faster than it should",
+      "It has no gas or galaxy around it",
+      "It sits closer to us than expected"
+     ],
+     "answer": 0,
+     "why": "The universe was only about 500 million years old. That is very little time to grow that big."
+    },
+    {
+     "q": "How did Webb find signs of possible moons in Orion?",
+     "options": [
+      "The planet's light dipped a little",
+      "It photographed three small discs",
+      "It picked up their radio signals",
+      "The planet wobbled off its path"
+     ],
+     "answer": 0,
+     "why": "Something passing in front blocked a bit of light. More watching is needed to confirm they're moons."
+    },
+    {
+     "q": "In your candle and firefly picture, what does leaving the shutter open do?",
+     "options": [
+      "Lets faint light build up over time",
+      "Makes the firefly burn brighter",
+      "Brings the firefly closer to you",
+      "Blocks the light of the candle"
+     ],
+     "answer": 0,
+     "why": "The signal grows faster than the grain, so faint things climb out of the dark if you wait."
+    },
+    {
+     "q": "Why does Webb sit at L2?",
+     "options": [
+      "One shield can block Sun, Earth and Moon",
+      "It can be repaired there by astronauts",
+      "There is no gravity of any kind there",
+      "It is the closest point to the stars"
+     ],
+     "answer": 0,
+     "why": "They all stay on the same side of it, so the telescope behind the shield stays cold."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The picture of nothing",
+     "hook": "In 1995 the head of Hubble's science institute pointed it at a patch of sky that looked empty, for ten days. Colleagues worried it would be a waste. It came back with about 3,000 galaxies.",
+     "try": "Hold a grain of sand at arm's length against the night sky. That's roughly how much sky one of Webb's first deep pictures covered."
+    },
+    {
+     "title": "The mirror that was ground wrong",
+     "hook": "Hubble launched in 1990 with a mirror off by about a fiftieth of the width of a hair, and everything came out blurry. In 1993 astronauts flew up and gave it corrective optics, like glasses.",
+     "try": "Webb had no such second chance. List what you'd test twice if nobody could ever go back and fix it."
+    },
+    {
+     "title": "How do you feed a baby giant?",
+     "hook": "A black hole can only eat so fast before its own light pushes the food away. That limit makes the early giants hard to explain. Either they started out big, or they broke the speed limit.",
+     "try": "Start with one dollar doubling every year, then start with a thousand. How many years ahead is the second? That's the head start a big seed gives."
+    },
+    {
+     "title": "Hearing two black holes collide",
+     "hook": "In 2015 two detectors in the US felt space itself stretch by less than the width of a proton. Two black holes had merged over a billion light-years away.",
+     "try": "Search for the LIGO chirp and listen. It lasts a fraction of a second, and it's a real collision turned into sound."
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/two-telescopes-two-jobs.png",
+     "caption": "Two telescopes two jobs",
+     "gif": false
+    },
+    {
+     "src": "media/how-a-black-hole-becomes-a-red-dot.gif",
+     "caption": "How a black hole becomes a red dot",
+     "gif": true
+    },
+    {
+     "src": "media/a-dip-in-the-light-could-be-a-moon.gif",
+     "caption": "A dip in the light could be a moon",
      "gif": true
     }
    ]
