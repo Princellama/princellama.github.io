@@ -160,6 +160,32 @@
      "caption": "Each zero adds a wave",
      "gif": true
     }
+   ],
+   "intro": {
+    "kind": "The problem that wouldn't fall",
+    "text": "In 1859 Bernhard Riemann wrote down a guess about prime numbers, said he couldn't prove it, and moved on. It beat everyone for 167 years, with a million dollars waiting. Then in November 2026 a mathematician working with an AI, Claude, announced a proof: 17 million lines of computer code that no person has fully understood yet. So is it solved? People are still arguing about that."
+   },
+   "reveals": [
+    {
+     "find": "points on the plane",
+     "show": "where-the-zeros-live",
+     "note": "Where the zeros sit"
+    },
+    {
+     "find": "rebuild the exact sound",
+     "show": "primes",
+     "note": "Add the notes one at a time"
+    },
+    {
+     "find": "Each zero adds a wave",
+     "show": "each-zero-adds-a-wave",
+     "note": "Watch the waves pile up"
+    },
+    {
+     "find": "moving off the line",
+     "show": "primes",
+     "note": "Push one off the line"
+    }
    ]
   },
   {
@@ -390,6 +416,27 @@
      "caption": "Why color beats brightness",
      "gif": true
     }
+   ],
+   "intro": {
+    "kind": "The problem before this",
+    "text": "Around 1900, the best physics in the world said a hot oven should pour out endless energy. Ovens plainly don't. Max Planck fixed the math with a trick he didn't quite believe: energy comes in packets. That trick turned out to be how nature works, and your phone, lasers and MRI machines all run on what came next."
+   },
+   "reveals": [
+    {
+     "find": "probability cloud",
+     "show": "atom",
+     "note": "Look for the electron"
+    },
+    {
+     "find": "Photoelectric effect",
+     "show": "why-color-beats-brightness",
+     "note": "Why color beats brightness"
+    },
+    {
+     "find": "Quarks",
+     "show": "whats-inside-an-atom",
+     "note": "Zoom in, step by step"
+    }
    ]
   },
   {
@@ -583,6 +630,37 @@
      "caption": "One photon in two out",
      "gif": true
     }
+   ],
+   "intro": {
+    "kind": "Why Einstein hated this",
+    "text": "In 1935 Einstein argued that quantum physics had to be missing something, because it let two particles act as one across any distance. For decades nobody could test it. Then people did, again and again, and the particles kept siding against Einstein. The 2022 Nobel Prize went to three of the people who checked."
+   },
+   "reveals": [
+    {
+     "find": "a single shared quantum state",
+     "show": "bell",
+     "note": "Turn the dials yourself"
+    },
+    {
+     "find": "Measuring one instantly fixes the other's outcome",
+     "show": "entangle",
+     "note": "Measure a pair"
+    },
+    {
+     "find": "splits into two entangled photons",
+     "show": "one-photon-in-two-out",
+     "note": "One photon in, two out"
+    },
+    {
+     "find": "branches into separate universes",
+     "show": "entangle",
+     "note": "See the branches"
+    },
+    {
+     "find": "Copenhagen (Bohr, Heisenberg)",
+     "show": "five-ways-to-read-a-measurement",
+     "note": "Five ways to read it"
+    }
    ]
   },
   {
@@ -739,6 +817,22 @@
      "src": "media/the-missing-first-rung.gif",
      "caption": "The missing first rung",
      "gif": true
+    }
+   ],
+   "intro": {
+    "kind": "Why this matters",
+    "text": "Nearly every expert you know got good by doing boring work first. The junior accountant ticked boxes, the young lawyer read contracts, and that's how they learned what a mistake looks like. Now a machine can do the boring part. So where will the next experts come from?"
+   },
+   "reveals": [
+    {
+     "find": "up more than 20%",
+     "show": "ai-and-work-so-far",
+     "note": "The numbers so far"
+    },
+    {
+     "find": "that first rung is gone",
+     "show": "the-missing-first-rung",
+     "note": "Watch the rung go"
     }
    ]
   },
@@ -967,6 +1061,47 @@
     }
    ],
    "fixes": [],
+   "intro": {
+    "kind": "The fascinating thing",
+    "text": "Webb is a time machine that only looks backward. Some of the light it catches set out more than 13 billion years ago, long before there was an Earth to land on. And in that ancient light, astronomers keep finding black holes that are already enormous, with hardly any time to have grown."
+   },
+   "reveals": [
+    {
+     "find": "MoM-z14",
+     "show": "stretch",
+     "note": "Slide a galaxy out to 13.5 billion years ago"
+    },
+    {
+     "find": "compact crimson objects",
+     "show": "how-a-black-hole-becomes-a-red-dot",
+     "note": "Why a black hole can look red"
+    },
+    {
+     "find": "tiny dips in the planet's light",
+     "show": "a-dip-in-the-light-could-be-a-moon",
+     "note": "What the dip looks like"
+    },
+    {
+     "find": "18 hexagonal segments",
+     "show": "two-telescopes-two-jobs",
+     "note": "Both mirrors, to scale"
+    },
+    {
+     "find": "long-exposure photo",
+     "show": "exposure",
+     "note": "Open the shutter yourself"
+    },
+    {
+     "find": "goes after infrared",
+     "show": "stretch",
+     "note": "Why infrared matters"
+    },
+    {
+     "find": "3,000 times farther",
+     "show": "two-telescopes-two-jobs",
+     "note": "The distance, to scale"
+    }
+   ],
    "media": [
     {
      "src": "media/two-telescopes-two-jobs.png",
