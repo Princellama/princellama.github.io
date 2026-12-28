@@ -1503,9 +1503,14 @@
      "note": "Speed up the train"
     },
     {
+     "find": "receives both flashes together",
+     "show": "the-strikes-at-the-same-moment",
+     "note": "Where everyone stands"
+    },
+    {
      "find": "The train's \"now\" is a tilted slice",
-     "show": "why-now-depends-on-how-you-move",
-     "note": "Grok's spacetime map"
+     "show": "the-same-story-on-a-spacetime-map",
+     "note": "The spacetime map, larger"
     },
     {
      "find": "see moving clocks tick slower",
@@ -1526,8 +1531,18 @@
    "fixes": [],
    "media": [
     {
-     "src": "media/why-now-depends-on-how-you-move.png",
-     "caption": "Why now depends on how you move",
+     "src": "media/the-strikes-at-the-same-moment.png",
+     "caption": "The strikes at the same moment",
+     "gif": false
+    },
+    {
+     "src": "media/moments-later-the-flashes-travel.png",
+     "caption": "Moments later the flashes travel",
+     "gif": false
+    },
+    {
+     "src": "media/the-same-story-on-a-spacetime-map.png",
+     "caption": "The same story on a spacetime map",
      "gif": false
     },
     {
