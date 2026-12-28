@@ -1119,6 +1119,428 @@
      "gif": true
     }
    ]
+  },
+  {
+   "key": "investing-as-a-cloud-of-possible-futures",
+   "title": "Investing as a Cloud of Possible Futures",
+   "date": "2026-12-27",
+   "parts": [
+    {
+     "label": "The core insight",
+     "body": [
+      {
+       "t": "You're buying the whole cloud of possible futures, not a single average. Two investments can share an average and still be completely different bets, because the shape of the cloud — how tightly outcomes cluster, and how far the bad and good edges reach — is what you actually live with."
+      }
+     ]
+    },
+    {
+     "label": "The four shapes",
+     "body": [
+      {
+       "t": "Bond (narrow peak): A sharp, tight bell hugging a modest average, around 4–5%. Very little spread; you mostly get what's on the label.",
+       "li": true
+      },
+      {
+       "t": "Lottery ticket (spike at zero + thin wisp): A huge spike where the ticket is worth $0 (−100% return), plus a razor-thin wisp stretching toward the jackpot. Same average possible, completely different shape.",
+       "li": true
+      },
+      {
+       "t": "Stocks (wide, lopsided clouds): A stable blue-chip such as Johnson & Johnson (JNJ) is a moderately wide, right-skewed cloud — some downside, steady upside. A single clinical-stage biotech is very wide and heavily lopsided: a real chance of permanent loss on the left, and open-ended multi-bagger upside on the right.",
+       "li": true
+      },
+      {
+       "t": "Diversification (blending wide clouds): Blending several independent wide stock clouds cancels the wild edges and shrinks the combined portfolio cloud back toward the average you actually underwrote.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "An investment isn't one promised number. It's a whole cloud of ways the future could turn out. A bond is a skinny cloud sitting on its label. A lottery ticket is almost always nothing, with a tiny chance of a huge prize. Mixing many different stocks smooths out the wild edges, so the combined cloud sits closer to the average you were counting on."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "Continue the statistics & probability arc — confidence intervals, regression lines, and real-world applications."
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "Two investments can share an average and still be completely different bets: the shape of the cloud is what you live with.",
+   "hook": "Same Average, Totally Different Fate: You're Buying the Whole Cloud",
+   "pictures": [
+    "clouds"
+   ],
+   "picture": "clouds",
+   "quiz": [
+    {
+     "q": "What does it mean to buy the whole cloud?",
+     "options": [
+      "You get one of many possible futures, not the average",
+      "You are promised the average return every year",
+      "You own a little of every stock in the market",
+      "You can sell before anything bad happens"
+     ],
+     "answer": 0,
+     "why": "The average is a summary of the cloud. The year you actually live through is one point somewhere in it."
+    },
+    {
+     "q": "Which cloud is a bond's?",
+     "options": [
+      "A narrow peak near a modest average",
+      "A spike at zero with a thin wisp",
+      "Two humps and a long tail",
+      "A flat line across every return"
+     ],
+     "answer": 0,
+     "why": "Very little spread: you mostly get what's on the label, around 4 to 5%."
+    },
+    {
+     "q": "Two investments have the same average. What can still differ?",
+     "options": [
+      "How spread out the outcomes are and how far the edges reach",
+      "Nothing, because the average says it all",
+      "Only the fees, never the outcomes",
+      "Only how long you have to hold them"
+     ],
+     "answer": 0,
+     "why": "Same center, different shape. The shape decides how bad a bad year can get."
+    },
+    {
+     "q": "What does a lottery ticket's cloud look like?",
+     "options": [
+      "A huge spike at a total loss, plus a thin wisp toward the jackpot",
+      "A tight bell around a small gain",
+      "A smooth hill centered on zero",
+      "Two equal humps, one for winning and one for losing"
+     ],
+     "answer": 0,
+     "why": "Almost every ticket is worth nothing. A razor-thin chance reaches the prize."
+    },
+    {
+     "q": "Why does blending many separate stocks shrink the cloud?",
+     "options": [
+      "Their wild edges cancel each other out",
+      "Each stock becomes safer once you own it",
+      "The average return gets much higher",
+      "Losses are not counted in a blend"
+     ],
+     "answer": 0,
+     "why": "One stock's terrible year is offset by another's great one, so the blend sits closer to the average they share."
+    },
+    {
+     "q": "Why can't real diversification shrink the cloud to a single point?",
+     "options": [
+      "Stocks tend to fall together in a bad market",
+      "Every stock has the same average",
+      "Bonds and stocks cannot be mixed",
+      "The cloud grows each time you add a stock"
+     ],
+     "answer": 0,
+     "why": "The part of the risk they share, like a market crash, doesn't cancel. That's why the blend in the lab never gets perfectly thin when they move together."
+    },
+    {
+     "q": "Which cloud fits a single clinical-stage biotech?",
+     "options": [
+      "Very wide and lopsided: a real chance of losing it all, and open upside",
+      "Narrow and centered on its label",
+      "A single spike exactly at the average",
+      "Wide but perfectly balanced on both sides"
+     ],
+     "answer": 0,
+     "why": "Most drugs that enter human trials never get approved, so the left edge is a permanent loss, while a success can multiply the money."
+    }
+   ],
+   "holes": [
+    {
+     "title": "The coin game where the average wins and you lose",
+     "hook": "Heads, your money grows 50%. Tails, it shrinks 40%. The average flip gains 5%. But one head and one tail leave you at 1.5 × 0.6 = 0.9 of where you started, so over many flips most players end up poorer. Economists use it to show that the average of the cloud isn't the path you live.",
+     "try": "Start with $100 and flip a coin 10 times. Then work out the typical case: 5 heads and 5 tails leaves about $59."
+    },
+    {
+     "title": "The geniuses whose cloud had longer edges than they thought",
+     "hook": "Long-Term Capital Management had two Nobel Prize winners as partners. In 1998 it lost about $4.6 billion in a few months, after markets moved in ways its models treated as nearly impossible. The New York Fed brought 14 banks together to put in $3.6 billion and wind it down.",
+     "try": "Name one thing your business assumed could never happen that happened anyway. That's an edge of the cloud."
+    },
+    {
+     "title": "Why a biotech's left edge is so big",
+     "hook": "Roughly nine in ten drugs that enter human trials never win approval. So a company betting on one drug has a real chance of a total loss, and a small chance of a huge win: the two-hump cloud from your talk.",
+     "try": "In the lab, pick One biotech, then A blend, and slide to 20 stocks. Watch what happens to the chance of a loss."
+    },
+    {
+     "title": "The bird that meant impossible",
+     "hook": "For centuries, Europeans used black swan to mean something that couldn't exist. In 1697 a Dutch expedition led by Willem de Vlamingh saw black swans in Western Australia. Nassim Taleb borrowed the name in 2007 for rare events that no average warned you about.",
+     "try": "Look back at a big surprise in your own year. Was it in the cloud and just far out, or something no one had pictured?"
+    }
+   ],
+   "intro": {
+    "kind": "The problem before this",
+    "text": "For most of history, people judged an investment by one number: what it should pay on average. In 1952 a young graduate student, Harry Markowitz, pointed out that two bets with the same average can feel nothing alike, and that mixing them can tame the swings without giving up the return. That idea won him a Nobel Prize in 1990."
+   },
+   "reveals": [
+    {
+     "find": "whole cloud of possible futures",
+     "show": "clouds",
+     "note": "Run 1,000 futures"
+    },
+    {
+     "find": "how tightly outcomes cluster",
+     "show": "every-investment-is-a-cloud",
+     "note": "Grok's four clouds"
+    },
+    {
+     "find": "spike where the ticket is worth",
+     "show": "clouds",
+     "note": "Try the lottery ticket"
+    },
+    {
+     "find": "cancels the wild edges",
+     "show": "blending-shrinks-the-cloud",
+     "note": "Watch the cloud shrink"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/every-investment-is-a-cloud.png",
+     "caption": "Every investment is a cloud",
+     "gif": false
+    },
+    {
+     "src": "media/blending-shrinks-the-cloud.gif",
+     "caption": "Blending shrinks the cloud",
+     "gif": true
+    },
+    {
+     "src": "media/same-average-different-bets.png",
+     "caption": "Same average different bets",
+     "gif": false
+    }
+   ]
+  },
+  {
+   "key": "special-relativity-light-simultaneity-and-spacetime",
+   "title": "Special Relativity: Light, Simultaneity & Spacetime",
+   "date": "2026-12-28",
+   "parts": [
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "Light always travels at c for every observer, regardless of how fast they move. Holding c constant forces space and time to flex: observers in relative motion disagree on what happens \"at the same time\" (relativity of simultaneity) and see moving clocks tick slower (time dilation)."
+      }
+     ]
+    },
+    {
+     "label": "The analogy",
+     "body": [
+      {
+       "t": "Einstein's moving train and two lightning strikes. The platform observer, standing halfway between the strikes, receives both flashes together and calls the strikes simultaneous. The train observer, riding toward the front flash and away from the back flash, receives the front flash first and concludes the front strike happened first. On the spacetime map, the platform worldline is vertical, the train worldline tilts, and the two 45° light rays meet together on the platform line but cross the train line at different times. The train's \"now\" is a tilted slice."
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "Light always goes the same speed, even if you are moving. If you ride a train toward one flash and away from the other, the flashes don't reach you together, so you and someone standing on the platform disagree about whether the lightning strikes happened at the same moment. There is no single \"now\" that everyone shares."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "General relativity (gravity as curved spacetime) and E = mc²."
+      }
+     ]
+    },
+    {
+     "label": "Lorentz factor",
+     "body": [
+      {
+       "t": "γ = 1 / √(1 − v²/c²)"
+      },
+      {
+       "t": "γ (gamma), the stretch factor: how many Earth seconds pass for each second on the moving clock. At rest, γ = 1.",
+       "li": true
+      },
+      {
+       "t": "v, your travel speed: how fast the traveler moves relative to the stay-at-home twin.",
+       "li": true
+      },
+      {
+       "t": "c, the speed of light: about 300,000 km/s, the same for every observer.",
+       "li": true
+      },
+      {
+       "t": "v²/c², how close you are to light speed: tiny at everyday speeds, and it approaches 1 only near c.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "The closer your speed gets to light speed, the more nature stretches your seconds so light can still pass you at the exact same speed."
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "Light passes everyone at the same speed, so space and time have to give, and there's no single now we all share.",
+   "hook": "There Is No 'Now' That Everyone Agrees On",
+   "pictures": [
+    "lightning",
+    "twins"
+   ],
+   "picture": "lightning",
+   "quiz": [
+    {
+     "q": "What stays the same for every observer, however fast they move?",
+     "options": [
+      "The speed of light",
+      "The time on their clocks",
+      "The length of a moving train",
+      "Which events happen at the same moment"
+     ],
+     "answer": 0,
+     "why": "That one fixed rule is what forces time and space to flex."
+    },
+    {
+     "q": "In the train story, which flash does the train observer meet first?",
+     "options": [
+      "The front one, which the train is riding toward",
+      "The back one, which is chasing the train",
+      "Both at the same moment",
+      "Neither, because light can't catch a train"
+     ],
+     "answer": 0,
+     "why": "The train moves toward the front flash and away from the back one, so the front flash has less distance to cover."
+    },
+    {
+     "q": "So who is right about whether the strikes were simultaneous?",
+     "options": [
+      "Both, because simultaneity depends on how you move",
+      "Only the platform observer, because they stand still",
+      "Only the train observer, because they move",
+      "Neither, because lightning can't strike twice"
+     ],
+     "answer": 0,
+     "why": "Each measures light at the same speed and reasons correctly. They just slice spacetime into 'now' differently."
+    },
+    {
+     "q": "On a spacetime map, how are light rays drawn?",
+     "options": [
+      "At 45 degrees",
+      "Straight up",
+      "Flat along the bottom",
+      "As circles"
+     ],
+     "answer": 0,
+     "why": "Time runs up and distance across, in units where light covers one unit of distance per unit of time."
+    },
+    {
+     "q": "At about 87% of light speed, γ is 2. What does that mean?",
+     "options": [
+      "Two seconds pass at home for each second on the moving clock",
+      "The traveller moves twice as fast as light",
+      "The traveller's clock runs twice as fast",
+      "Light slows to half its speed"
+     ],
+     "answer": 0,
+     "why": "γ is the stretch factor: how many stay-at-home seconds pass for each second on the moving clock."
+    },
+    {
+     "q": "In the twin table at 99% of light speed, about how much does Maya age while Alex ages a year?",
+     "options": [
+      "About 51 days",
+      "About 6 months",
+      "About 11 months",
+      "About 16 days"
+     ],
+     "answer": 0,
+     "why": "γ is about 7.09 at 99%, so 365 days ÷ 7.09 is about 51 days: 1 month 21 days. 16 days is the 99.9% row."
+    }
+   ],
+   "holes": [
+    {
+     "title": "Your phone's map uses this every day",
+     "hook": "GPS satellites move fast enough that, by special relativity, their clocks fall behind ours by about 7 microseconds a day. Weaker gravity up there speeds them up by about 45. The clocks are set to run slow to cancel the net 38. Without that, positions would drift by roughly 10 km a day.",
+     "try": "Multiply 38 microseconds by the speed of light. That's how far off your blue dot would wander each day."
+    },
+    {
+     "title": "The particles that shouldn't reach the ground",
+     "hook": "Cosmic rays make muons about 15 km up. A muon lives about 2.2 microseconds, enough to travel only about 660 m even at nearly light speed. Yet plenty reach the ground. Their clocks run slow, so they last long enough to make the trip.",
+     "try": "Check the 660 m: 2.2 microseconds times 300,000 km per second."
+    },
+    {
+     "title": "Atomic clocks on airliners",
+     "hook": "In 1971 Joseph Hafele and Richard Keating flew atomic clocks around the world on regular passenger flights, once eastward and once westward. When they landed, the clocks disagreed with the ones left behind by tens to hundreds of nanoseconds, matching Einstein's predictions.",
+     "try": "Ask why the direction matters. Hint: Earth's spin adds to the plane's speed going east and subtracts going west."
+    },
+    {
+     "title": "The other 1905 paper, three pages long",
+     "hook": "A few months after special relativity, Einstein sent in a short follow-up asking whether a body's mass depends on the energy it holds. That paper is where E = mc² comes from, the open thread from your talk.",
+     "try": "Work out the energy in one gram, about a paperclip: 0.001 kg times (300,000,000 m/s)². It comes to roughly the energy of 21,000 tons of TNT."
+    }
+   ],
+   "intro": {
+    "kind": "How it started",
+    "text": "At 16, Einstein wondered what he would see if he could ride alongside a beam of light. About ten years later, in 1905, working as a clerk in the patent office in Bern, he published the answer: you can never catch it, because light passes every observer at the same speed. Everything strange about time follows from that one rule."
+   },
+   "reveals": [
+    {
+     "find": "Einstein's moving train and two lightning strikes",
+     "show": "lightning",
+     "note": "Speed up the train"
+    },
+    {
+     "find": "The train's \"now\" is a tilted slice",
+     "show": "why-now-depends-on-how-you-move",
+     "note": "Grok's spacetime map"
+    },
+    {
+     "find": "see moving clocks tick slower",
+     "show": "twins",
+     "note": "Race the twins"
+    },
+    {
+     "find": "the more nature stretches your seconds",
+     "show": "how-much-time-stretches",
+     "note": "The stretch, speed by speed"
+    },
+    {
+     "find": "receives the front flash first",
+     "show": "two-flashes-one-train",
+     "note": "Watch both flashes"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/why-now-depends-on-how-you-move.png",
+     "caption": "Why now depends on how you move",
+     "gif": false
+    },
+    {
+     "src": "media/two-flashes-one-train.gif",
+     "caption": "Two flashes one train",
+     "gif": true
+    },
+    {
+     "src": "media/how-much-time-stretches.png",
+     "caption": "How much time stretches",
+     "gif": false
+    }
+   ]
   }
  ]
 }
