@@ -330,7 +330,7 @@ const P = [
   stack:["Web app","No account","On-device storage","Railway"],
   schema:{in:[["Finished workouts","sets · time"],["My goal","build · lean · move"],["My equipment","floor to full gym"]],core:["Training compass","scores every exercise"],store:["This browser","nothing uploaded"],out:[["Next workout","with the reason"],["Interval timer","10-second lead-in"],["Pull-up program","adapts each session"],["Share card","after a session"]]},
   flow:[["Set","Pick a goal and the equipment on hand."],["Train","Timers and checklists run the session."],["Map","Each workout moves a dot on a four-way compass: iron, furnace, power, mobility."],["Next","The app picks the workout that closes the gap."]]},
- {id:"armadio", name:"Armadio", tag:"Private", app:"https://closet.princellama.com", addr:"closet.princellama.com", shot:"shots/armadio.jpg",
+ {id:"armadio", name:"Armadio", tag:"Private", app:"https://closet.princellama.com", addr:"closet.princellama.com", shot:"shots/armadio.jpg", privNote:"PIN required: it's my own closet.",
   line:"My closet as a quiet-luxury catalog: photos become clean cutouts, outfits go on a 3D mannequin, and a wish list watches prices.",
   stack:["Railway","Postgres","Python","Three.js","Claude"],
   schema:{in:[["Photos of clothes","front · back"],["Store links","wish list"],["Photos of me","wearing it"]],core:["Armadio","closet.princellama.com"],store:["Postgres","pieces · outfits"],out:[["Closet","catalog · hanger rail"],["Try It On!","3D mannequin"],["Wish list","price history"]]},
@@ -428,7 +428,7 @@ document.getElementById("chapters").innerHTML = P.map((p, i) => `
     <div class="side">
       <div style="display:flex;gap:10px;align-items:center"><span class="mono" style="color:var(--mute)">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span><span class="tag ${p.tc || ""}">${esc(p.tag)}</span></div>
       <h2 id="h-${p.id}">${esc(p.name)}</h2>
-      <p class="ln">${esc(p.line)}${p.tag === "Private" ? " Sign-in required: it holds real family and client data." : ""}</p>
+      <p class="ln">${esc(p.line)}${p.tag === "Private" ? " " + esc(p.privNote || "Sign-in required: it holds real family and client data.") : ""}</p>
       <div class="acts">${appLink(p)}${p.page ? `<a class="btn" href="${p.page}">Project page</a>` : ""}</div>
       <ol class="flow">${p.flow.map((f, j) => `<li><b>${j + 1}</b><span><strong>${esc(f[0])}.</strong> ${esc(f[1])}</span></li>`).join("")}</ol>
       <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
