@@ -1556,6 +1556,748 @@
      "gif": false
     }
    ]
+  },
+  {
+   "key": "elliptic-curve-cryptography",
+   "title": "Elliptic Curve Cryptography",
+   "date": "2026-12-29",
+   "parts": [
+    {
+     "label": "",
+     "body": [
+      {
+       "t": "Requested during a conversation about RSA encryption and the quantum threat."
+      }
+     ]
+    },
+    {
+     "label": "The formula",
+     "body": [
+      {
+       "t": "y² = x³ + ax + b"
+      },
+      {
+       "t": "This equation defines an elliptic curve. The constants a and b set its shape."
+      }
+     ]
+    },
+    {
+     "label": "Why it's secure",
+     "body": [
+      {
+       "t": "Security rests on the elliptic curve discrete logarithm problem. Start at a public point P and add it to itself k times to get Q = k × P. Going forward is easy. Given only P and Q, finding k is hard. Here k is the private key and Q is the public key."
+      }
+     ]
+    },
+    {
+     "label": "Compared with RSA",
+     "body": [
+      {
+       "t": "It offers comparable security with much smaller keys. A 256-bit elliptic curve key is roughly as strong as a 3072-bit RSA key. Like RSA, though, it would be broken by a large enough quantum computer running Shor's algorithm."
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "You hop around a curve a secret number of times. Anyone can see where you started and where you landed, but figuring out how many hops you took is extremely hard."
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "Hopping forward along the curve is easy, but nobody knows a fast way to look at where you landed and count the hops.",
+   "hook": "The Secret Is How Many Times You Hopped",
+   "pictures": [
+    "curve"
+   ],
+   "picture": "curve",
+   "quiz": [
+    {
+     "q": "In Q = k × P, which part is the private key?",
+     "options": [
+      "k, the number of hops",
+      "P, the starting point",
+      "Q, the landing point",
+      "The curve itself"
+     ],
+     "answer": 0,
+     "why": "Everyone can know the curve, P and Q. Only the hop count stays secret."
+    },
+    {
+     "q": "How do you add two points on the curve?",
+     "options": [
+      "Draw a line through them, find where it meets the curve again, and flip that point",
+      "Add their heights and widths together",
+      "Measure the distance along the curve between them",
+      "Pick the point halfway between them"
+     ],
+     "answer": 0,
+     "why": "That flip across the middle line is what makes the hops look so scattered."
+    },
+    {
+     "q": "Why not just count hops until you land on Q?",
+     "options": [
+      "A real key has far too many possible hop counts to try",
+      "The curve changes after each hop",
+      "P is kept secret",
+      "The hops can only be counted by the owner's phone"
+     ],
+     "answer": 0,
+     "why": "A 256-bit key means a number of possibilities 78 digits long. On the toy curve here, with 60, counting works fine."
+    },
+    {
+     "q": "A 256-bit elliptic curve key is about as strong as an RSA key of what size?",
+     "options": [
+      "3,072 bits",
+      "256 bits",
+      "512 bits",
+      "1,024 bits"
+     ],
+     "answer": 0,
+     "why": "Smaller keys mean less to send and less work, which suits phones and smart cards."
+    },
+    {
+     "q": "Would elliptic curves survive a large quantum computer?",
+     "options": [
+      "No, a version of Shor's algorithm breaks them too",
+      "Yes, because the keys are shorter",
+      "Yes, because curves have no primes in them",
+      "Only if the key is changed daily"
+     ],
+     "answer": 0,
+     "why": "Shor's method finds hidden repeats, and hopping around a curve has one."
+    },
+    {
+     "q": "In y² = x³ + ax + b, what do a and b do?",
+     "options": [
+      "Set the shape of the curve",
+      "Count the hops",
+      "Hide the private key",
+      "Mark the starting point"
+     ],
+     "answer": 0,
+     "why": "Each pair gives a different curve. Bitcoin's uses a = 0 and b = 7."
+    }
+   ],
+   "holes": [
+    {
+     "title": "Bitcoin's curve fits in one line",
+     "hook": "The curve that guards every bitcoin is y² = x³ + 7. That's the whole shape. Whoever knows the hop count behind a coin can spend it, which is why losing that number means losing the money.",
+     "try": "Match it to the formula in your notes: what are a and b?"
+    },
+    {
+     "title": "The PlayStation 3 mistake",
+     "hook": "Sony signed PS3 software with elliptic curves. Each signature needs a fresh random number, and Sony used the same one every time. In December 2010 a group called fail0verflow showed that two signatures were enough to work out Sony's private key.",
+     "try": "Compare it with the one-time pad talk. What did both failures have in common?"
+    },
+    {
+     "title": "Two people, one idea, same year",
+     "hook": "In 1985 Neal Koblitz and Victor Miller each suggested using elliptic curves for secret codes, without knowing about the other. Mathematicians had studied these curves for centuries with no such use in mind.",
+     "try": "Look up which Bitcoin-style curves carry Koblitz's name."
+    },
+    {
+     "title": "They aren't ellipses",
+     "hook": "An elliptic curve looks nothing like an ellipse. The name comes from old sums for measuring the distance around one, which led mathematicians to equations of this kind.",
+     "try": "Open the picture and find the one symmetry the curve does have."
+    }
+   ],
+   "intro": {
+    "kind": "The fascinating thing",
+    "text": "Each time you open a secure website, your phone probably makes up a secret number and hops along a curve that many times. It then shouts the landing spot across the open internet. Anyone can listen in. And as far as anybody knows, no computer on Earth can work out how many hops it took."
+   },
+   "reveals": [
+    {
+     "find": "add it to itself k times",
+     "show": "curve",
+     "note": "Make the hops yourself"
+    },
+    {
+     "find": "Going forward is easy",
+     "show": "hop-by-hop",
+     "note": "Watch seven hops"
+    },
+    {
+     "find": "defines an elliptic curve",
+     "show": "one-hop-on-the-curve",
+     "note": "One hop, step by step"
+    },
+    {
+     "find": "figuring out how many hops you took is extremely hard",
+     "show": "curve",
+     "note": "Try to find the secret"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/one-hop-on-the-curve.png",
+     "caption": "One hop on the curve",
+     "gif": false
+    },
+    {
+     "src": "media/hop-by-hop.gif",
+     "caption": "Hop by hop",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "the-one-time-pad",
+   "title": "The One-Time Pad",
+   "date": "2026-12-29",
+   "parts": [
+    {
+     "label": "",
+     "body": [
+      {
+       "t": "See also: CAPTCHA, AI & the Turing Test (plus RSA and Shor's Algorithm), the next entry below."
+      },
+      {
+       "t": "Came up during a conversation about RSA, elliptic curves, and the quantum threat."
+      }
+     ]
+    },
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "The one-time pad is mathematically unbreakable when the key is truly random, at least as long as the message, kept secret, and never reused. Claude Shannon published the proof in 1949."
+      }
+     ]
+    },
+    {
+     "label": "How it works",
+     "body": [
+      {
+       "t": "Write the message as numbers and add the random key digit by digit, wrapping around (for example, 7 + 5 = 2), to get the ciphertext. The receiver subtracts the same key to get the message back."
+      }
+     ]
+    },
+    {
+     "label": "Why it can't be cracked",
+     "body": [
+      {
+       "t": "The ciphertext looks like pure noise, with no pattern or frequency hint. Trying keys doesn't help, because every possible message of that length fits the ciphertext equally well. There's no way to tell which result is the real one. With a four-digit PIN, by contrast, there are only 10,000 possibilities and you can tell when one works."
+      }
+     ]
+    },
+    {
+     "label": "How it fails in practice",
+     "body": [
+      {
+       "t": "Real breaks come from reusing a key or generating a bad one. The Soviets used one-time pads but reused some key pages. The US codebreaking program known as Venona exploited that reuse and read parts of Soviet messages. When a pad is used correctly, the only way in is to get hold of the key itself."
+      }
+     ]
+    },
+    {
+     "label": "Eric's summary",
+     "body": [
+      {
+       "t": "It creates a result, but you don't know if it's true. Only the creator knows. (More precisely, both the sender and the receiver know, because they share the key.)"
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "You scramble each letter with a secret random number that you use only once. Without that secret, the scrambled message could mean anything, so guessing gets you nowhere."
+      }
+     ]
+    }
+   ],
+   "quotes": [],
+   "big": "With a random key used once, every possible message fits the scrambled text equally well, so there's nothing to crack.",
+   "hook": "The Unbreakable Code That Fits in a Notepad",
+   "pictures": [
+    "pad"
+   ],
+   "picture": "pad",
+   "quiz": [
+    {
+     "q": "Why doesn't trying every key crack a one-time pad?",
+     "options": [
+      "Every message of that length turns up, with no sign of which is real",
+      "There are too many keys for today's computers",
+      "The key changes while you're trying",
+      "The scrambled text deletes itself"
+     ],
+     "answer": 0,
+     "why": "Even an infinitely fast computer would be left holding every possible message."
+    },
+    {
+     "q": "Which of these breaks the rules?",
+     "options": [
+      "Using the same key for two messages",
+      "Using a key as long as the message",
+      "Keeping the key secret",
+      "Choosing the key at random"
+     ],
+     "answer": 0,
+     "why": "Compare the two scrambled messages and the key cancels out, leaving both messages mixed together."
+    },
+    {
+     "q": "Digit by digit with wrapping, what is 7 + 5?",
+     "options": [
+      "2",
+      "12",
+      "1",
+      "75"
+     ],
+     "answer": 0,
+     "why": "Twelve wraps past ten and leaves 2, the way 14:00 on a clock is 2 o'clock."
+    },
+    {
+     "q": "What did Venona take advantage of?",
+     "options": [
+      "Soviet key pages that were used twice",
+      "A stolen Soviet computer",
+      "A weakness in Shannon's proof",
+      "Messages sent without any code"
+     ],
+     "answer": 0,
+     "why": "The pad itself was sound. The people printing the pages cut a corner."
+    },
+    {
+     "q": "How is a four-digit PIN different?",
+     "options": [
+      "You can tell when a guess works",
+      "It has more possibilities",
+      "It can't be guessed by trying",
+      "It is never reused"
+     ],
+     "answer": 0,
+     "why": "There are 10,000 to try, and the phone unlocks when you're right. A pad never tells you."
+    },
+    {
+     "q": "What's the main reason we don't use it for everything?",
+     "options": [
+      "You need a secret key as long as every message, delivered safely beforehand",
+      "It's too slow for computers",
+      "Nobody has proved it works",
+      "Quantum computers can break it"
+     ],
+     "answer": 0,
+     "why": "If you can already deliver a key that long in secret, you could often deliver the message the same way."
+    }
+   ],
+   "holes": [
+    {
+     "title": "A California banker got there first",
+     "hook": "The pad is usually credited to Gilbert Vernam and Joseph Mauborgne around 1918. In 2011 Steven Bellovin found it in an 1882 telegraph codebook by Frank Miller, a banker in Sacramento, who told readers to cross out each random number once they'd used it.",
+     "try": "Think about why a banker sending telegrams would need this before an army did."
+    },
+    {
+     "title": "The Moscow hotline",
+     "hook": "The 1963 hotline between Washington and Moscow wasn't a red telephone. It was a teleprinter link, and it was protected with one-time tapes. Each side could supply its own random tape without giving away any secret methods.",
+     "try": "Ask why two rivals would both be happy with this code in particular."
+    },
+    {
+     "title": "Numbers read out on the radio",
+     "hook": "For decades, shortwave radio stations have broadcast voices reading strings of numbers with no explanation. They're widely believed to be messages to spies holding one-time pads. Anyone can hear them, and it doesn't matter.",
+     "try": "Explain to a friend why broadcasting the scrambled text to everyone is safe."
+    },
+    {
+     "title": "Do it by hand",
+     "hook": "Write HELP as 7, 4, 11, 15, counting from A = 0. Pick four random numbers from 0 to 25, add them, and subtract 26 whenever you pass 25. Turn the answers back into letters.",
+     "try": "Now find the key that would turn your result into the word STOP."
+    }
+   ],
+   "intro": {
+    "kind": "The problem before this",
+    "text": "For thousands of years every secret code came with a worry: someone cleverer might break it. Then in 1949 Claude Shannon published a proof that one kind of code can't be broken by anybody, with any computer, ever. It needs only paper, a pencil and a pile of random letters. So why doesn't everyone use it?"
+   },
+   "reveals": [
+    {
+     "find": "every possible message of that length fits the ciphertext equally well",
+     "show": "pad",
+     "note": "Make any message fit"
+    },
+    {
+     "find": "add the random key digit by digit",
+     "show": "pad",
+     "note": "Scramble your own word"
+    },
+    {
+     "find": "There's no way to tell which result is the real one",
+     "show": "every-message-fits",
+     "note": "One scrambled text, three messages"
+    },
+    {
+     "find": "reused some key pages",
+     "show": "why-you-never-reuse-a-key",
+     "note": "See what reuse gives away"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/every-message-fits.png",
+     "caption": "Every message fits",
+     "gif": false
+    },
+    {
+     "src": "media/why-you-never-reuse-a-key.gif",
+     "caption": "Why you never reuse a key",
+     "gif": true
+    }
+   ]
+  },
+  {
+   "key": "captcha-ai-and-the-turing-test-plus-rsa-and-shor-s-algorithm",
+   "title": "CAPTCHA, AI & the Turing Test (plus RSA and Shor's Algorithm)",
+   "date": "2026-12-30",
+   "parts": [
+    {
+     "label": "",
+     "body": [
+      {
+       "t": "Related cryptology notes: the earlier discussion of RSA and the quantum threat, plus the two entries above, Elliptic Curve Cryptography and The One-Time Pad."
+      }
+     ]
+    },
+    {
+     "label": "The real thing",
+     "body": [
+      {
+       "t": "CAPTCHA stands for \"Completely Automated Public Turing test to tell Computers and Humans Apart.\""
+      },
+      {
+       "t": "Around 1997: AltaVista used an early filter to keep bots out. Eran Reshef and AltaVista filed patents on the idea.",
+       "li": true
+      },
+      {
+       "t": "Around 2000: Luis von Ahn, Manuel Blum, Nicholas Hopper and John Langford worked on these tests at Carnegie Mellon. Yahoo was an early user.",
+       "li": true
+      },
+      {
+       "t": "Around 2000–2001: PayPal used its Gausebeck–Levchin test, an early large-scale commercial use.",
+       "li": true
+      },
+      {
+       "t": "2003 onward: The name CAPTCHA was coined in 2003. Google later bought reCAPTCHA.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Is CAPTCHA dying?",
+     "body": [
+      {
+       "t": "AI now solves most puzzles. ETH Zurich solved 100% of reCAPTCHA v2 image challenges in 2024. A September 2026 arXiv paper reached 92.6% of sessions using free local models, and logic-puzzle CAPTCHAs were solved up to about 90% of the time in 2026. The field is evolving rather than dying. reCAPTCHA v3 gives an invisible risk score. Cloudflare Turnstile (about 3 billion verifications a day) uses invisible browser checks and proof-of-work-style challenges, and Cloudflare tracks behavior across a session. The question has shifted from \"prove you can read squiggles\" to \"prove you behave like a human\" or show that you have spent real computing effort."
+      }
+     ]
+    },
+    {
+     "label": "The Turing test",
+     "body": [
+      {
+       "t": "In Alan Turing's 1950 \"imitation game,\" a human judge tries to tell a machine from a human through conversation. A CAPTCHA reverses this: a machine is the judge, and the human must prove they are human. Ironically, when AI passes a CAPTCHA, it is effectively passing that reversed test."
+      }
+     ]
+    },
+    {
+     "label": "Eric's framing",
+     "body": [
+      {
+       "t": "CAPTCHA came up because Eric had heard that PayPal introduced it to the world. He remembered public-key encryption from computer science as a handshake involving a key and a keyhole, and asked why going one way with primes is easy but going backward is nearly impossible."
+      }
+     ]
+    },
+    {
+     "label": "The analogy",
+     "body": [
+      {
+       "t": "RSA: an open padlock anyone can snap shut. Only the private key opens it.",
+       "li": true
+      },
+      {
+       "t": "Primes: multiplying primes is like mixing paint, which is easy. Factoring the result is like trying to un-mix the paint.",
+       "li": true
+      },
+      {
+       "t": "Shor's algorithm: hearing the rhythm of a repeating pattern all at once, instead of testing keys one by one.",
+       "li": true
+      },
+      {
+       "t": "CAPTCHA: a bouncer who used to check IDs and now watches how you walk in, scoring your behavior.",
+       "li": true
+      },
+      {
+       "t": "Reverse Turing test: the machine is the judge.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Formulas",
+     "body": [
+      {
+       "t": "RSA starts with two large primes p and q, kept secret."
+      },
+      {
+       "t": "Public modulus: n = p × q",
+       "li": true
+      },
+      {
+       "t": "Euler's totient: φ(n) = (p − 1)(q − 1)",
+       "li": true
+      },
+      {
+       "t": "Public exponent: choose e coprime to φ(n), commonly 65537",
+       "li": true
+      },
+      {
+       "t": "Private key: find d such that e · d ≡ 1 (mod φ(n))",
+       "li": true
+      },
+      {
+       "t": "Encrypt: c = m^e mod n",
+       "li": true
+      },
+      {
+       "t": "Decrypt: m = c^d mod n",
+       "li": true
+      },
+      {
+       "t": "Encrypting and decrypting both use modular exponentiation. Multiplying 61 × 53 = 3,233 is easy; starting from 3,233 and finding the two primes is harder. There are 143 three-digit primes (101–997), giving 10,153 pairs of distinct primes. Factoring a product of two needs at most 142 trial divisions: trivial at that size, and hopeless for numbers with 600 or more digits."
+      },
+      {
+       "t": "Shor's algorithm (Peter Shor, 1994) is a quantum algorithm that factors n in polynomial time. It uses the quantum Fourier transform to find the period r of"
+      },
+      {
+       "t": "f(x) = aˣ mod n"
+      },
+      {
+       "t": "Then the greatest common divisors give the factors p and q:"
+      },
+      {
+       "t": "gcd(a^(r/2) ± 1, n)"
+      },
+      {
+       "t": "The best known classical methods take super-polynomial (sub-exponential) time. A large fault-tolerant quantum computer would therefore break RSA, and a variant would also break elliptic curve cryptography. The one-time pad is immune because it is information-theoretically secure. The response is post-quantum cryptography: in 2024, NIST standardized lattice-based schemes such as ML-KEM (Kyber)."
+      }
+     ]
+    },
+    {
+     "label": "Corrections",
+     "body": [
+      {
+       "t": "PayPal didn't invent CAPTCHA, but it was one of the first to use it at large scale.",
+       "li": true
+      },
+      {
+       "t": "The algorithm Eric heard as \"shooters\" is Shor's algorithm, named after Peter Shor.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Most important concepts",
+     "body": [
+      {
+       "t": "One-way functions: easy to compute forward and hard to reverse.",
+       "li": true
+      },
+      {
+       "t": "RSA: its security rests on factoring being hard.",
+       "li": true
+      },
+      {
+       "t": "Shor's algorithm: turns factoring into finding a period, which a quantum computer can do fast.",
+       "li": true
+      },
+      {
+       "t": "CAPTCHA: a reversed Turing test, evolving into invisible behavior checks and proof-of-work checks.",
+       "li": true
+      }
+     ]
+    },
+    {
+     "label": "Explain it like I'm 12",
+     "body": [
+      {
+       "t": "RSA is like handing out open padlocks: anyone can snap one shut, but only you have the key to open it. The key is two huge prime numbers multiplied together, and a big enough quantum computer could find those primes quickly with a clever shortcut. CAPTCHAs are puzzles meant to tell people from robots. Now that robots can solve them, websites watch how visitors behave instead."
+      }
+     ]
+    },
+    {
+     "label": "Open thread",
+     "body": [
+      {
+       "t": "How post-quantum cryptography works in practice; when, if ever, quantum computers will be big enough to run Shor's algorithm on real RSA keys; and what \"proving you're human\" means once AI behaves like us."
+      }
+     ]
+    }
+   ],
+   "quotes": [
+    "So you gotta say, to tell computers and humans apart."
+   ],
+   "big": "Good locks are easy one way and hard the other, and both CAPTCHA and RSA last only until someone finds the shortcut back.",
+   "hook": "The Robots Passed the Test for Humans",
+   "pictures": [
+    "behave",
+    "padlock",
+    "shor"
+   ],
+   "picture": "behave",
+   "quiz": [
+    {
+     "q": "In a CAPTCHA, who is the judge?",
+     "options": [
+      "A machine",
+      "A human",
+      "Alan Turing",
+      "The other visitors"
+     ],
+     "answer": 0,
+     "why": "In Turing's version a human judges. A CAPTCHA turns that around."
+    },
+    {
+     "q": "What did PayPal do for CAPTCHA?",
+     "options": [
+      "Used it early and at large scale",
+      "Invented it",
+      "Banned it",
+      "Gave it its name"
+     ],
+     "answer": 0,
+     "why": "AltaVista had an early filter around 1997, and the Carnegie Mellon team gave us the name."
+    },
+    {
+     "q": "In the RSA padlock picture, what do you hand out to everyone?",
+     "options": [
+      "The open padlock",
+      "The key",
+      "The two primes",
+      "The paint"
+     ],
+     "answer": 0,
+     "why": "Anyone can snap it shut. Only the private key opens it."
+    },
+    {
+     "q": "What makes 61 × 53 = 3,233 a one-way street?",
+     "options": [
+      "Multiplying is easy, and getting the two primes back is harder",
+      "The answer changes each time",
+      "3,233 is itself a prime",
+      "Only a quantum computer can multiply primes"
+     ],
+     "answer": 0,
+     "why": "At this size it's only a little harder. At 600 digits it's hopeless for today's computers."
+    },
+    {
+     "q": "What does Shor's algorithm look for?",
+     "options": [
+      "The length of a repeating pattern",
+      "The largest prime number",
+      "A typing mistake in the message",
+      "The owner's password"
+     ],
+     "answer": 0,
+     "why": "Once you know how often the pattern repeats, simple arithmetic gives you the factors."
+    },
+    {
+     "q": "Why do sites now watch how you behave?",
+     "options": [
+      "AI can solve most of the puzzles",
+      "People got better at puzzles",
+      "Puzzles used too much electricity",
+      "The patents ran out"
+     ],
+     "answer": 0,
+     "why": "ETH Zurich researchers solved 100% of reCAPTCHA v2's image challenges in 2024."
+    },
+    {
+     "q": "What is ML-KEM?",
+     "options": [
+      "A lattice-based way to share keys, standardized by NIST in 2024",
+      "A quantum computer that breaks RSA",
+      "The newest type of CAPTCHA",
+      "A list of three-digit primes"
+     ],
+     "answer": 0,
+     "why": "It rests on a problem Shor's algorithm isn't known to help with."
+    }
+   ],
+   "holes": [
+    {
+     "title": "You helped digitize old books",
+     "hook": "The first reCAPTCHA showed two words. The computer knew one. The other came from a scanned page it couldn't read, and your answer helped fill it in. That's how millions of people helped digitize old books and newspapers without noticing.",
+     "try": "Think about what the later puzzles, with street signs and crosswalks, might have been teaching."
+    },
+    {
+     "title": "The magic words are squeamish ossifrage",
+     "hook": "In 1977 the inventors of RSA published a message locked with a 129-digit number and offered $100 to anyone who could read it. It took until 1994, with about 600 volunteers sharing the work over the internet. The message was \"The Magic Words are Squeamish Ossifrage.\"",
+     "try": "Look up what an ossifrage is."
+    },
+    {
+     "title": "Britain had it first, and couldn't say so",
+     "hook": "Clifford Cocks worked out the idea behind RSA in 1973 at the British intelligence agency GCHQ, four years before it was published. It was classified, so the world didn't hear about it until 1997.",
+     "try": "Ask what else might have been discovered twice, with one half still locked away."
+    },
+    {
+     "title": "A wall of lava lamps",
+     "hook": "Good keys need randomness, and computers are bad at it. In the lobby of Cloudflare's San Francisco office, a camera watches a wall of lava lamps, and the shifting blobs help seed the company's random numbers.",
+     "try": "Find something in your house whose movement nobody could predict."
+    }
+   ],
+   "intro": {
+    "kind": "The strange part",
+    "text": "In 1950 Alan Turing imagined a person trying to spot the machine. Fifty years later the web turned it around, and a machine started trying to spot the person. Now AI solves the puzzles about as well as we do. So the machine has stopped asking what you can read, and started watching how you move."
+   },
+   "reveals": [
+    {
+     "find": "scoring your behavior",
+     "show": "behave",
+     "note": "Move like a person"
+    },
+    {
+     "find": "a machine is the judge, and the human must prove they are human",
+     "show": "who-is-the-judge",
+     "note": "The test, turned around"
+    },
+    {
+     "find": "trying to un-mix the paint",
+     "show": "padlock",
+     "note": "Mix two primes, then un-mix them"
+    },
+    {
+     "find": "starting from 3,233 and finding the two primes is harder",
+     "show": "easy-to-mix-hard-to-unmix",
+     "note": "Forward and backward"
+    },
+    {
+     "find": "hearing the rhythm of a repeating pattern all at once",
+     "show": "shor",
+     "note": "Find the rhythm"
+    },
+    {
+     "find": "turns factoring into finding a period",
+     "show": "the-rhythm-that-breaks-RSA",
+     "note": "Watch it lock in"
+    }
+   ],
+   "fixes": [],
+   "media": [
+    {
+     "src": "media/who-is-the-judge.png",
+     "caption": "Who is the judge",
+     "gif": false
+    },
+    {
+     "src": "media/easy-to-mix-hard-to-unmix.png",
+     "caption": "Easy to mix hard to unmix",
+     "gif": false
+    },
+    {
+     "src": "media/the-rhythm-that-breaks-RSA.gif",
+     "caption": "The rhythm that breaks RSA",
+     "gif": true
+    }
+   ]
   }
  ]
 }
