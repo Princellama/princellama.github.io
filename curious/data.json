@@ -1923,7 +1923,7 @@
     {
      "find": "There's no way to tell which result is the real one",
      "show": "every-message-fits",
-     "note": "One scrambled text, three messages"
+     "note": "One scrambled text, two messages"
     },
     {
      "find": "reused some key pages",
