@@ -203,6 +203,19 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width
 .ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--acc);transform:translateX(-1px);pointer-events:none}
 .ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#101208;display:grid;place-items:center}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:22px}.ehead h3{font-size:clamp(34px,4vw,52px)}.ehead p{margin:0;color:#c9c6bf;max-width:440px}
+.eng{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.epic{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#ede7de;position:relative}.epic img{display:block;width:100%;height:100%;object-fit:contain}
+.eng li:nth-child(1) .epic{background:#16181d}.eng li:nth-child(4) img,.eng li:nth-child(6) img,.epic.sw img{object-fit:cover}.eng li:nth-child(2) .epic,.eng li:nth-child(3) .epic{padding:7%;background:repeating-conic-gradient(#e4ddd2 0 25%,#ede7de 0 50%) 0 0/26px 26px}
+.epic.sw div{position:absolute;left:0;right:0;bottom:0;height:30%;display:flex}.epic.sw i{flex:1}
+.eng h4{font:400 28px/1.1 var(--serif);margin:16px 0 6px}.eng h4 span{color:var(--acc);margin-right:10px}
+.eng p{margin:0;color:#c3c0b8;font-size:15px}.eng small{display:block;font:12px var(--mono);color:var(--warm);margin-top:8px}
+.tools{width:100%;border-collapse:collapse;text-align:left}.tools th,.tools td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:baseline;color:#c3c0b8;font-size:16px;font-weight:400}
+.tools thead th{font:12px var(--mono);color:var(--mute);border-color:var(--line2)}.tools thead th:nth-child(2){color:var(--acc)}.tools thead th:nth-child(3){color:var(--warm)}
+.tools tbody th{font:400 25px/1.1 var(--serif);color:var(--ink);white-space:nowrap;width:210px}.tools td{width:44%}
+@media(max-width:900px){.eng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.tools thead{display:none}.tools tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.tools tbody th,.tools td{display:block;width:auto;border:0;padding:3px 0}.tools td::before{content:attr(data-l);display:inline-block;width:40px;font:12px var(--mono);color:var(--acc)}.tools td:last-child::before{color:var(--warm)}}
+@media(max-width:520px){.eng{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr);gap:30px}.side{position:static}.chap{padding:64px 0}}
 </style>
 <div id="chapters"></div>
@@ -278,6 +291,26 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 // Each project. "shot" is a screenshot file next to this page (e.g. "shots/jiro.png"); null shows a placeholder frame.
 const P = [
+ {id:"armadio", name:"Armadio", tag:"New", tc:"warm", app:"https://closet.princellama.com", appLabel:"Visit Armadio", addr:"closet.princellama.com", shot:"shots/armadio.jpg", vid:"shots/armadio.mp4",
+  line:"My wardrobe as a quiet-luxury catalog. A phone photo goes in, a store-ready picture comes out, and every other tool in the app is built on that picture. The landing page is open to everyone; my own closet sits behind a PIN.",
+  stack:["Python · FastAPI","rembg · BiRefNet","NumPy · SciPy · Pillow","Three.js","Postgres","Railway","Claude"],
+  schema:{in:[["Photos of clothes","front · back"],["Store finds","links · screenshots"],["My calendar","read-only"],["My shopper","private link"],["Photos of me","date · place"]],core:["Photo engine","cut · iron · read"],store:["Postgres + photos","pieces · outfits"],out:[["Closet","hanging rail · grid"],["Mix & Match","rows by color"],["Try It On!","3D mannequin"],["Daily Dapper","outfit per event"],["Wish list","price history"]]},
+  flow:[["Snap","A phone photo of a piece, laid flat on the bed."],["Clean","The photo engine turns it into a store-ready picture."],["Match","Pieces slide past each other by color until an outfit works."],["Plan","The week's calendar gets an outfit for each event."],["Remember","Photos of me wearing it add the place, the date and the wear count."]],
+  engine:{title:"The photo engine", intro:"One real shirt, start to finish.", steps:[
+    ["armadio-1-photo.webp","Photo in","Wrinkles, bed cover, yellow light and all. A photo with several pieces is split into one picture each.","phone photo"],
+    ["armadio-2-cut.webp","Cut out","An AI model finds the cloth and drops the background. If the outline comes back ragged, a larger model tries again.","rembg · BiRefNet"],
+    ["armadio-3-iron.webp","Iron","It finds the shirt's base color, reads how the light falls on it, and evens out the shadows and the yellow cast. The print is never redrawn.","NumPy · SciPy"],
+    ["armadio-4-shot.webp","Store shot","Centered on a cream tile with a soft shadow, so every piece looks like it came from the same catalog.","Pillow"],
+    ["armadio-5-tile.webp","Read","The main colors are measured and named, which is what puts the closet in color order. Claude can suggest the name, type and fabric.","color palette · Claude",["#dfdbd2","#ccc5b8","#9d9d98"]],
+    ["armadio-6-wear.webp","Wear","Front, back and sleeves are measured and laid onto one sheet, then wrapped around a 3D figure so the real print lands where it belongs.","Three.js"]]},
+  tools:[
+    ["Closet","Finished pictures, plus the shop, fabric, care and story","A hanging rail and a grid, with a page of history for each piece"],
+    ["Mix & Match","Cut-outs in color order, or a photo dragged in from any store","Three sliding rows, and an outfit to save"],
+    ["Try It On!","A saved outfit, or one piece per layer","A mannequin that turns to the front, side and back"],
+    ["Daily Dapper","Calendar events and saved outfits","An outfit for each event, and a packing list"],
+    ["Wish list","A store link, a photo or a screenshot","Name, picture and price, checked daily where the store allows it"],
+    ["Shopper link","A private address for one person","Suggestions and notes. Guests never see what I paid"],
+    ["Worn","Photos of me in the outfit","Where and when I wore it, and cost per wear"]]},
  {id:"token-ledger", name:"Token Ledger", tag:"Early access", tc:"warm", app:null, page:"/token-ledger/", addr:"Token Ledger · Mac app", shot:"shots/token-ledger.jpg", vid:"shots/token-ledger.mp4",
   line:"A ledger of what my AI work costs: dollars per task, by project, with plan limits counting down beside it.",
   stack:["Claude artifact","Desktop app","Claude Code logs","Status line hook"],
@@ -335,11 +368,6 @@ const P = [
   stack:["Web app","No account","On-device storage","Railway"],
   schema:{in:[["Finished workouts","sets · time"],["My goal","build · lean · move"],["My equipment","floor to full gym"]],core:["Training compass","scores every exercise"],store:["This browser","nothing uploaded"],out:[["Next workout","with the reason"],["Interval timer","10-second lead-in"],["Pull-up program","adapts each session"],["Share card","after a session"]]},
   flow:[["Set","Pick a goal and the equipment on hand."],["Train","Timers and checklists run the session."],["Map","Each workout moves a dot on a four-way compass: iron, furnace, power, mobility."],["Next","The app picks the workout that closes the gap."]]},
- {id:"armadio", name:"Armadio", tag:"Private", app:"https://closet.princellama.com", addr:"closet.princellama.com", shot:"shots/armadio.jpg", privNote:"PIN required: it's my own closet.",
-  line:"My closet as a quiet-luxury catalog: photos become clean cutouts, outfits go on a 3D mannequin, and a wish list watches prices.",
-  stack:["Railway","Postgres","Python","Three.js","Claude"],
-  schema:{in:[["Photos of clothes","front · back"],["Store links","wish list"],["Photos of me","wearing it"]],core:["Armadio","closet.princellama.com"],store:["Postgres","pieces · outfits"],out:[["Closet","catalog · hanger rail"],["Try It On!","3D mannequin"],["Wish list","price history"]]},
-  flow:[["Snap","A phone photo of a piece, laid flat."],["Cut out","The background comes off and the colors are read, so it looks like a store shot."],["Dress","Pieces layer onto a mannequin to try an outfit before wearing it."],["Track","Worn photos and store prices build up over time."]]},
  {id:"automations", name:"Practice automations", tag:"In daily use", tc:"live", app:null, addr:"Claude · skills", shot:"shots/automations.jpg", vid:"shots/automations.mp4",
   line:"Claude skills that run the busywork of a CPA and Medicare practice.",
   stack:["Claude skills","Gmail","Notion","CRM","Browser"],
@@ -427,6 +455,11 @@ document.querySelectorAll(".row").forEach(r => {
   r.addEventListener("pointerleave", () => fl.classList.remove("on"));
 });
 
+// ---------- optional parts of a chapter: an engine shown step by step, and what each tool takes in and gives back ----------
+const engineBlock = p => `<div class="wrap hood"><p class="cap">THE ENGINE</p><div class="ehead reveal"><h3>${esc(p.engine.title)}</h3><p>${esc(p.engine.intro)}</p></div>
+  <ol class="eng">${p.engine.steps.map((s, i) => `<li class="reveal"><div class="epic${s[4] ? " sw" : ""}"><img src="shots/${esc(s[0])}" alt="${esc(p.name)}, step ${i + 1}: ${esc(s[1])}" loading="lazy">${s[4] ? `<div>${s[4].map(c => `<i style="background:${c}"></i>`).join("")}</div>` : ""}</div><h4><span>${i + 1}</span>${esc(s[1])}</h4><p>${esc(s[2])}</p><small>${esc(s[3])}</small></li>`).join("")}</ol></div>`;
+const toolsBlock = p => `<div class="wrap hood"><p class="cap">THE TOOLS</p><table class="tools reveal"><thead><tr><th scope="col">Tool</th><th scope="col">What goes in</th><th scope="col">What comes out</th></tr></thead><tbody>${p.tools.map(t => `<tr><th scope="row">${esc(t[0])}</th><td data-l="In">${esc(t[1])}</td><td data-l="Out">${esc(t[2])}</td></tr>`).join("")}</tbody></table></div>`;
+
 // ---------- chapters ----------
 document.getElementById("chapters").innerHTML = P.map((p, i) => `
   <section class="chap" id="${p.id}" aria-labelledby="h-${p.id}"><div class="wrap cgrid">
@@ -445,11 +478,11 @@ document.getElementById("chapters").innerHTML = P.map((p, i) => `
       ${p.ba ? `<div><p class="cap">BEFORE / AFTER · SAMPLE</p><div class="ba"><div class="pane raw">hey eric!! quick q — my wife's bone shot (prolia?) copay, same next yr or no?? should she order now or wait. also new email, use that one pls</div><div class="pane out"><dl><dt>Type</dt><dd>Plan cost question</dd><dt>Drug</dt><dd>Prolia · every 6 months</dd><dt>Asks</dt><dd>2026 vs 2027 · order now?</dd><dt>Also</dt><dd>Update email</dd><dt>Status</dt><dd style="color:var(--acc)">✓ Draft ready for review</dd></dl></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the raw message with what Claude files"><div class="handle" aria-hidden="true"></div></div></div>` : ""}
     </div>
   </div>
-  <div class="wrap hood"><p class="cap">UNDER THE HOOD</p><div class="pipe">${schema(p.schema)}</div></div></section>`).join("");
+  <div class="wrap hood"><p class="cap">UNDER THE HOOD</p><div class="pipe">${schema(p.schema)}</div></div>${p.engine ? engineBlock(p) : ""}${p.tools ? toolsBlock(p) : ""}</section>`).join("");
 document.getElementById("allpipe").innerHTML = schema({
   in:[["Gmail","client mail"],["Notion","records"],["TaxDome","CPA chats"],["Plaud","voice notes"],["Terminal","code"]],
   core:["Claude","Opus 5.5 · skills"], store:["Notion · Postgres","shared data"],
-  out:[["Oggi brief","7:30 AM"],["Paperwork","enrollments"],["Email drafts","for review"],["Apps","JIRO · MILO · Casa"],["Token Ledger","cost by task"]]});
+  out:[["Oggi brief","7:30 AM"],["Paperwork","enrollments"],["Email drafts","for review"],["Apps","JIRO · MILO · Armadio"],["Token Ledger","cost by task"]]});
 document.querySelectorAll(".ba").forEach(ba => ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--x", e.target.value + "%")));
 
 // ---------- light / dark switch on app clips ----------
